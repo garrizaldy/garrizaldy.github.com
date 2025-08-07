@@ -3,74 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Garrizaldy Santos - Software Engineer">
     <title>Garrizaldy Santos</title>
-    <meta name="description" content="Personal website of Garrizaldy Santos">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="#" class="nav-brand">GS</a>
-            <ul class="nav-menu">
-                <li><a href="#about">About</a></li>
+    <header>
+        <nav>
+            <a href="#" class="logo">G</a>
+            <ul>
                 <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main>
-        <section id="hero" class="hero">
-            <div class="container">
-                <h1>Garrizaldy Santos</h1>
-                <p class="hero-subtitle">Software Engineer</p>
-                <a href="#contact" class="btn">Get in touch</a>
+        <section class="hero">
+            <h1>Garrizaldy Santos</h1>
+            <p>Software Engineer</p>
+        </section>
+
+        <section id="work">
+            <h2>Selected Work</h2>
+            <div class="projects">
+                <article>
+                    <h3>Project Alpha</h3>
+                    <p>Modern web application built with React and Node.js</p>
+                    <a href="#" aria-label="View Project Alpha">↗</a>
+                </article>
+                <article>
+                    <h3>Project Beta</h3>
+                    <p>Mobile-first design system and component library</p>
+                    <a href="#" aria-label="View Project Beta">↗</a>
+                </article>
             </div>
         </section>
 
-        <section id="about" class="about">
-            <div class="container">
-                <h2>About</h2>
-                <p>I'm a software engineer passionate about creating clean, efficient solutions. I enjoy working with modern technologies and building applications that make a difference.</p>
-            </div>
+        <section id="about">
+            <h2>About</h2>
+            <p>I build digital experiences with clean code and thoughtful design. Currently focused on modern web technologies and user-centered solutions.</p>
         </section>
 
-        <section id="work" class="work">
-            <div class="container">
-                <h2>Work</h2>
-                <div class="projects">
-                    <article class="project">
-                        <h3>Project One</h3>
-                        <p>Description of your project and technologies used.</p>
-                        <a href="#" class="project-link">View Project</a>
-                    </article>
-                    <article class="project">
-                        <h3>Project Two</h3>
-                        <p>Description of your project and technologies used.</p>
-                        <a href="#" class="project-link">View Project</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2>Contact</h2>
-                <p>Let's connect and discuss opportunities.</p>
-                <div class="contact-links">
-                    <a href="mailto:your.email@example.com">Email</a>
-                    <a href="https://github.com/garrizaldy" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a>
-                </div>
+        <section id="contact">
+            <h2>Connect</h2>
+            <div class="links">
+                <a href="mailto:hello@garrizaldy.com">Email</a>
+                <a href="https://github.com/garrizaldy" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/garrizaldy" target="_blank" rel="noopener">LinkedIn</a>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Garrizaldy Santos</p>
-        </div>
-    </footer>
+    <script src="script.js"></script>
 </body>
 </html>
