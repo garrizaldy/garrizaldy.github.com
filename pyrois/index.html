@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jeu d'apprentissage du français - Niveau NCLC 5">
+    <title>Apprendre le Français - Jeu Interactif NCLC 5</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav" aria-label="Navigation principale">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="../" class="back-link" style="margin-right: 1rem; text-decoration: none; font-size: 1.5rem; color: inherit;">←</a>
+                    <h1 class="logo">🇫🇷 Français NCLC 5</h1>
+                </div>
+                <div class="nav-menu">
+                    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                        <span class="hamburger"></span>
+                    </button>
+                    <ul class="nav-list" role="menu">
+                        <li><button class="nav-link" data-skill="dashboard" role="menuitem">Tableau de Bord</button></li>
+                        <li><button class="nav-link" data-skill="speaking" role="menuitem">Parler</button></li>
+                        <li><button class="nav-link" data-skill="writing" role="menuitem">Écrire</button></li>
+                        <li><button class="nav-link" data-skill="reading" role="menuitem">Lire</button></li>
+                        <li><button class="nav-link" data-skill="listening" role="menuitem">Écouter</button></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main" role="main">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" role="progressbar" aria-label="Progression vers NCLC 5" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill"></div>
+            </div>
+            <span class="progress-text">Progression NCLC 5: 0%</span>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="module active" aria-labelledby="dashboard-title">
+            <h2 id="dashboard-title" class="module-title">Tableau de Bord</h2>
+            <div class="dashboard-grid">
+                <div class="skill-card" data-skill="speaking">
+                    <div class="skill-icon">🗣️</div>
+                    <h3>Parler</h3>
+                    <p>Objectif: Parler pendant 1 minute</p>
+                    <div class="skill-progress">
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" data-progress="0"></div>
+                        </div>
+                        <span class="progress-value">0%</span>
+                    </div>
+                    <button class="skill-button">Commencer</button>
+                </div>
+
+                <div class="skill-card" data-skill="writing">
+                    <div class="skill-icon">✍️</div>
+                    <h3>Écrire</h3>
+                    <p>Objectif: Écrire 170 mots</p>
+                    <div class="skill-progress">
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" data-progress="0"></div>
+                        </div>
+                        <span class="progress-value">0%</span>
+                    </div>
+                    <button class="skill-button">Commencer</button>
+                </div>
+
+                <div class="skill-card" data-skill="reading">
+                    <div class="skill-icon">📖</div>
+                    <h3>Lire</h3>
+                    <p>Compréhension de textes NCLC 5</p>
+                    <div class="skill-progress">
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" data-progress="0"></div>
+                        </div>
+                        <span class="progress-value">0%</span>
+                    </div>
+                    <button class="skill-button">Commencer</button>
+                </div>
+
+                <div class="skill-card" data-skill="listening">
+                    <div class="skill-icon">👂</div>
+                    <h3>Écouter</h3>
+                    <p>Compréhension audio NCLC 5</p>
+                    <div class="skill-progress">
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" data-progress="0"></div>
+                        </div>
+                        <span class="progress-value">0%</span>
+                    </div>
+                    <button class="skill-button">Commencer</button>
+                </div>
+            </div>
+
+            <!-- Achievement Section -->
+            <div class="achievements-section">
+                <h3>Réalisations</h3>
+                <div class="achievements-grid" id="achievements-container">
+                    <!-- Achievements will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Speaking Module -->
+        <section id="speaking" class="module" aria-labelledby="speaking-title">
+            <h2 id="speaking-title" class="module-title">Module Parler</h2>
+            <div class="speaking-container">
+                <div class="speaking-controls">
+                    <div class="speaking-timer">
+                        <span class="timer-display">00:00</span>
+                        <div class="timer-goal">Objectif: 01:00</div>
+                    </div>
+                    <div class="recording-controls">
+                        <button id="record-btn" class="record-button" aria-label="Commencer l'enregistrement">
+                            <span class="record-icon">🎤</span>
+                            Enregistrer
+                        </button>
+                        <button id="stop-btn" class="stop-button" disabled aria-label="Arrêter l'enregistrement">
+                            <span class="stop-icon">⏹️</span>
+                            Arrêter
+                        </button>
+                        <button id="play-btn" class="play-button" disabled aria-label="Écouter l'enregistrement">
+                            <span class="play-icon">▶️</span>
+                            Écouter
+                        </button>
+                    </div>
+                </div>
+                <div class="speaking-prompt">
+                    <h3>Exercice de Parole</h3>
+                    <p id="speaking-question">Décrivez votre routine matinale en détail.</p>
+                </div>
+                <div class="speaking-feedback" id="speaking-feedback">
+                    <!-- Feedback will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Writing Module -->
+        <section id="writing" class="module" aria-labelledby="writing-title">
+            <h2 id="writing-title" class="module-title">Module Écrire</h2>
+            <div class="writing-container">
+                <div class="writing-prompt">
+                    <h3>Exercice d'Écriture</h3>
+                    <p id="writing-question">Écrivez une lettre à un ami décrivant vos projets pour les vacances d'été. (Objectif: 170 mots)</p>
+                </div>
+                <div class="writing-area">
+                    <textarea 
+                        id="writing-text" 
+                        class="writing-textarea" 
+                        placeholder="Commencez à écrire ici..."
+                        aria-label="Zone de texte pour l'exercice d'écriture">
+                    </textarea>
+                    <div class="writing-stats">
+                        <span class="word-count">Mots: <span id="word-count">0</span></span>
+                        <span class="char-count">Caractères: <span id="char-count">0</span></span>
+                        <span class="goal-indicator">Objectif: 170 mots</span>
+                    </div>
+                </div>
+                <div class="writing-feedback" id="writing-feedback">
+                    <!-- Feedback will be displayed here -->
+                </div>
+                <button id="submit-writing" class="submit-button">Soumettre</button>
+            </div>
+        </section>
+
+        <!-- Reading Module -->
+        <section id="reading" class="module" aria-labelledby="reading-title">
+            <h2 id="reading-title" class="module-title">Module Lire</h2>
+            <div class="reading-container">
+                <div class="reading-passage">
+                    <h3>Texte à Lire</h3>
+                    <div class="passage-content" id="reading-passage">
+                        <!-- Reading passage will be loaded here -->
+                    </div>
+                </div>
+                <div class="reading-questions">
+                    <h3>Questions de Compréhension</h3>
+                    <div id="reading-quiz">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listening Module -->
+        <section id="listening" class="module" aria-labelledby="listening-title">
+            <h2 id="listening-title" class="module-title">Module Écouter</h2>
+            <div class="listening-container">
+                <div class="audio-controls">
+                    <audio id="audio-player" controls>
+                        <source src="" type="audio/mpeg">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                    <div class="audio-info">
+                        <h3 id="audio-title">Titre de l'audio</h3>
+                        <p id="audio-description">Description de l'exercice d'écoute</p>
+                    </div>
+                </div>
+                <div class="listening-questions">
+                    <h3>Questions de Compréhension</h3>
+                    <div id="listening-quiz">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Chargement...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/speaking.js"></script>
+    <script src="js/writing.js"></script>
+    <script src="js/reading.js"></script>
+    <script src="js/listening.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
