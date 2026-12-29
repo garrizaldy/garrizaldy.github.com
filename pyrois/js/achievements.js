@@ -129,13 +129,11 @@ const Achievements = {
         });
 
         const title = Utils.createElement('h4', {
-            className: 'category-title',
-            style: 'margin-bottom: 12px; color: #1e40af; font-size: 16px;'
+            className: 'category-title'
         }, categoryTitle);
 
         const grid = Utils.createElement('div', {
-            className: 'category-achievements',
-            style: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px;'
+            className: 'category-achievements'
         });
 
         achievements.forEach(achievement => {
@@ -173,17 +171,7 @@ const Achievements = {
         }, achievement.description);
 
         const xpBadge = Utils.createElement('div', {
-            className: 'achievement-xp',
-            style: `
-                background: ${isEarned ? '#10b981' : '#6b7280'};
-                color: white;
-                padding: 4px 8px;
-                border-radius: 12px;
-                font-size: 12px;
-                font-weight: 600;
-                margin-top: 8px;
-                text-align: center;
-            `
+            className: 'achievement-xp'
         }, `${achievement.xp} XP`);
 
         // Add progress indicator for unearned achievements
@@ -240,25 +228,12 @@ const Achievements = {
      */
     createProgressBar(percentage) {
         const progressContainer = Utils.createElement('div', {
-            className: 'achievement-progress',
-            style: `
-                width: 100%;
-                height: 4px;
-                background: #e5e7eb;
-                border-radius: 2px;
-                margin-top: 8px;
-                overflow: hidden;
-            `
+            className: 'achievement-progress'
         });
 
         const progressFill = Utils.createElement('div', {
             className: 'achievement-progress-fill',
-            style: `
-                width: ${percentage}%;
-                height: 100%;
-                background: linear-gradient(90deg, #3b82f6, #10b981);
-                transition: width 0.3s ease;
-            `
+            style: `width: ${percentage}%;`
         });
 
         progressContainer.appendChild(progressFill);
@@ -273,68 +248,40 @@ const Achievements = {
         
         let statusMessage = '';
         if (isEarned) {
-            statusMessage = '🎉 Réalisation débloquée!';
+            statusMessage = 'Réalisation débloquée';
         } else if (progress > 0) {
-            statusMessage = `📈 Progression: ${Math.round(progress)}%`;
+            statusMessage = `Progression : ${Math.round(progress)}%`;
         } else {
-            statusMessage = '🔒 Non débloquée';
+            statusMessage = 'Non débloquée';
         }
 
         const detailsHTML = `
-            <div class="achievement-details-modal" style="
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: white;
-                padding: 24px;
-                border-radius: 12px;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-                z-index: 1001;
-                max-width: 400px;
-                width: 90%;
-            ">
-                <div style="text-align: center;">
-                    <div style="font-size: 3rem; margin-bottom: 16px;">${achievement.icon}</div>
-                    <h3 style="color: #1e40af; margin-bottom: 8px;">${achievement.title}</h3>
-                    <p style="color: #6b7280; margin-bottom: 16px;">${achievement.description}</p>
-                    <div style="font-weight: 600; margin-bottom: 16px; color: ${isEarned ? '#10b981' : '#f59e0b'};">
+            <div class="achievement-details-modal">
+                <div class="achievement-modal-body">
+                    <div class="achievement-modal-icon">${achievement.icon}</div>
+                    <h3>${achievement.title}</h3>
+                    <p>${achievement.description}</p>
+                    <div class="achievement-modal-status ${isEarned ? 'is-earned' : 'is-pending'}">
                         ${statusMessage}
                     </div>
-                    <div style="background: #f3f4f6; padding: 8px 16px; border-radius: 6px; display: inline-block; margin-bottom: 16px;">
-                        Récompense: ${achievement.xp} XP
+                    <div class="achievement-modal-reward">
+                        Récompense : ${achievement.xp} XP
                     </div>
                     ${!isEarned && progress > 0 ? `
-                        <div style="margin-bottom: 16px;">
-                            <div style="background: #e5e7eb; height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="width: ${progress}%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981);"></div>
-                            </div>
+                        <div class="achievement-progress" style="margin-bottom: 16px;">
+                            <div class="achievement-progress-fill" style="width: ${progress}%;"></div>
                         </div>
                     ` : ''}
-                    <button onclick="Achievements.closeDetails()" style="
-                        background: #1e40af;
-                        color: white;
-                        border: none;
-                        padding: 8px 16px;
-                        border-radius: 6px;
-                        cursor: pointer;
-                    ">Fermer</button>
+                    <div>
+                        <button type="button" class="btn-action" onclick="Achievements.closeDetails()">Fermer</button>
+                    </div>
                 </div>
             </div>
         `;
 
         // Create overlay
         const overlay = Utils.createElement('div', {
-            className: 'achievement-details-overlay',
-            style: `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.5);
-                z-index: 1000;
-            `
+            className: 'achievement-details-overlay'
         });
 
         overlay.innerHTML = detailsHTML;
@@ -363,14 +310,7 @@ const Achievements = {
      */
     addAchievementStats(earned, available) {
         const statsContainer = Utils.createElement('div', {
-            className: 'achievement-stats',
-            style: `
-                margin-top: 24px;
-                padding: 16px;
-                background: #f8fafc;
-                border-radius: 8px;
-                border: 1px solid #e2e8f0;
-            `
+            className: 'achievement-stats'
         });
 
         const totalEarned = earned.length;
@@ -383,23 +323,23 @@ const Achievements = {
         }, 0);
 
         statsContainer.innerHTML = `
-            <h4 style="margin-bottom: 12px; color: #1e40af;">Statistiques des réalisations</h4>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
-                <div style="text-align: center;">
-                    <div style="font-size: 24px; font-weight: 700; color: #10b981;">${totalEarned}</div>
-                    <div style="font-size: 12px; color: #6b7280;">Débloquées</div>
+            <h4 class="achievement-stats-title">Statistiques des réalisations</h4>
+            <div class="achievement-stats-grid">
+                <div class="achievement-stat-card">
+                    <div class="achievement-stat-value is-success">${totalEarned}</div>
+                    <div class="achievement-stat-label">Débloquées</div>
                 </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 24px; font-weight: 700; color: #3b82f6;">${percentage}%</div>
-                    <div style="font-size: 12px; color: #6b7280;">Progression</div>
+                <div class="achievement-stat-card">
+                    <div class="achievement-stat-value is-accent">${percentage}%</div>
+                    <div class="achievement-stat-label">Progression</div>
                 </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 24px; font-weight: 700; color: #f59e0b;">${Utils.formatNumber(totalXPEarned)}</div>
-                    <div style="font-size: 12px; color: #6b7280;">XP gagnés</div>
+                <div class="achievement-stat-card">
+                    <div class="achievement-stat-value is-warning">${Utils.formatNumber(totalXPEarned)}</div>
+                    <div class="achievement-stat-label">XP gagnés</div>
                 </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 24px; font-weight: 700; color: #6b7280;">${totalAvailable - totalEarned}</div>
-                    <div style="font-size: 12px; color: #6b7280;">Restantes</div>
+                <div class="achievement-stat-card">
+                    <div class="achievement-stat-value">${totalAvailable - totalEarned}</div>
+                    <div class="achievement-stat-label">Restantes</div>
                 </div>
             </div>
         `;
@@ -434,12 +374,6 @@ const Achievements = {
                 const progressBar = badge.querySelector('.achievement-progress');
                 if (progressBar) {
                     progressBar.remove();
-                }
-                
-                // Update XP badge color
-                const xpBadge = badge.querySelector('.achievement-xp');
-                if (xpBadge) {
-                    xpBadge.style.background = '#10b981';
                 }
                 
                 // Add celebration effect

@@ -333,16 +333,38 @@ const Listening = {
             return;
         }
 
-        // Create a temporary audio element to play synthesized speech
-        const tempAudio = document.createElement('audio');
-        tempAudio.controls = true;
-        tempAudio.style.width = '100%';
-        
-        // Replace the default audio player temporarily
+        // Clean up any previously injected synthesis controls or transcript fallbacks
         const audioContainer = this.elements.audioPlayer.parentNode;
+        audioContainer.querySelectorAll('.audio-synthesis-controls, .audio-synthesis-btn, .transcript-fallback').forEach(el => el.remove());
+
+        // Replace the default audio player with synthesis controls + optional transcript toggle
+        const controlsWrapper = Utils.createElement('div', { className: 'audio-synthesis-controls' });
         const playButton = this.createSynthesisPlayButton();
-        
-        audioContainer.insertBefore(playButton, this.elements.audioPlayer);
+        const transcriptToggle = Utils.createElement('button', {
+            type: 'button',
+            className: 'transcript-toggle-btn',
+            'aria-expanded': 'false'
+        }, 'Afficher la transcription');
+
+        const transcriptDiv = Utils.createElement('div', {
+            className: 'transcript-fallback',
+            hidden: true
+        }, `
+            <h4>Transcription de l'exercice d'écoute</h4>
+            <p>${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
+        `);
+
+        Utils.addEvent(transcriptToggle, 'click', () => {
+            const willShow = transcriptDiv.hidden;
+            transcriptDiv.hidden = !willShow;
+            transcriptToggle.setAttribute('aria-expanded', String(willShow));
+            transcriptToggle.textContent = willShow ? 'Masquer la transcription' : 'Afficher la transcription';
+        });
+
+        controlsWrapper.appendChild(playButton);
+        controlsWrapper.appendChild(transcriptToggle);
+        audioContainer.insertBefore(controlsWrapper, this.elements.audioPlayer);
+        audioContainer.insertBefore(transcriptDiv, this.elements.audioPlayer);
         this.elements.audioPlayer.style.display = 'none';
     },
 
@@ -351,23 +373,9 @@ const Listening = {
      */
     createSynthesisPlayButton() {
         const playButton = Utils.createElement('button', {
-            className: 'audio-synthesis-btn',
-            style: `
-                width: 100%;
-                padding: 12px 24px;
-                background: #1e40af;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                font-size: 16px;
-                cursor: pointer;
-                margin-bottom: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-            `
-        }, '▶️ Écouter l\'exercice');
+            type: 'button',
+            className: 'audio-synthesis-btn'
+        }, '▶ Écouter l\'exercice');
 
         let isPlaying = false;
         let currentUtterance = null;
@@ -375,26 +383,30 @@ const Listening = {
         Utils.addEvent(playButton, 'click', () => {
             if (isPlaying) {
                 speechSynthesis.cancel();
-                playButton.innerHTML = '▶️ Écouter l\'exercice';
+                playButton.textContent = '▶ Écouter l\'exercice';
                 isPlaying = false;
                 this.onAudioPause();
             } else {
-                this.playCount++;
                 currentUtterance = new SpeechSynthesisUtterance(this.currentExercise.transcript);
                 currentUtterance.lang = 'fr-CA';
-                currentUtterance.rate = 0.8;
+                currentUtterance.rate = 0.85;
                 currentUtterance.pitch = 1;
                 
                 currentUtterance.onstart = () => {
-                    playButton.innerHTML = '⏸️ Pause';
+                    playButton.textContent = '⏸ Pause';
                     isPlaying = true;
                     this.onAudioPlay();
                 };
                 
                 currentUtterance.onend = () => {
-                    playButton.innerHTML = '▶️ Écouter l\'exercice';
+                    playButton.textContent = '▶ Écouter l\'exercice';
                     isPlaying = false;
                     this.onAudioEnded();
+                };
+
+                currentUtterance.onerror = () => {
+                    playButton.textContent = '▶ Écouter l\'exercice';
+                    isPlaying = false;
                 };
                 
                 speechSynthesis.speak(currentUtterance);
@@ -408,22 +420,16 @@ const Listening = {
      * Show transcript as fallback when audio isn't available
      */
     showTranscriptFallback() {
+        const audioContainer = this.elements.audioPlayer.parentNode;
+        audioContainer.querySelectorAll('.transcript-fallback').forEach(el => el.remove());
+
         const transcriptDiv = Utils.createElement('div', {
-            className: 'transcript-fallback',
-            style: `
-                background: #f3f4f6;
-                border: 1px solid #d1d5db;
-                border-radius: 8px;
-                padding: 16px;
-                margin: 16px 0;
-                font-style: italic;
-            `
+            className: 'transcript-fallback'
         }, `
-            <h4>Transcription de l'exercice d'écoute :</h4>
-            <p style="margin-top: 12px; line-height: 1.6;">${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
+            <h4>Transcription de l'exercice d'écoute</h4>
+            <p>${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
         `);
 
-        const audioContainer = this.elements.audioPlayer.parentNode;
         audioContainer.insertBefore(transcriptDiv, this.elements.audioPlayer);
         this.elements.audioPlayer.style.display = 'none';
     },
