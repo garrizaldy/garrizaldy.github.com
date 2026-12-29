@@ -3,13 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jeu d'apprentissage du français - Niveau NCLC 5">
-    <title>Apprendre le Français - Jeu Interactif NCLC 5</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/components.css">
+    <meta name="description" content="Pyrois — Plateforme interactive d'apprentissage du français canadien visant le niveau NCLC 5 (parler, écrire, lire, écouter).">
+    <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+    <title>Pyrois — Français NCLC 5</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171614'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F7F5F0'%3EFr%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%23B84A27'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('gs-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
     <!-- Header Navigation -->
@@ -17,20 +30,45 @@
         <nav class="nav" aria-label="Navigation principale">
             <div class="nav-container">
                 <div class="nav-brand">
-                    <a href="../" class="back-link" style="margin-right: 1rem; text-decoration: none; font-size: 1.5rem; color: inherit;">←</a>
-                    <h1 class="logo">🇫🇷 Français NCLC 5</h1>
+                    <a href="../" class="back-link" id="back-to-portfolio" aria-label="Retour au portfolio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span class="back-link-label">Portfolio</span>
+                    </a>
+                    <span class="brand-sep" aria-hidden="true"></span>
+                    <h1 class="logo">
+                        Pyrois
+                        <span class="logo-badge">NCLC 5</span>
+                    </h1>
                 </div>
+
                 <div class="nav-menu">
-                    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-                        <span class="hamburger"></span>
-                    </button>
                     <ul class="nav-list" role="menu">
-                        <li><button class="nav-link" data-skill="dashboard" role="menuitem">Tableau de Bord</button></li>
-                        <li><button class="nav-link" data-skill="speaking" role="menuitem">Parler</button></li>
-                        <li><button class="nav-link" data-skill="writing" role="menuitem">Écrire</button></li>
-                        <li><button class="nav-link" data-skill="reading" role="menuitem">Lire</button></li>
-                        <li><button class="nav-link" data-skill="listening" role="menuitem">Écouter</button></li>
+                        <li><button type="button" class="nav-link" data-skill="dashboard" role="menuitem">Tableau de Bord</button></li>
+                        <li><button type="button" class="nav-link" data-skill="speaking" role="menuitem">Parler</button></li>
+                        <li><button type="button" class="nav-link" data-skill="writing" role="menuitem">Écrire</button></li>
+                        <li><button type="button" class="nav-link" data-skill="reading" role="menuitem">Lire</button></li>
+                        <li><button type="button" class="nav-link" data-skill="listening" role="menuitem">Écouter</button></li>
                     </ul>
+
+                    <div class="nav-utility">
+                        <a href="assessment.html" class="assessment-link" id="nav-assessment">Évaluation ↗</a>
+                        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" title="Basculer entre le thème clair et sombre">
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                <path d="M4 7h16M4 12h16M4 17h16"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -38,164 +76,251 @@
 
     <!-- Main Content Area -->
     <main class="main" role="main">
-        <!-- Progress Bar -->
+        <!-- Global Progress Bar -->
         <div class="progress-container">
+            <div class="progress-header-row">
+                <span class="progress-kicker">Français Canadien · Niveau Intermédiaire</span>
+                <span class="progress-text">Progression NCLC 5: 0%</span>
+            </div>
             <div class="progress-bar" role="progressbar" aria-label="Progression vers NCLC 5" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
                 <div class="progress-fill"></div>
             </div>
-            <span class="progress-text">Progression NCLC 5: 0%</span>
         </div>
 
         <!-- Dashboard Section -->
         <section id="dashboard" class="module active" aria-labelledby="dashboard-title">
-            <h2 id="dashboard-title" class="module-title">Tableau de Bord</h2>
+            <div class="module-header">
+                <div>
+                    <span class="module-kicker">00 / Vue d'ensemble</span>
+                    <h2 id="dashboard-title" class="module-title">Tableau de Bord</h2>
+                </div>
+                <p class="module-subtitle">Quatre compétences pour atteindre la maîtrise NCLC 5.</p>
+            </div>
+
             <div class="dashboard-grid">
-                <div class="skill-card" data-skill="speaking">
-                    <div class="skill-icon">🗣️</div>
-                    <h3>Parler</h3>
-                    <p>Objectif: Parler pendant 1 minute</p>
+                <div class="skill-card" data-skill="speaking" role="button" tabindex="0">
+                    <div class="skill-card-top">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </div>
+                        <span class="skill-index">01</span>
+                    </div>
+                    <div>
+                        <h3>Parler</h3>
+                        <p>Objectif : Parler en continu pendant 1 minute</p>
+                    </div>
                     <div class="skill-progress">
                         <div class="progress-bar-small">
                             <div class="progress-fill-small" data-progress="0"></div>
                         </div>
                         <span class="progress-value">0%</span>
                     </div>
-                    <button class="skill-button">Commencer</button>
+                    <button type="button" class="skill-button">Commencer</button>
                 </div>
 
-                <div class="skill-card" data-skill="writing">
-                    <div class="skill-icon">✍️</div>
-                    <h3>Écrire</h3>
-                    <p>Objectif: Écrire 170 mots</p>
+                <div class="skill-card" data-skill="writing" role="button" tabindex="0">
+                    <div class="skill-card-top">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"/>
+                                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+                            </svg>
+                        </div>
+                        <span class="skill-index">02</span>
+                    </div>
+                    <div>
+                        <h3>Écrire</h3>
+                        <p>Objectif : Rédiger un texte structuré de 170 mots</p>
+                    </div>
                     <div class="skill-progress">
                         <div class="progress-bar-small">
                             <div class="progress-fill-small" data-progress="0"></div>
                         </div>
                         <span class="progress-value">0%</span>
                     </div>
-                    <button class="skill-button">Commencer</button>
+                    <button type="button" class="skill-button">Commencer</button>
                 </div>
 
-                <div class="skill-card" data-skill="reading">
-                    <div class="skill-icon">📖</div>
-                    <h3>Lire</h3>
-                    <p>Compréhension de textes NCLC 5</p>
+                <div class="skill-card" data-skill="reading" role="button" tabindex="0">
+                    <div class="skill-card-top">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>
+                            </svg>
+                        </div>
+                        <span class="skill-index">03</span>
+                    </div>
+                    <div>
+                        <h3>Lire</h3>
+                        <p>Compréhension de textes canadiens NCLC 5</p>
+                    </div>
                     <div class="skill-progress">
                         <div class="progress-bar-small">
                             <div class="progress-fill-small" data-progress="0"></div>
                         </div>
                         <span class="progress-value">0%</span>
                     </div>
-                    <button class="skill-button">Commencer</button>
+                    <button type="button" class="skill-button">Commencer</button>
                 </div>
 
-                <div class="skill-card" data-skill="listening">
-                    <div class="skill-icon">👂</div>
-                    <h3>Écouter</h3>
-                    <p>Compréhension audio NCLC 5</p>
+                <div class="skill-card" data-skill="listening" role="button" tabindex="0">
+                    <div class="skill-card-top">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>
+                                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/>
+                            </svg>
+                        </div>
+                        <span class="skill-index">04</span>
+                    </div>
+                    <div>
+                        <h3>Écouter</h3>
+                        <p>Compréhension orale et dialogues NCLC 5</p>
+                    </div>
                     <div class="skill-progress">
                         <div class="progress-bar-small">
                             <div class="progress-fill-small" data-progress="0"></div>
                         </div>
                         <span class="progress-value">0%</span>
                     </div>
-                    <button class="skill-button">Commencer</button>
+                    <button type="button" class="skill-button">Commencer</button>
                 </div>
+            </div>
+
+            <!-- Diagnostic Assessment Callout -->
+            <div class="assessment-cta-card">
+                <div>
+                    <span class="module-kicker">Test Diagnostique</span>
+                    <h3>Évaluation complète NCLC 5</h3>
+                    <p>Mesurez votre niveau actuel en expression orale, écrite, compréhension de l'écrit et de l'oral pour cibler vos priorités.</p>
+                </div>
+                <a href="assessment.html" class="btn-action" id="dashboard-assessment-btn">Lancer l'évaluation ↗</a>
             </div>
 
             <!-- Achievement Section -->
             <div class="achievements-section">
                 <h3>Réalisations</h3>
                 <div class="achievements-grid" id="achievements-container">
-                    <!-- Achievements will be populated by JavaScript -->
+                    <!-- Achievements populated by JavaScript -->
                 </div>
             </div>
         </section>
 
         <!-- Speaking Module -->
         <section id="speaking" class="module" aria-labelledby="speaking-title">
-            <h2 id="speaking-title" class="module-title">Module Parler</h2>
+            <div class="module-header">
+                <div>
+                    <span class="module-kicker">01 / Expression Orale</span>
+                    <h2 id="speaking-title" class="module-title">Module Parler</h2>
+                </div>
+                <p class="module-subtitle">Visez 60 secondes d'expression fluide en français.</p>
+            </div>
+
             <div class="speaking-container">
                 <div class="speaking-controls">
                     <div class="speaking-timer">
                         <span class="timer-display">00:00</span>
-                        <div class="timer-goal">Objectif: 01:00</div>
+                        <div class="timer-goal">Objectif : 01:00</div>
                     </div>
                     <div class="recording-controls">
-                        <button id="record-btn" class="record-button" aria-label="Commencer l'enregistrement">
-                            <span class="record-icon">🎤</span>
+                        <button type="button" id="record-btn" class="record-button" aria-label="Commencer l'enregistrement">
+                            <span class="record-icon" aria-hidden="true">●</span>
                             Enregistrer
                         </button>
-                        <button id="stop-btn" class="stop-button" disabled aria-label="Arrêter l'enregistrement">
-                            <span class="stop-icon">⏹️</span>
+                        <button type="button" id="stop-btn" class="stop-button" disabled aria-label="Arrêter l'enregistrement">
+                            <span class="stop-icon" aria-hidden="true">■</span>
                             Arrêter
                         </button>
-                        <button id="play-btn" class="play-button" disabled aria-label="Écouter l'enregistrement">
-                            <span class="play-icon">▶️</span>
+                        <button type="button" id="play-btn" class="play-button" disabled aria-label="Écouter l'enregistrement">
+                            <span class="play-icon" aria-hidden="true">▶</span>
                             Écouter
                         </button>
                     </div>
                 </div>
+
                 <div class="speaking-prompt">
                     <h3>Exercice de Parole</h3>
                     <p id="speaking-question">Décrivez votre routine matinale en détail.</p>
                 </div>
-                <div class="speaking-feedback" id="speaking-feedback">
-                    <!-- Feedback will be displayed here -->
-                </div>
+
+                <div class="speaking-feedback" id="speaking-feedback"></div>
             </div>
         </section>
 
         <!-- Writing Module -->
         <section id="writing" class="module" aria-labelledby="writing-title">
-            <h2 id="writing-title" class="module-title">Module Écrire</h2>
+            <div class="module-header">
+                <div>
+                    <span class="module-kicker">02 / Expression Écrite</span>
+                    <h2 id="writing-title" class="module-title">Module Écrire</h2>
+                </div>
+                <p class="module-subtitle">Rédigez un texte clair et structuré d'au moins 170 mots.</p>
+            </div>
+
             <div class="writing-container">
                 <div class="writing-prompt">
                     <h3>Exercice d'Écriture</h3>
-                    <p id="writing-question">Écrivez une lettre à un ami décrivant vos projets pour les vacances d'été. (Objectif: 170 mots)</p>
+                    <p id="writing-question">Écrivez une lettre à un ami décrivant vos projets pour les vacances d'été. (Objectif : 170 mots)</p>
                 </div>
+
                 <div class="writing-area">
-                    <textarea 
-                        id="writing-text" 
-                        class="writing-textarea" 
-                        placeholder="Commencez à écrire ici..."
-                        aria-label="Zone de texte pour l'exercice d'écriture">
-                    </textarea>
+                    <textarea id="writing-text" class="writing-textarea" placeholder="Commencez à écrire ici..." aria-label="Zone de texte pour l'exercice d'écriture"></textarea>
+                    <div class="writing-progress-track" aria-hidden="true">
+                        <div class="writing-progress-fill" id="writing-progress-fill"></div>
+                    </div>
                     <div class="writing-stats">
-                        <span class="word-count">Mots: <span id="word-count">0</span></span>
-                        <span class="char-count">Caractères: <span id="char-count">0</span></span>
-                        <span class="goal-indicator">Objectif: 170 mots</span>
+                        <span class="word-count">Mots : <span id="word-count">0</span></span>
+                        <span class="char-count">Caractères : <span id="char-count">0</span></span>
+                        <span class="goal-indicator">Objectif : 170 mots</span>
                     </div>
                 </div>
-                <div class="writing-feedback" id="writing-feedback">
-                    <!-- Feedback will be displayed here -->
+
+                <div class="writing-feedback" id="writing-feedback"></div>
+
+                <div class="writing-actions">
+                    <button type="button" id="submit-writing" class="submit-button">Soumettre</button>
                 </div>
-                <button id="submit-writing" class="submit-button">Soumettre</button>
             </div>
         </section>
 
         <!-- Reading Module -->
         <section id="reading" class="module" aria-labelledby="reading-title">
-            <h2 id="reading-title" class="module-title">Module Lire</h2>
+            <div class="module-header">
+                <div>
+                    <span class="module-kicker">03 / Compréhension Écrite</span>
+                    <h2 id="reading-title" class="module-title">Module Lire</h2>
+                </div>
+                <p class="module-subtitle">Lisez le passage puis répondez aux questions de compréhension.</p>
+            </div>
+
             <div class="reading-container">
                 <div class="reading-passage">
                     <h3>Texte à Lire</h3>
-                    <div class="passage-content" id="reading-passage">
-                        <!-- Reading passage will be loaded here -->
-                    </div>
+                    <div class="passage-content" id="reading-passage"></div>
                 </div>
                 <div class="reading-questions">
                     <h3>Questions de Compréhension</h3>
-                    <div id="reading-quiz">
-                        <!-- Questions will be loaded here -->
-                    </div>
+                    <div id="reading-quiz"></div>
                 </div>
             </div>
         </section>
 
         <!-- Listening Module -->
         <section id="listening" class="module" aria-labelledby="listening-title">
-            <h2 id="listening-title" class="module-title">Module Écouter</h2>
+            <div class="module-header">
+                <div>
+                    <span class="module-kicker">04 / Compréhension Orale</span>
+                    <h2 id="listening-title" class="module-title">Module Écouter</h2>
+                </div>
+                <p class="module-subtitle">Écoutez l'exercice en français canadien puis testez votre compréhension.</p>
+            </div>
+
             <div class="listening-container">
                 <div class="audio-controls">
                     <audio id="audio-player" controls>
@@ -209,16 +334,14 @@
                 </div>
                 <div class="listening-questions">
                     <h3>Questions de Compréhension</h3>
-                    <div id="listening-quiz">
-                        <!-- Questions will be loaded here -->
-                    </div>
+                    <div id="listening-quiz"></div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Loading Screen -->
-    <div id="loading" class="loading-overlay">
+    <div id="loading" class="loading-overlay" aria-hidden="true">
         <div class="loading-content">
             <div class="spinner"></div>
             <p>Chargement...</p>

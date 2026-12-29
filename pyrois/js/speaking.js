@@ -321,14 +321,9 @@ const Speaking = {
                 const elapsed = (Date.now() - this.startTime) / 1000;
                 this.elements.timerDisplay.textContent = Utils.formatTime(elapsed);
                 
-                // Change color based on progress toward 1-minute goal
-                if (elapsed >= 60) {
-                    this.elements.timerDisplay.style.color = '#10b981'; // Green
-                } else if (elapsed >= 45) {
-                    this.elements.timerDisplay.style.color = '#f59e0b'; // Orange
-                } else {
-                    this.elements.timerDisplay.style.color = '#1e40af'; // Blue
-                }
+                // Update semantic color class based on progress toward 1-minute goal
+                this.elements.timerDisplay.classList.toggle('timer-goal-met', elapsed >= 60);
+                this.elements.timerDisplay.classList.toggle('timer-goal-near', elapsed >= 45 && elapsed < 60);
             }
         }, 100);
     },
@@ -536,7 +531,8 @@ const Speaking = {
         this.elements.speakingFeedback.innerHTML = '';
         this.elements.playBtn.disabled = true;
         this.elements.timerDisplay.textContent = '00:00';
-        this.elements.timerDisplay.style.color = '#1e40af';
+        this.elements.timerDisplay.style.color = '';
+        this.elements.timerDisplay.classList.remove('timer-goal-met', 'timer-goal-near');
         this.speechAnalysis = null;
         this.recordedBlob = null;
     },

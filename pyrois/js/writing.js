@@ -173,16 +173,21 @@ const Writing = {
         if (!this.elements.goalIndicator || !this.currentPrompt) return;
         
         const target = this.currentPrompt.targetWords;
-        const percentage = (this.wordCount / target) * 100;
+        const percentage = Math.min((this.wordCount / target) * 100, 100);
+
+        const progressFill = Utils.$('#writing-progress-fill');
+        if (progressFill) {
+            progressFill.style.width = `${percentage}%`;
+        }
         
         if (this.wordCount >= target) {
-            this.elements.goalIndicator.textContent = `✅ Objectif atteint! (${this.wordCount}/${target} mots)`;
+            this.elements.goalIndicator.textContent = `Objectif atteint (${this.wordCount}/${target} mots)`;
             this.elements.goalIndicator.className = 'goal-indicator goal-reached';
         } else if (this.wordCount >= target * 0.8) {
-            this.elements.goalIndicator.textContent = `🎯 Presque! (${this.wordCount}/${target} mots)`;
+            this.elements.goalIndicator.textContent = `Presque (${this.wordCount}/${target} mots)`;
             this.elements.goalIndicator.className = 'goal-indicator goal-close';
         } else {
-            this.elements.goalIndicator.textContent = `Objectif: ${target} mots (${this.wordCount} actuellement)`;
+            this.elements.goalIndicator.textContent = `Objectif : ${target} mots (${this.wordCount} actuellement)`;
             this.elements.goalIndicator.className = 'goal-indicator';
         }
     },
@@ -197,14 +202,10 @@ const Writing = {
         const canSubmit = this.wordCount >= minWords;
         
         this.elements.submitBtn.disabled = !canSubmit;
-        
-        if (canSubmit) {
-            this.elements.submitBtn.textContent = 'Soumettre';
-            this.elements.submitBtn.style.background = '';
-        } else {
-            this.elements.submitBtn.textContent = `Minimum ${minWords} mots requis`;
-            this.elements.submitBtn.style.background = '#6b7280';
-        }
+        this.elements.submitBtn.style.background = '';
+        this.elements.submitBtn.textContent = canSubmit
+            ? 'Soumettre'
+            : `Minimum ${minWords} mots requis`;
     },
 
     /**

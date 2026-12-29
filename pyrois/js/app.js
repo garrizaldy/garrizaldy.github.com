@@ -24,6 +24,9 @@ const App = {
             // Setup application-wide event listeners
             this.bindGlobalEvents();
             
+            // Initialize theme toggle synced with main portfolio
+            this.initThemeToggle();
+            
             // Initialize navigation from URL
             Navigation.initFromURL();
             
@@ -189,43 +192,56 @@ const App = {
     },
 
     /**
+     * Initialize light/dark theme toggle synced with garrizaldy.github.io
+     */
+    initThemeToggle() {
+        const THEME_KEY = 'gs-theme';
+        const root = document.documentElement;
+        const toggle = Utils.$('#theme-toggle');
+
+        const getTheme = () => (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        const applyTheme = (theme, persist = false) => {
+            root.setAttribute('data-theme', theme);
+            if (toggle) {
+                const nextLabel = theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre';
+                toggle.setAttribute('aria-label', nextLabel);
+                toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+            }
+            if (persist) {
+                try {
+                    localStorage.setItem(THEME_KEY, theme);
+                } catch (_) {}
+            }
+        };
+
+        applyTheme(getTheme(), false);
+
+        if (toggle) {
+            Utils.addEvent(toggle, 'click', () => {
+                applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+            });
+        }
+    },
+
+    /**
      * Show welcome message for new users
      */
     showWelcomeMessage() {
         if (this.isFirstTimeUser) {
             const welcomeHTML = `
-                <div style="
-                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                    color: white;
-                    padding: 20px;
-                    border-radius: 12px;
-                    margin: 20px 0;
-                    text-align: center;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                ">
-                    <h2 style="margin-bottom: 16px;">🇫🇷 Bienvenue dans votre parcours d'apprentissage!</h2>
-                    <p style="margin-bottom: 16px; opacity: 0.9;">
-                        Vous êtes sur le point de commencer votre apprentissage du français niveau NCLC 5. 
-                        Cette application vous aidera à développer vos compétences en parole, écriture, lecture et écoute.
+                <div class="welcome-banner">
+                    <p class="welcome-banner-kicker">Bienvenue · Pyrois NCLC 5</p>
+                    <h2>Commencez votre parcours en français canadien</h2>
+                    <p>
+                        Développez vos quatre compétences essentielles pour atteindre le niveau NCLC 5, directement dans votre navigateur avec suivi automatique de votre progression.
                     </p>
-                    <div style="
-                        background: rgba(255,255,255,0.2);
-                        padding: 12px;
-                        border-radius: 8px;
-                        margin: 16px 0;
-                    ">
-                        <strong>Objectifs NCLC 5 :</strong><br>
-                        🗣️ Parler pendant 1 minute | ✍️ Écrire 170 mots | 📖 Comprendre des textes complexes | 👂 Suivre des conversations
+                    <div class="welcome-goals">
+                        <span class="welcome-goal-pill">Parler · 1 min</span>
+                        <span class="welcome-goal-pill">Écrire · 170 mots</span>
+                        <span class="welcome-goal-pill">Lire · Textes NCLC 5</span>
+                        <span class="welcome-goal-pill">Écouter · Audio fr-CA</span>
                     </div>
-                    <button onclick="App.closeWelcome()" style="
-                        background: white;
-                        color: #667eea;
-                        border: none;
-                        padding: 12px 24px;
-                        border-radius: 6px;
-                        font-weight: 600;
-                        cursor: pointer;
-                    ">Commencer l'aventure!</button>
+                    <button type="button" class="btn-action" onclick="App.closeWelcome()">Commencer l'aventure</button>
                 </div>
             `;
             
@@ -514,44 +530,23 @@ const App = {
      */
     showModal(title, content) {
         const modalHTML = `
-            <div class="modal-overlay" style="
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.5);
-                z-index: 1000;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-            ">
-                <div style="
-                    background: white;
-                    padding: 24px;
-                    border-radius: 12px;
-                    max-width: 80%;
-                    max-height: 80%;
-                    overflow-y: auto;
-                    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-                ">
-                    <h2 style="margin-bottom: 16px;">${title}</h2>
+            <div class="modal-overlay" role="dialog" aria-modal="true">
+                <div class="modal-card">
+                    <h2>${title}</h2>
                     <div>${content}</div>
-                    <button onclick="App.closeModal()" style="
-                        background: #1e40af;
-                        color: white;
-                        border: none;
-                        padding: 8px 16px;
-                        border-radius: 6px;
-                        margin-top: 16px;
-                        cursor: pointer;
-                    ">Fermer</button>
+                    <button type="button" class="btn-action" style="margin-top: 16px;" onclick="App.closeModal()">Fermer</button>
                 </div>
             </div>
         `;
         
         const modalDiv = Utils.createElement('div');
         modalDiv.innerHTML = modalHTML;
+        const overlay = modalDiv.querySelector('.modal-overlay');
+        if (overlay) {
+            Utils.addEvent(overlay, 'click', (e) => {
+                if (e.target === overlay) this.closeModal();
+            });
+        }
         document.body.appendChild(modalDiv);
     },
 
