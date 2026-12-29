@@ -338,27 +338,28 @@ const Listening = {
         audioContainer.querySelectorAll('.audio-synthesis-controls, .audio-synthesis-btn, .transcript-fallback').forEach(el => el.remove());
 
         // Replace the default audio player with synthesis controls + optional transcript toggle
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const controlsWrapper = Utils.createElement('div', { className: 'audio-synthesis-controls' });
         const playButton = this.createSynthesisPlayButton();
         const transcriptToggle = Utils.createElement('button', {
             type: 'button',
             className: 'transcript-toggle-btn',
             'aria-expanded': 'false'
-        }, 'Afficher la transcription');
+        }, tr('listen.showTranscript'));
 
         const transcriptDiv = Utils.createElement('div', {
             className: 'transcript-fallback',
             hidden: true
         }, `
-            <h4>Transcription de l'exercice d'écoute</h4>
-            <p>${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
+            <h4>${tr('listen.transcriptHeading')}</h4>
+            <p lang="fr-CA">${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
         `);
 
         Utils.addEvent(transcriptToggle, 'click', () => {
             const willShow = transcriptDiv.hidden;
             transcriptDiv.hidden = !willShow;
             transcriptToggle.setAttribute('aria-expanded', String(willShow));
-            transcriptToggle.textContent = willShow ? 'Masquer la transcription' : 'Afficher la transcription';
+            transcriptToggle.textContent = willShow ? tr('listen.hideTranscript') : tr('listen.showTranscript');
         });
 
         controlsWrapper.appendChild(playButton);
@@ -372,10 +373,11 @@ const Listening = {
      * Create play button for synthesized audio
      */
     createSynthesisPlayButton() {
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const playButton = Utils.createElement('button', {
             type: 'button',
             className: 'audio-synthesis-btn'
-        }, '▶ Écouter l\'exercice');
+        }, tr('listen.playExercise'));
 
         let isPlaying = false;
         let currentUtterance = null;
@@ -383,7 +385,7 @@ const Listening = {
         Utils.addEvent(playButton, 'click', () => {
             if (isPlaying) {
                 speechSynthesis.cancel();
-                playButton.textContent = '▶ Écouter l\'exercice';
+                playButton.textContent = tr('listen.playExercise');
                 isPlaying = false;
                 this.onAudioPause();
             } else {
@@ -393,19 +395,19 @@ const Listening = {
                 currentUtterance.pitch = 1;
                 
                 currentUtterance.onstart = () => {
-                    playButton.textContent = '⏸ Pause';
+                    playButton.textContent = tr('listen.pause');
                     isPlaying = true;
                     this.onAudioPlay();
                 };
                 
                 currentUtterance.onend = () => {
-                    playButton.textContent = '▶ Écouter l\'exercice';
+                    playButton.textContent = tr('listen.playExercise');
                     isPlaying = false;
                     this.onAudioEnded();
                 };
 
                 currentUtterance.onerror = () => {
-                    playButton.textContent = '▶ Écouter l\'exercice';
+                    playButton.textContent = tr('listen.playExercise');
                     isPlaying = false;
                 };
                 
@@ -420,14 +422,15 @@ const Listening = {
      * Show transcript as fallback when audio isn't available
      */
     showTranscriptFallback() {
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const audioContainer = this.elements.audioPlayer.parentNode;
         audioContainer.querySelectorAll('.transcript-fallback').forEach(el => el.remove());
 
         const transcriptDiv = Utils.createElement('div', {
             className: 'transcript-fallback'
         }, `
-            <h4>Transcription de l'exercice d'écoute</h4>
-            <p>${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
+            <h4>${tr('listen.transcriptHeading')}</h4>
+            <p lang="fr-CA">${this.currentExercise.transcript.replace(/\n/g, '<br>')}</p>
         `);
 
         audioContainer.insertBefore(transcriptDiv, this.elements.audioPlayer);

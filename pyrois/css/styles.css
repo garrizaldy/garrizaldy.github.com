@@ -444,6 +444,41 @@ select:focus-visible,
     transform: translateY(-1px);
 }
 
+/* WCAG 2.2 EN | FR Language Switcher */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    gap: 2px;
+}
+
+.lang-btn {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 0 0.55rem;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-btn:hover {
+    color: var(--ink);
+}
+
+.lang-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-on-solid);
+}
+
 .theme-toggle,
 .nav-toggle {
     min-width: 44px;  /* WCAG 2.2 Target Size */

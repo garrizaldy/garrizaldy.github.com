@@ -122,7 +122,9 @@ const Achievements = {
      * Create category section HTML
      */
     createCategorySection(categoryKey, achievements, earnedIds) {
-        const categoryTitle = this.categories[categoryKey];
+        const categoryTitle = window.PyroisI18n
+            ? window.PyroisI18n.t(`ach.cat.${categoryKey}`)
+            : this.categories[categoryKey];
         
         const section = Utils.createElement('div', {
             className: 'achievement-category'
@@ -149,13 +151,31 @@ const Achievements = {
     },
 
     /**
+     * Get localized title & description for an achievement
+     */
+    getLocalizedAchievement(achievement) {
+        if (window.PyroisI18n && window.PyroisI18n.getLang() === 'en') {
+            const titleKey = `ach.item.${achievement.id}.title`;
+            const descKey = `ach.item.${achievement.id}.desc`;
+            const title = window.PyroisI18n.t(titleKey);
+            const desc = window.PyroisI18n.t(descKey);
+            return {
+                title: title !== titleKey ? title : achievement.title,
+                description: desc !== descKey ? desc : achievement.description
+            };
+        }
+        return { title: achievement.title, description: achievement.description };
+    },
+
+    /**
      * Create individual achievement badge
      */
     createAchievementBadge(achievement, isEarned) {
+        const localized = this.getLocalizedAchievement(achievement);
         const badge = Utils.createElement('div', {
             className: `achievement-badge ${isEarned ? 'earned' : ''}`,
             'data-achievement-id': achievement.id,
-            title: achievement.description
+            title: localized.description
         });
 
         const icon = Utils.createElement('div', {
@@ -164,11 +184,11 @@ const Achievements = {
 
         const title = Utils.createElement('div', {
             className: 'achievement-title'
-        }, achievement.title);
+        }, localized.title);
 
         const description = Utils.createElement('div', {
             className: 'achievement-description'
-        }, achievement.description);
+        }, localized.description);
 
         const xpBadge = Utils.createElement('div', {
             className: 'achievement-xp'
@@ -244,28 +264,30 @@ const Achievements = {
      * Show detailed achievement information
      */
     showAchievementDetails(achievement, isEarned) {
+        const tr = (k, v) => (window.PyroisI18n ? window.PyroisI18n.t(k, v) : k);
+        const localized = this.getLocalizedAchievement(achievement);
         const progress = this.calculateAchievementProgress(achievement);
         
         let statusMessage = '';
         if (isEarned) {
-            statusMessage = 'Réalisation débloquée';
+            statusMessage = tr('ach.status.earned');
         } else if (progress > 0) {
-            statusMessage = `Progression : ${Math.round(progress)}%`;
+            statusMessage = tr('ach.status.progress', { pct: Math.round(progress) });
         } else {
-            statusMessage = 'Non débloquée';
+            statusMessage = tr('ach.status.locked');
         }
 
         const detailsHTML = `
             <div class="achievement-details-modal">
                 <div class="achievement-modal-body">
                     <div class="achievement-modal-icon">${achievement.icon}</div>
-                    <h3>${achievement.title}</h3>
-                    <p>${achievement.description}</p>
+                    <h3>${localized.title}</h3>
+                    <p>${localized.description}</p>
                     <div class="achievement-modal-status ${isEarned ? 'is-earned' : 'is-pending'}">
                         ${statusMessage}
                     </div>
                     <div class="achievement-modal-reward">
-                        Récompense : ${achievement.xp} XP
+                        ${tr('ach.reward', { xp: achievement.xp })}
                     </div>
                     ${!isEarned && progress > 0 ? `
                         <div class="achievement-progress" style="margin-bottom: 16px;">
@@ -273,7 +295,7 @@ const Achievements = {
                         </div>
                     ` : ''}
                     <div>
-                        <button type="button" class="btn-action" onclick="Achievements.closeDetails()">Fermer</button>
+                        <button type="button" class="btn-action" onclick="Achievements.closeDetails()">${tr('btn.close')}</button>
                     </div>
                 </div>
             </div>
@@ -309,6 +331,7 @@ const Achievements = {
      * Add achievement statistics
      */
     addAchievementStats(earned, available) {
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const statsContainer = Utils.createElement('div', {
             className: 'achievement-stats'
         });
@@ -323,23 +346,23 @@ const Achievements = {
         }, 0);
 
         statsContainer.innerHTML = `
-            <h4 class="achievement-stats-title">Statistiques des réalisations</h4>
+            <h4 class="achievement-stats-title">${tr('ach.stats.title')}</h4>
             <div class="achievement-stats-grid">
                 <div class="achievement-stat-card">
                     <div class="achievement-stat-value is-success">${totalEarned}</div>
-                    <div class="achievement-stat-label">Débloquées</div>
+                    <div class="achievement-stat-label">${tr('ach.stats.unlocked')}</div>
                 </div>
                 <div class="achievement-stat-card">
                     <div class="achievement-stat-value is-accent">${percentage}%</div>
-                    <div class="achievement-stat-label">Progression</div>
+                    <div class="achievement-stat-label">${tr('ach.stats.progress')}</div>
                 </div>
                 <div class="achievement-stat-card">
                     <div class="achievement-stat-value is-warning">${Utils.formatNumber(totalXPEarned)}</div>
-                    <div class="achievement-stat-label">XP gagnés</div>
+                    <div class="achievement-stat-label">${tr('ach.stats.xp')}</div>
                 </div>
                 <div class="achievement-stat-card">
                     <div class="achievement-stat-value">${totalAvailable - totalEarned}</div>
-                    <div class="achievement-stat-label">Restantes</div>
+                    <div class="achievement-stat-label">${tr('ach.stats.remaining')}</div>
                 </div>
             </div>
         `;

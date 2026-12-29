@@ -72,7 +72,9 @@ const Progress = {
         if (progressBar && progressText) {
             const percentage = progress.overall.nclc5Progress;
             progressBar.style.width = `${percentage}%`;
-            progressText.textContent = `Progression NCLC 5: ${percentage}%`;
+            progressText.textContent = window.PyroisI18n
+                ? window.PyroisI18n.t('progress.label', { pct: percentage })
+                : `NCLC 5 Progress: ${percentage}%`;
         }
 
         // Update skill progress cards

@@ -409,42 +409,69 @@ window.AssessmentData = {
         {
             id: 'w1',
             title: 'Courriel professionnel — Demande d\'aménagement',
+            titleEn: 'Workplace Email — Schedule Adjustment Request',
             category: 'Milieu de travail · NCLC 5–6',
+            categoryEn: 'Workplace · NCLC 5–6',
             targetWords: 170,
             prompt: "Vous travaillez dans une entreprise canadienne et vous souhaitez suivre un cours de perfectionnement en français deux soirs par semaine. Écrivez un courriel poli et structuré à votre gestionnaire pour expliquer votre projet, demander à terminer 30 minutes plus tôt les mardis et jeudis, et proposer comment vous compenserez ce temps.",
+            promptEn: "You work at a Canadian company and want to take an evening French improvement course twice a week. Write a polite, structured email in French to your manager explaining your plan, requesting to finish 30 minutes early on Tuesdays and Thursdays, and proposing how you will make up the time.",
             checklist: [
                 "Formule d'appel et salutation professionnelle (ex. Bonjour Madame / Monsieur…)",
                 "Présentation claire de votre demande et de vos raisons",
                 "Proposition concrète pour rattraper ou organiser votre horaire",
                 "Formule de politesse finale (ex. Cordialement / Merci de votre compréhension)"
             ],
+            checklistEn: [
+                "Professional greeting in French (e.g., Bonjour Madame / Monsieur…)",
+                "Clear explanation of your request and motivation",
+                "Concrete plan for making up or organizing your work hours",
+                "Polite closing formula (e.g., Cordialement / Merci de votre compréhension)"
+            ],
             keywords: ['bonjour', 'cours', 'français', 'horaire', 'travail', 'mardi', 'jeudi', 'merci', 'cordialement', 'équipe', 'temps', 'demande']
         },
         {
             id: 'w2',
             title: 'Lettre à un ami — Installation dans une nouvelle ville',
+            titleEn: 'Letter to a Friend — Settling into a New City',
             category: 'Vie quotidienne · NCLC 5',
+            categoryEn: 'Daily Life · NCLC 5',
             targetWords: 170,
             prompt: "Vous venez de vous installer dans une nouvelle ville au Canada depuis quelques mois. Écrivez un message détaillé à un(e) ami(e) pour lui raconter votre nouveau quartier, votre travail ou vos études, une difficulté que vous avez surmontée, et vos projets pour les prochains mois.",
+            promptEn: "You recently moved to a new city in Canada a few months ago. Write a detailed message in French to a friend describing your new neighbourhood, your job or studies, one challenge you overcame, and your plans for the coming months.",
             checklist: [
                 "Salutation chaleureuse et nouvelles personnelles",
                 "Description de votre logement, quartier ou quotidien",
                 "Récit au passé d'un défi ou moment marquant",
                 "Projets futurs et invitation à garder le contact"
             ],
+            checklistEn: [
+                "Warm greeting and personal update",
+                "Description of your home, neighbourhood, or daily routine",
+                "Past-tense story about a challenge or memorable moment",
+                "Future plans and invitation to stay in touch"
+            ],
             keywords: ['salut', 'cher', 'ville', 'quartier', 'travail', 'canada', 'logement', 'semaine', 'mois', 'projet', 'bientôt', 'nouvelles']
         },
         {
             id: 'w3',
             title: 'Opinion argumentée — Télétravail et vie de quartier',
+            titleEn: 'Structured Opinion — Remote Work & Local Neighbourhoods',
             category: 'Société & Opinion · NCLC 6–7',
+            categoryEn: 'Society & Opinion · NCLC 6–7',
             targetWords: 180,
             prompt: "Un journal local demande l'avis de ses lecteurs : « Le télétravail est-il bénéfique pour l'équilibre de vie et les quartiers résidentiels? » Rédigez une réponse structurée présentant votre point de vue avec au moins deux arguments développés, un exemple concret et une brève conclusion.",
+            promptEn: "A local newspaper asks readers: 'Is remote work beneficial for work-life balance and residential neighbourhoods?' Write a structured response in French presenting your viewpoint with at least two developed arguments, one concrete example, and a brief conclusion.",
             checklist: [
                 "Introduction claire qui pose votre position",
                 "Deux arguments distincts reliés par des connecteurs logiques",
                 "Un exemple concret tiré de la vie quotidienne ou professionnelle",
                 "Conclusion synthétique qui résume votre avis"
+            ],
+            checklistEn: [
+                "Clear introduction stating your position",
+                "Two distinct arguments linked with French logical connectors",
+                "One concrete example from daily or work life",
+                "Concise conclusion summarizing your point of view"
             ],
             keywords: ['télétravail', 'bureau', 'transport', 'temps', 'équilibre', 'quartier', 'équipe', 'avantage', 'cependant', 'exemple', 'conclusion', 'avis']
         }
@@ -454,37 +481,61 @@ window.AssessmentData = {
         {
             id: 's1',
             title: 'Routine et équilibre de vie',
+            titleEn: 'Daily Routine & Work-Life Balance',
             category: 'Vie quotidienne · NCLC 5',
+            categoryEn: 'Daily Life · NCLC 5',
             targetSeconds: 60,
             prompt: "Décrivez une journée typique de votre semaine (travail, études, déplacements, loisirs) et expliquez ce que vous aimeriez améliorer dans votre organisation pour avoir un meilleur équilibre.",
+            promptEn: "In French, describe a typical weekday (work, studies, commute, hobbies) and explain what you would like to improve in your schedule for better work-life balance.",
             hints: [
                 "Commencez par situer votre rythme habituel (le matin, pendant la journée, le soir).",
                 "Utilisez des marqueurs temporels : d'abord, ensuite, puis, enfin.",
                 "Terminez avec un souhait au conditionnel : j'aimerais, je voudrais..."
+            ],
+            hintsEn: [
+                "Start by outlining your usual pace (le matin, pendant la journée, le soir).",
+                "Use French time markers: d'abord, ensuite, puis, enfin.",
+                "Finish with a conditional wish: j'aimerais, je voudrais..."
             ]
         },
         {
             id: 's2',
             title: 'Conseiller un nouvel arrivant',
+            titleEn: 'Advising a Newcomer to Canada',
             category: 'Expérience & Conseils · NCLC 5–6',
+            categoryEn: 'Experience & Advice · NCLC 5–6',
             targetSeconds: 75,
             prompt: "Un ami arrive bientôt au Canada pour la première fois et vous demande vos meilleurs conseils pour réussir ses premiers mois (logement, hiver, intégration, pratique du français). Parlez-lui pendant au moins une minute.",
+            promptEn: "A friend is moving to Canada for the first time and asks for your best advice for their first few months (housing, winter, settling in, practicing French). Speak in French for at least one minute.",
             hints: [
                 "Donnez 2 ou 3 conseils pratiques précis avec des exemples.",
                 "Utilisez des expressions de conseil : je te conseille de, il vaut mieux, n'hésite pas à...",
                 "Mentionnez un défi réaliste et comment le surmonter."
+            ],
+            hintsEn: [
+                "Give 2 or 3 practical tips with concrete examples.",
+                "Use French advice phrases: je te conseille de, il vaut mieux, n'hésite pas à...",
+                "Mention one realistic challenge and how to handle it."
             ]
         },
         {
             id: 's3',
             title: 'Donner et justifier son opinion',
+            titleEn: 'Expressing & Justifying an Opinion',
             category: 'Argumentation · NCLC 6–7',
+            categoryEn: 'Argumentation · NCLC 6–7',
             targetSeconds: 90,
             prompt: "Selon vous, faut-il privilégier les transports en commun ou la voiture dans les grandes villes canadiennes? Présentez votre opinion avec deux raisons précises et une nuance.",
+            promptEn: "In French, discuss whether major Canadian cities should prioritize public transit or cars. Present your viewpoint with two clear reasons and one nuance.",
             hints: [
                 "Annoncez clairement votre point de vue dès les premières secondes.",
                 "Développez deux raisons (coût, environnement, circulation, hiver).",
                 "Ajoutez une nuance avec « cependant », « toutefois » ou « par contre »."
+            ],
+            hintsEn: [
+                "State your viewpoint clearly in the first few seconds.",
+                "Develop two concrete reasons (cost, environment, traffic, winter).",
+                "Add a nuance using « cependant », « toutefois », or « par contre »."
             ]
         }
     ]
