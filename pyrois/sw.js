@@ -3,15 +3,15 @@
  * Enables 100% free, zero-server offline training and NCLC assessment.
  */
 
-const CACHE_NAME = 'pyrois-nclc-v2';
+const CACHE_NAME = 'pyrois-nclc-v3';
 const ASSETS = [
     './',
     './index.html',
     './assessment.html',
     './manifest.webmanifest',
-    './css/styles.css',
-    './css/components.css',
-    './css/assessment.css',
+    './css/styles.css?v=3',
+    './css/components.css?v=3',
+    './css/assessment.css?v=3',
     './js/utils.js',
     './js/storage.js',
     './js/progress.js',

@@ -45,36 +45,37 @@
 .mode-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.28rem;
+    gap: 0.3rem;
+    padding: 0.3rem;
     background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
 }
 
 .mode-btn {
-    border: none;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--ink-secondary);
-    padding: 0.48rem 0.9rem;
-    border-radius: 7px;
-    font-size: 0.84rem;
+    min-height: 44px; /* WCAG 2.2 Target Size */
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .mode-btn[aria-pressed="true"] {
-    background: var(--bg-elevated);
-    color: var(--ink);
-    box-shadow: var(--shadow-sm);
+    background: var(--accent);
+    color: var(--accent-on-solid);
+    border-color: var(--accent);
 }
 
 .mode-hint {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-    margin-top: 0.5rem;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    margin-top: 0.55rem;
     text-align: right;
 }
 
@@ -82,6 +83,7 @@
 .full-exam-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--aqua-surface);
     border-radius: var(--radius-xl);
     padding: var(--space-8);
     margin-bottom: var(--space-6);
@@ -115,11 +117,11 @@
 
 .meta-pill {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-secondary);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    padding: 0.28rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--aqua-on-surface);
+    background: var(--aqua-surface);
+    padding: 0.3rem 0.68rem;
     border-radius: 6px;
 }
 
@@ -159,12 +161,12 @@
 .assess-card h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 1.6rem;
+    font-size: 1.65rem;
     margin-bottom: 0.2rem;
 }
 
 .assess-card p {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--ink-secondary);
     margin-bottom: 0;
 }
@@ -181,8 +183,8 @@
 
 .assess-meta-mono {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-muted);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
 }
 
 /* Active Runner Shell */
@@ -219,21 +221,23 @@
 
 .step-badge {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 500;
-    padding: 0.28rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
     border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--aqua-surface);
+    color: var(--aqua-on-surface);
 }
 
 .level-badge {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 0.26rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.28rem 0.68rem;
     border-radius: 6px;
     background: var(--bg-subtle);
-    color: var(--ink-secondary);
+    color: var(--ink);
+    border: 1px solid var(--border);
 }
 
 .runner-timer {
@@ -341,9 +345,10 @@
     display: flex;
     align-items: flex-start;
     gap: 0.85rem;
+    min-height: 52px;
     padding: 0.95rem 1.15rem;
     border-radius: var(--radius-md);
-    border: 1px solid var(--border-strong);
+    border: 1.5px solid var(--border-strong);
     background: var(--bg);
     cursor: pointer;
     text-align: left;
@@ -373,14 +378,14 @@
 
 .mcq-letter {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    width: 26px;
-    height: 26px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
     border-radius: 6px;
     border: 1px solid var(--border-strong);
     background: var(--bg-elevated);
-    color: var(--ink-secondary);
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -390,26 +395,31 @@
 .mcq-option.is-selected .mcq-letter {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-on-solid);
 }
 
 .mcq-option.is-correct .mcq-letter {
     background: var(--success);
     border-color: var(--success);
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .mcq-option.is-incorrect .mcq-letter {
     background: var(--danger);
     border-color: var(--danger);
-    color: #fff;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .mcq-option.is-correct .mcq-letter,
+[data-theme="dark"] .mcq-option.is-incorrect .mcq-letter {
+    color: #071526;
 }
 
 .mcq-text {
     font-size: 0.96rem;
     color: var(--ink);
     line-height: 1.5;
-    padding-top: 0.1rem;
+    padding-top: 0.12rem;
 }
 
 /* Instant Practice Feedback */
@@ -417,9 +427,9 @@
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-md);
     margin-bottom: var(--space-6);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     line-height: 1.55;
-    border-left: 3px solid var(--accent);
+    border-left: 4px solid var(--accent);
     background: var(--bg);
 }
 
@@ -442,21 +452,22 @@
 }
 
 .prompt-chip {
-    padding: 0.42rem 0.85rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
     border-radius: 8px;
     border: 1px solid var(--border-strong);
     background: var(--bg);
-    color: var(--ink-secondary);
-    font-size: 0.82rem;
-    font-weight: 500;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
     cursor: pointer;
     transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .prompt-chip[aria-pressed="true"] {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    background: var(--accent);
+    color: var(--accent-on-solid);
+    border-color: var(--accent);
 }
 
 .checklist-box {
@@ -469,10 +480,11 @@
 
 .checklist-box h4 {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-bottom: 0.5rem;
 }
 
@@ -480,7 +492,7 @@
     padding-left: 1.15rem;
     display: grid;
     gap: 0.35rem;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--ink-secondary);
 }
 
@@ -493,19 +505,23 @@
 .rubric-check {
     display: flex;
     align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.75rem 0.95rem;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
     background: var(--bg);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--ink);
 }
 
 .rubric-check input {
-    margin-top: 0.25rem;
+    width: 20px;
+    height: 20px;
+    margin-top: 0.15rem;
     accent-color: var(--accent);
+    flex-shrink: 0;
 }
 
 .live-transcript-box {
@@ -514,7 +530,7 @@
     background: var(--bg);
     border: 1px dashed var(--border-strong);
     border-radius: var(--radius-md);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--ink-secondary);
     min-height: 70px;
 }
@@ -540,9 +556,10 @@
     background: var(--bg);
     color: var(--ink);
     border: 1px solid var(--border-strong);
+    min-height: 44px;
     padding: 0.7rem 1.2rem;
-    border-radius: 9px;
-    font-size: 0.88rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -553,11 +570,12 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-    border-color: var(--ink);
+    border-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .btn-ghost:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
