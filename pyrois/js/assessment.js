@@ -1,5 +1,5 @@
 /**
- * Pyrois — Full 4-Skill Client-Side NCLC Assessment Engine
+ * Pyrois — Full 4-Skill Client-Side NCLC Assessment Engine (EN default / FR toggle)
  * Zero server cost · 100% private in-browser execution · Offline-ready
  */
 
@@ -16,13 +16,12 @@
         type: null,   // 'full' | 'reading' | 'listening' | 'writing' | 'speaking'
         steps: [],
         index: 0,
-        answers: {},  // stepIndex -> { choice, text, writingEval, speaking }
+        answers: {},
         timerId: null,
         timeLeft: 0,
         speechRate: 0.85,
         playCounts: {},
         isSpeakingAudio: false,
-        // Speaking recorder runtime
         mediaRecorder: null,
         mediaStream: null,
         audioChunks: [],
@@ -34,6 +33,9 @@
 
     const $ = (sel) => document.querySelector(sel);
     const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const tr = (k, v = {}) => (window.PyroisI18n ? window.PyroisI18n.t(k, v) : k);
+    const isFr = () => (window.PyroisI18n ? window.PyroisI18n.getLang() === 'fr' : false);
+    const dateLocale = () => (isFr() ? 'fr-CA' : 'en-CA');
 
     /* ======================================================================
        Utilities & NCLC Mapping
@@ -45,6 +47,13 @@
             if (clamped >= band.min) return band;
         }
         return window.AssessmentData.nclcScale[window.AssessmentData.nclcScale.length - 1];
+    }
+
+    function getBandText(level) {
+        return {
+            badge: tr(`band.${level}.badge`),
+            milestone: tr(`band.${level}.milestone`)
+        };
     }
 
     function shuffleOptions(question) {
@@ -107,11 +116,9 @@
         const words = countWords(raw);
         const target = promptObj.targetWords || 170;
 
-        // 1. Length (25 pts)
         const lengthRatio = Math.min(words / target, 1);
         const lengthScore = Math.round(lengthRatio * 25);
 
-        // 2. Structure & paragraphs (15 pts)
         const sentences = raw.split(/[.!?]+/).filter((s) => s.trim().length > 4).length;
         const paragraphs = raw.split(/\n\s*\n/).filter((p) => p.trim().length > 10).length;
         let structureScore = 0;
@@ -122,31 +129,24 @@
         else if (paragraphs >= 2) structureScore += 5;
         else if (words >= 40) structureScore += 2;
 
-        // 3. Discourse connectors (20 pts)
         const foundConnectors = FRENCH_CONNECTORS.filter((c) => lower.includes(c));
         const connectorScore = Math.min(20, foundConnectors.length * 4);
 
-        // 4. Lexical diversity & French diacritics (15 pts)
         const tokens = (lower.match(/[a-zàâäéèêëïîôöùûüÿçœ'-]+/g) || []).filter((w) => w.length > 2);
         const uniqueTokens = new Set(tokens);
         const ttr = tokens.length > 0 ? uniqueTokens.size / tokens.length : 0;
         const hasAccents = /[àâäéèêëïîôöùûüÿçœ]/i.test(raw);
         let lexicalScore = 0;
-        if (tokens.length >= 30) {
-            lexicalScore += Math.min(10, Math.round(ttr * 16));
-        } else if (tokens.length >= 10) {
-            lexicalScore += 4;
-        }
+        if (tokens.length >= 30) lexicalScore += Math.min(10, Math.round(ttr * 16));
+        else if (tokens.length >= 10) lexicalScore += 4;
         if (hasAccents) lexicalScore += 5;
 
-        // 5. Prompt relevance / keyword coverage (15 pts)
         const keywords = promptObj.keywords || [];
         const matchedKeywords = keywords.filter((kw) => lower.includes(kw.toLowerCase()));
         const relevanceScore = keywords.length > 0
             ? Math.min(15, Math.round((matchedKeywords.length / Math.min(keywords.length, 6)) * 15))
             : 10;
 
-        // 6. Verb tense variety (10 pts)
         const hasPast = /\b(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\s+[a-zà-ÿ]+(é|i|u|is|it)\b|\b[a-zà-ÿ]+(ais|ait|ions|iez|aient)\b/i.test(raw);
         const hasFutureOrCond = /\b(vais|vas|va|allons|allez|vont)\s+[a-zà-ÿ]+(er|ir|re)\b|\b[a-zà-ÿ]+(erai|eras|era|erons|erez|eront|erais|erait|erions|eriez|eraient)\b|\b(aimerais|voudrais|pourrais|devrais)\b/i.test(raw);
         let tenseScore = words >= 25 ? 4 : 0;
@@ -155,25 +155,13 @@
 
         const total = Math.min(100, lengthScore + structureScore + connectorScore + lexicalScore + relevanceScore + tenseScore);
 
-        const tips = [];
-        if (words < target) {
-            tips.push(`Développez votre texte jusqu'à ${target} mots (actuellement ${words} mots).`);
-        }
-        if (paragraphs < 2) {
-            tips.push("Organisez votre texte en au moins 2 ou 3 paragraphes distincts (introduction, développement, conclusion).");
-        }
-        if (foundConnectors.length < 3) {
-            tips.push("Ajoutez davantage de connecteurs logiques (ex. d'abord, ensuite, cependant, parce que, en conclusion).");
-        }
-        if (!hasAccents) {
-            tips.push("Pensez à utiliser les accents français (é, è, ê, à, ç) pour une orthographe soignée.");
-        }
-        if (!hasPast || !hasFutureOrCond) {
-            tips.push("Variez les temps verbaux (passé composé/imparfait et futur ou conditionnel) pour atteindre NCLC 5–6.");
-        }
-        if (tips.length === 0) {
-            tips.push("Très bonne maîtrise rédactionnelle : structure claire, vocabulaire varié et longueur conforme aux attentes NCLC.");
-        }
+        const tipKeys = [];
+        if (words < target) tipKeys.push({ key: 'tip.write.length', vars: { target, words } });
+        if (paragraphs < 2) tipKeys.push({ key: 'tip.write.paragraphs', vars: {} });
+        if (foundConnectors.length < 3) tipKeys.push({ key: 'tip.write.connectors', vars: {} });
+        if (!hasAccents) tipKeys.push({ key: 'tip.write.accents', vars: {} });
+        if (!hasPast || !hasFutureOrCond) tipKeys.push({ key: 'tip.write.tenses', vars: {} });
+        if (tipKeys.length === 0) tipKeys.push({ key: 'tip.write.great', vars: {} });
 
         return {
             score: total,
@@ -191,7 +179,8 @@
                 relevance: { score: relevanceScore, max: 15 },
                 tenses: { score: tenseScore, max: 10 }
             },
-            tips
+            tipKeys,
+            tips: tipKeys.map((item) => tr(item.key, item.vars))
         };
     }
 
@@ -202,27 +191,19 @@
         const checkedCount = Object.values(checks).filter(Boolean).length;
         const transcriptWords = countWords(speakingData.transcript || '');
 
-        // Duration component (45 pts) — if user only used self-eval without mic, allow rubric weight
         let durationPts = Math.min(45, Math.round((duration / target) * 45));
         let rubricPts = Math.round((checkedCount / 4) * 45);
         let transcriptBonus = transcriptWords >= 35 ? 10 : Math.round((transcriptWords / 35) * 10);
 
-        // Graceful fallback if no microphone recording was made, using guided rubric + notes
         if (duration === 0 && checkedCount > 0) {
             durationPts = Math.round((checkedCount / 4) * 35);
         }
 
         const total = Math.min(100, durationPts + rubricPts + transcriptBonus);
-        const tips = [];
-        if (duration < target) {
-            tips.push(`Visez une prise de parole continue d'au moins ${target} secondes (enregistré : ${Math.round(duration)} s).`);
-        }
-        if (checkedCount < 3) {
-            tips.push("Réécoutez votre enregistrement en travaillant la fluidité, l'articulation et les connecteurs.");
-        }
-        if (tips.length === 0) {
-            tips.push("Excellente aisance orale et bon respect de la durée cible NCLC.");
-        }
+        const tipKeys = [];
+        if (duration < target) tipKeys.push({ key: 'tip.speak.duration', vars: { target, sec: Math.round(duration) } });
+        if (checkedCount < 3) tipKeys.push({ key: 'tip.speak.rubric', vars: {} });
+        if (tipKeys.length === 0) tipKeys.push({ key: 'tip.speak.great', vars: {} });
 
         return {
             score: total,
@@ -230,12 +211,13 @@
             target,
             checkedCount,
             transcriptWords,
-            tips
+            tipKeys,
+            tips: tipKeys.map((item) => tr(item.key, item.vars))
         };
     }
 
     /* ======================================================================
-       Speech Synthesis Helper (safe with French apostrophes, fr-CA preferred)
+       Speech Synthesis Helper
        ====================================================================== */
 
     function getFrenchVoice() {
@@ -267,7 +249,7 @@
         const apply = (theme, persist = false) => {
             root.setAttribute('data-theme', theme);
             if (btn) {
-                btn.setAttribute('aria-label', theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
+                btn.setAttribute('aria-label', theme === 'dark' ? tr('nav.themeLight') : tr('nav.themeDark'));
                 btn.setAttribute('aria-pressed', String(theme === 'dark'));
             }
             if (persist) {
@@ -278,6 +260,10 @@
         apply(getTheme(), false);
         if (btn) {
             btn.addEventListener('click', () => apply(getTheme() === 'dark' ? 'light' : 'dark', true));
+        }
+
+        if (window.PyroisI18n) {
+            window.PyroisI18n.onChange(() => apply(getTheme(), false));
         }
     }
 
@@ -297,7 +283,6 @@
             localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 25)));
         } catch (_) {}
 
-        // Also sync assessed scores back into Pyrois Dashboard progress
         try {
             const raw = localStorage.getItem(PROGRESS_KEY);
             if (!raw) return;
@@ -329,7 +314,6 @@
                 prog.speaking.lastActivity = now;
             }
 
-            // Recompute NCLC 5 overall progress percentage
             const sPct = Math.min((prog.speaking.maxDuration || 0) / 60, 1) * 25;
             const wPct = Math.min((prog.writing.maxWordCount || 0) / 170, 1) * 25;
             const rPct = Math.min((prog.reading.comprehensionScore || 0) / 80, 1) * 25;
@@ -354,13 +338,15 @@
 
         container.hidden = false;
         list.innerHTML = history.slice(0, 6).map((item) => {
-            const dateStr = new Date(item.date).toLocaleDateString('fr-CA', {
+            const dateStr = new Date(item.date).toLocaleDateString(dateLocale(), {
                 year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
             });
+            const title = item.type ? tr(`session.${item.type}`) : item.title;
+            const modeLabel = item.mode === 'exam' ? tr('assess.modeExam') : tr('assess.modePractice');
             return `
                 <div class="history-row">
                     <div>
-                        <div class="history-title">${escapeHTML(item.title)} · ${escapeHTML(item.mode === 'exam' ? 'Examen' : 'Pratique')}</div>
+                        <div class="history-title">${escapeHTML(title)} · ${escapeHTML(modeLabel)}</div>
                         <div class="history-date">${escapeHTML(dateStr)}</div>
                     </div>
                     <div class="history-score">${escapeHTML(item.nclcLabel)} (${item.overallScore}%)</div>
@@ -398,19 +384,10 @@
 
     function buildSteps(type) {
         const data = window.AssessmentData;
-        if (type === 'reading') {
-            return data.reading.map(shuffleOptions);
-        }
-        if (type === 'listening') {
-            return data.listening.map(shuffleOptions);
-        }
-        if (type === 'writing') {
-            return [{ type: 'writing', prompts: data.writingPrompts, selectedPromptIndex: 0 }];
-        }
-        if (type === 'speaking') {
-            return [{ type: 'speaking', prompts: data.speakingPrompts, selectedPromptIndex: 0 }];
-        }
-        // 'full' — Complete 4-skill NCLC Diagnostic (18 steps: 8 Reading + 8 Listening + 1 Writing + 1 Speaking)
+        if (type === 'reading') return data.reading.map(shuffleOptions);
+        if (type === 'listening') return data.listening.map(shuffleOptions);
+        if (type === 'writing') return [{ type: 'writing', prompts: data.writingPrompts, selectedPromptIndex: 0 }];
+        if (type === 'speaking') return [{ type: 'speaking', prompts: data.speakingPrompts, selectedPromptIndex: 0 }];
         const readingSteps = pickRandom(data.reading, 8).map(shuffleOptions);
         const listeningSteps = pickRandom(data.listening, 8).map(shuffleOptions);
         return [
@@ -421,17 +398,6 @@
         ];
     }
 
-    function getSessionTitle(type) {
-        const titles = {
-            full: 'Évaluation complète NCLC (4 compétences)',
-            reading: 'Compréhension écrite (NCLC 4–7)',
-            listening: 'Compréhension orale (NCLC 4–7)',
-            writing: 'Expression écrite (Rubrique NCLC)',
-            speaking: 'Expression orale (Rubrique NCLC)'
-        };
-        return titles[type] || 'Évaluation NCLC';
-    }
-
     function startAssessment(type) {
         stopTimersAndMedia();
         state.type = type;
@@ -440,7 +406,6 @@
         state.answers = {};
         state.playCounts = {};
 
-        // Total exam timer (in seconds)
         const durations = { full: 40 * 60, reading: 18 * 60, listening: 18 * 60, writing: 25 * 60, speaking: 8 * 60 };
         state.timeLeft = durations[type] || 20 * 60;
 
@@ -453,24 +418,24 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function startSessionTimer() {
+    function updateTimerDisplay() {
         const timerEl = $('#runner-timer');
-        const update = () => {
-            if (!timerEl) return;
-            if (state.mode === 'practice') {
-                timerEl.textContent = 'Mode Pratique';
-                timerEl.classList.remove('is-urgent');
-                return;
-            }
-            timerEl.textContent = `Temps restant · ${formatMMSS(state.timeLeft)}`;
-            timerEl.classList.toggle('is-urgent', state.timeLeft <= 120);
-        };
+        if (!timerEl) return;
+        if (state.mode === 'practice') {
+            timerEl.textContent = tr('runner.practiceBadge');
+            timerEl.classList.remove('is-urgent');
+            return;
+        }
+        timerEl.textContent = tr('runner.timeLeft', { time: formatMMSS(state.timeLeft) });
+        timerEl.classList.toggle('is-urgent', state.timeLeft <= 120);
+    }
 
-        update();
+    function startSessionTimer() {
+        updateTimerDisplay();
         if (state.mode === 'exam') {
             state.timerId = setInterval(() => {
                 state.timeLeft--;
-                update();
+                updateTimerDisplay();
                 if (state.timeLeft <= 0) {
                     finishAssessment();
                 }
@@ -493,41 +458,27 @@
         const total = state.steps.length;
         const pct = Math.round(((state.index + 1) / total) * 100);
 
-        $('#runner-step-badge').textContent = `Étape ${state.index + 1} / ${total}`;
-        $('#runner-skill-badge').textContent = getSkillLabel(step.type) + (step.level ? ` · ${step.level}` : '');
+        $('#runner-step-badge').textContent = tr('runner.step', { cur: state.index + 1, total });
+        $('#runner-skill-badge').textContent = tr(`skill.${step.type}`) + (step.level ? ` · ${step.level}` : '');
         $('#runner-progress-fill').style.width = `${pct}%`;
+        updateTimerDisplay();
 
         const card = $('#runner-card');
         card.innerHTML = '';
 
-        if (step.type === 'reading') {
-            renderReadingStep(card, step);
-        } else if (step.type === 'listening') {
-            renderListeningStep(card, step);
-        } else if (step.type === 'writing') {
-            renderWritingStep(card, step);
-        } else if (step.type === 'speaking') {
-            renderSpeakingStep(card, step);
-        }
+        if (step.type === 'reading') renderReadingStep(card, step);
+        else if (step.type === 'listening') renderListeningStep(card, step);
+        else if (step.type === 'writing') renderWritingStep(card, step);
+        else if (step.type === 'speaking') renderSpeakingStep(card, step);
 
         updateFooterControls();
     }
 
-    function getSkillLabel(type) {
-        const labels = {
-            reading: 'Compréhension écrite',
-            listening: 'Compréhension orale',
-            writing: 'Expression écrite',
-            speaking: 'Expression orale'
-        };
-        return labels[type] || type;
-    }
-
     function renderReadingStep(container, step) {
         container.innerHTML = `
-            <p class="runner-context">${escapeHTML(step.context)}</p>
-            <div class="passage-box">${escapeHTML(step.passage)}</div>
-            <h2 class="runner-question">${escapeHTML(step.question)}</h2>
+            <p class="runner-context" lang="fr-CA">${escapeHTML(step.context)}</p>
+            <div class="passage-box" lang="fr-CA">${escapeHTML(step.passage)}</div>
+            <h2 class="runner-question" lang="fr-CA">${escapeHTML(step.question)}</h2>
             <div class="mcq-options" id="mcq-options"></div>
             <div id="practice-feedback-slot"></div>
         `;
@@ -537,24 +488,26 @@
     function renderListeningStep(container, step) {
         const hasTTS = 'speechSynthesis' in window;
         const plays = state.playCounts[state.index] || 0;
-        const allowTranscript = state.mode === 'practice' || !hasTTS;
+        const transcriptLabel = state.mode === 'practice' || !hasTTS
+            ? tr('runner.transcriptShow')
+            : tr('runner.transcriptAid');
 
         container.innerHTML = `
-            <p class="runner-context">${escapeHTML(step.context)}</p>
+            <p class="runner-context" lang="fr-CA">${escapeHTML(step.context)}</p>
             <div class="audio-panel">
                 <div class="audio-toolbar">
-                    <button type="button" class="btn-action" id="listen-play-btn">${hasTTS ? '▶ Écouter l\'extrait' : 'Audio indisponible'}</button>
-                    <button type="button" class="btn-ghost" id="listen-speed-btn">Vitesse : ${state.speechRate === 0.85 ? '0.85×' : '1.0×'}</button>
-                    ${allowTranscript ? '<button type="button" class="btn-ghost" id="listen-transcript-btn" aria-expanded="false">Afficher la transcription</button>' : '<button type="button" class="btn-ghost" id="listen-transcript-btn" aria-expanded="false" title="Accessibilité">Aide transcription</button>'}
+                    <button type="button" class="btn-action" id="listen-play-btn">${hasTTS ? tr('runner.playClip') : tr('runner.audioUnavailable')}</button>
+                    <button type="button" class="btn-ghost" id="listen-speed-btn">${tr('runner.speed', { rate: state.speechRate === 0.85 ? '0.85×' : '1.0×' })}</button>
+                    <button type="button" class="btn-ghost" id="listen-transcript-btn" aria-expanded="false">${escapeHTML(transcriptLabel)}</button>
                 </div>
                 <p class="audio-status" id="listen-status">
-                    ${hasTTS ? `Écoutes : ${plays} · Voix fr-CA / fr sélectionnée automatiquement.` : 'Synthèse vocale indisponible dans ce navigateur — utilisez la transcription ci-dessous.'}
+                    ${hasTTS ? tr('runner.audioStatus', { n: plays }) : tr('runner.noTTS')}
                 </p>
-                <div class="transcript-box" id="listen-transcript" ${hasTTS ? 'hidden' : ''}>
+                <div class="transcript-box" id="listen-transcript" lang="fr-CA" ${hasTTS ? 'hidden' : ''}>
                     ${escapeHTML(step.audio)}
                 </div>
             </div>
-            <h2 class="runner-question">${escapeHTML(step.question)}</h2>
+            <h2 class="runner-question" lang="fr-CA">${escapeHTML(step.question)}</h2>
             <div class="mcq-options" id="mcq-options"></div>
             <div id="practice-feedback-slot"></div>
         `;
@@ -571,7 +524,7 @@
             playBtn.addEventListener('click', () => {
                 if (state.isSpeakingAudio) {
                     stopSpeech();
-                    playBtn.textContent = '▶ Écouter l\'extrait';
+                    playBtn.textContent = tr('runner.playClip');
                     return;
                 }
                 const utterance = new SpeechSynthesisUtterance(step.audio);
@@ -583,18 +536,18 @@
                 utterance.onstart = () => {
                     state.isSpeakingAudio = true;
                     state.playCounts[state.index] = (state.playCounts[state.index] || 0) + 1;
-                    playBtn.textContent = '⏹ Arrêter';
-                    statusEl.textContent = `Lecture en cours… · Écoutes : ${state.playCounts[state.index]}`;
+                    playBtn.textContent = tr('runner.stopClip');
+                    statusEl.textContent = tr('runner.audioPlaying', { n: state.playCounts[state.index] });
                 };
                 utterance.onend = () => {
                     state.isSpeakingAudio = false;
-                    playBtn.textContent = '▶ Réécouter l\'extrait';
-                    statusEl.textContent = `Écoutes : ${state.playCounts[state.index]} · Voix ${utterance.lang}.`;
+                    playBtn.textContent = tr('runner.replayClip');
+                    statusEl.textContent = tr('runner.audioPlayed', { n: state.playCounts[state.index], lang: utterance.lang });
                 };
                 utterance.onerror = () => {
                     state.isSpeakingAudio = false;
-                    playBtn.textContent = '▶ Écouter l\'extrait';
-                    statusEl.textContent = 'Impossible de lire l\'audio — ouvrez la transcription pour continuer.';
+                    playBtn.textContent = tr('runner.playClip');
+                    statusEl.textContent = tr('runner.audioError');
                 };
 
                 speechSynthesis.cancel();
@@ -604,7 +557,7 @@
 
         speedBtn.addEventListener('click', () => {
             state.speechRate = state.speechRate === 0.85 ? 1.0 : 0.85;
-            speedBtn.textContent = `Vitesse : ${state.speechRate === 0.85 ? '0.85×' : '1.0×'}`;
+            speedBtn.textContent = tr('runner.speed', { rate: state.speechRate === 0.85 ? '0.85×' : '1.0×' });
         });
 
         if (transcriptBtn) {
@@ -612,7 +565,7 @@
                 const willShow = transcriptBox.hidden;
                 transcriptBox.hidden = !willShow;
                 transcriptBtn.setAttribute('aria-expanded', String(willShow));
-                transcriptBtn.textContent = willShow ? 'Masquer la transcription' : (state.mode === 'practice' ? 'Afficher la transcription' : 'Aide transcription');
+                transcriptBtn.textContent = willShow ? tr('runner.transcriptHide') : transcriptLabel;
             });
         }
 
@@ -630,6 +583,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'mcq-option';
+            btn.setAttribute('lang', 'fr-CA');
             if (chosen === idx) btn.classList.add('is-selected');
 
             if (state.mode === 'practice' && chosen !== null) {
@@ -656,8 +610,8 @@
             const isCorrect = chosen === step.correct;
             feedbackSlot.innerHTML = `
                 <div class="practice-feedback ${isCorrect ? 'is-correct' : 'is-incorrect'}">
-                    <strong>${isCorrect ? 'Bonne réponse.' : 'Réponse incorrecte.'}</strong>
-                    ${escapeHTML(step.explanation)}
+                    <strong>${escapeHTML(isCorrect ? tr('runner.correct') : tr('runner.incorrect'))}</strong>
+                    <span lang="fr-CA">${escapeHTML(step.explanation)}</span>
                 </div>
             `;
         } else if (feedbackSlot) {
@@ -668,36 +622,41 @@
     function renderWritingStep(container, step) {
         const saved = state.answers[state.index] || { promptIndex: step.selectedPromptIndex || 0, text: '' };
         const promptObj = step.prompts[saved.promptIndex || 0];
+        const fr = isFr();
+        const cat = fr ? promptObj.category : (promptObj.categoryEn || promptObj.category);
+        const title = fr ? promptObj.title : (promptObj.titleEn || promptObj.title);
+        const promptText = fr ? promptObj.prompt : (promptObj.promptEn || promptObj.prompt);
+        const checklist = fr ? promptObj.checklist : (promptObj.checklistEn || promptObj.checklist);
 
         container.innerHTML = `
-            <p class="runner-context">${escapeHTML(promptObj.category)}</p>
-            <div class="prompt-picker" id="writing-prompt-picker" role="group" aria-label="Choisir un sujet d'écriture"></div>
-            <h2 class="runner-question">${escapeHTML(promptObj.title)}</h2>
-            <div class="passage-box">${escapeHTML(promptObj.prompt)}</div>
+            <p class="runner-context">${escapeHTML(cat)}</p>
+            <div class="prompt-picker" id="writing-prompt-picker" role="group" aria-label="Choose a writing prompt"></div>
+            <h2 class="runner-question">${escapeHTML(title)}</h2>
+            <div class="passage-box">${escapeHTML(promptText)}</div>
             <div class="checklist-box">
-                <h4>Critères évalués (rubrique NCLC)</h4>
-                <ul>${promptObj.checklist.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
+                <h4>${escapeHTML(tr('runner.writeCriteria'))}</h4>
+                <ul>${checklist.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
             </div>
             <div class="writing-area">
-                <textarea id="assess-writing-text" class="writing-textarea" placeholder="Rédigez votre réponse complète en français ici..." aria-label="Texte d'expression écrite"></textarea>
+                <textarea id="assess-writing-text" class="writing-textarea" placeholder="${escapeHTML(tr('runner.writePlaceholder'))}" aria-label="Written expression text area"></textarea>
                 <div class="writing-progress-track" aria-hidden="true">
                     <div class="writing-progress-fill" id="assess-writing-fill"></div>
                 </div>
                 <div class="writing-stats">
-                    <span>Mots : <strong id="assess-word-count">0</strong> / ${promptObj.targetWords}</span>
-                    <span>Paragraphes : <strong id="assess-para-count">0</strong></span>
-                    <span class="goal-indicator" id="assess-writing-status">Minimum recommandé : 50 mots</span>
+                    <span>${escapeHTML(tr('runner.writeWords'))} <strong id="assess-word-count">0</strong> / ${promptObj.targetWords}</span>
+                    <span>${escapeHTML(tr('runner.writeParas'))} <strong id="assess-para-count">0</strong></span>
+                    <span class="goal-indicator" id="assess-writing-status">${escapeHTML(tr('runner.writeMinHint', { words: 0 }))}</span>
                 </div>
             </div>
         `;
 
         const picker = $('#writing-prompt-picker');
-        step.prompts.forEach((p, idx) => {
+        step.prompts.forEach((_, idx) => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'prompt-chip';
             chip.setAttribute('aria-pressed', String(idx === (saved.promptIndex || 0)));
-            chip.textContent = `Sujet ${idx + 1}`;
+            chip.textContent = tr('runner.promptChip', { n: idx + 1 });
             chip.addEventListener('click', () => {
                 state.answers[state.index] = { ...saved, promptIndex: idx, text: $('#assess-writing-text').value };
                 step.selectedPromptIndex = idx;
@@ -721,13 +680,13 @@
 
             const statusEl = $('#assess-writing-status');
             if (words >= promptObj.targetWords) {
-                statusEl.textContent = `Objectif NCLC atteint (${words}/${promptObj.targetWords} mots)`;
+                statusEl.textContent = tr('runner.writeGoalMet', { words, target: promptObj.targetWords });
                 statusEl.className = 'goal-indicator goal-reached';
             } else if (words >= 50) {
-                statusEl.textContent = `Évaluable (${words}/${promptObj.targetWords} mots)`;
+                statusEl.textContent = tr('runner.writeReady', { words, target: promptObj.targetWords });
                 statusEl.className = 'goal-indicator goal-close';
             } else {
-                statusEl.textContent = `Écrivez au moins 50 mots (${words}/50)`;
+                statusEl.textContent = tr('runner.writeMinHint', { words });
                 statusEl.className = 'goal-indicator';
             }
 
@@ -752,51 +711,56 @@
             checks: { fluency: false, pronunciation: false, vocabulary: false, structure: false }
         };
         const promptObj = step.prompts[saved.promptIndex || 0];
+        const fr = isFr();
+        const cat = fr ? promptObj.category : (promptObj.categoryEn || promptObj.category);
+        const title = fr ? promptObj.title : (promptObj.titleEn || promptObj.title);
+        const promptText = fr ? promptObj.prompt : (promptObj.promptEn || promptObj.prompt);
+        const hints = fr ? promptObj.hints : (promptObj.hintsEn || promptObj.hints);
 
         container.innerHTML = `
-            <p class="runner-context">${escapeHTML(promptObj.category)}</p>
-            <div class="prompt-picker" id="speaking-prompt-picker" role="group" aria-label="Choisir un sujet oral"></div>
-            <h2 class="runner-question">${escapeHTML(promptObj.title)}</h2>
-            <div class="passage-box">${escapeHTML(promptObj.prompt)}</div>
+            <p class="runner-context">${escapeHTML(cat)}</p>
+            <div class="prompt-picker" id="speaking-prompt-picker" role="group" aria-label="Choose a speaking prompt"></div>
+            <h2 class="runner-question">${escapeHTML(title)}</h2>
+            <div class="passage-box">${escapeHTML(promptText)}</div>
             <div class="checklist-box">
-                <h4>Conseils pour réussir (objectif : ${promptObj.targetSeconds} s)</h4>
-                <ul>${promptObj.hints.map((h) => `<li>${escapeHTML(h)}</li>`).join('')}</ul>
+                <h4>${escapeHTML(tr('runner.speakHints', { sec: promptObj.targetSeconds }))}</h4>
+                <ul>${hints.map((h) => `<li>${escapeHTML(h)}</li>`).join('')}</ul>
             </div>
 
             <div class="speaking-controls" style="margin-bottom: var(--space-5);">
                 <div class="speaking-timer">
                     <span class="timer-display" id="assess-rec-timer">${formatMMSS(saved.duration)}</span>
-                    <div class="timer-goal">Objectif NCLC : ${formatMMSS(promptObj.targetSeconds)}</div>
+                    <div class="timer-goal">${escapeHTML(tr('runner.speakGoal', { time: formatMMSS(promptObj.targetSeconds) }))}</div>
                 </div>
                 <div class="recording-controls">
-                    <button type="button" class="record-button" id="assess-rec-start">● Enregistrer</button>
-                    <button type="button" class="stop-button" id="assess-rec-stop" disabled>■ Arrêter</button>
-                    <button type="button" class="play-button" id="assess-rec-play" ${saved.audioUrl ? '' : 'disabled'}>▶ Réécouter</button>
+                    <button type="button" class="record-button" id="assess-rec-start">${escapeHTML(tr('runner.speakRecStart'))}</button>
+                    <button type="button" class="stop-button" id="assess-rec-stop" disabled>${escapeHTML(tr('runner.speakRecStop'))}</button>
+                    <button type="button" class="play-button" id="assess-rec-play" ${saved.audioUrl ? '' : 'disabled'}>${escapeHTML(tr('runner.speakRecPlay'))}</button>
                 </div>
                 <p class="audio-status" id="assess-rec-status" style="margin-top: 0;">
-                    L'enregistrement reste 100 % local dans votre navigateur. Pas de micro? Utilisez l'auto-évaluation guidée ci-dessous.
+                    ${escapeHTML(tr('runner.speakLocalNote'))}
                 </p>
             </div>
 
             <div class="live-transcript-box" id="assess-live-transcript">
-                ${saved.transcript ? escapeHTML(saved.transcript) : 'Transcription automatique (si supportée par le navigateur) ou résumé oral...'}
+                ${saved.transcript ? escapeHTML(saved.transcript) : escapeHTML(tr('runner.speakTranscriptPlaceholder'))}
             </div>
 
             <div class="rubric-self-grid" id="assess-speaking-rubric">
-                <label class="rubric-check"><input type="checkbox" data-criterion="fluency" ${saved.checks.fluency ? 'checked' : ''}><span><strong>Fluidité :</strong> J'ai parlé sans longues pauses bloquantes ni retour à l'anglais.</span></label>
-                <label class="rubric-check"><input type="checkbox" data-criterion="pronunciation" ${saved.checks.pronunciation ? 'checked' : ''}><span><strong>Prononciation :</strong> Mon discours est clair et compréhensible à la réécoute.</span></label>
-                <label class="rubric-check"><input type="checkbox" data-criterion="vocabulary" ${saved.checks.vocabulary ? 'checked' : ''}><span><strong>Vocabulaire :</strong> J'ai utilisé un vocabulaire adapté au sujet avec des exemples précis.</span></label>
-                <label class="rubric-check"><input type="checkbox" data-criterion="structure" ${saved.checks.structure ? 'checked' : ''}><span><strong>Cohérence :</strong> J'ai structuré mes idées avec des connecteurs (d'abord, ensuite, cependant…).</span></label>
+                <label class="rubric-check"><input type="checkbox" data-criterion="fluency" ${saved.checks.fluency ? 'checked' : ''}><span>${tr('runner.rubric.fluency')}</span></label>
+                <label class="rubric-check"><input type="checkbox" data-criterion="pronunciation" ${saved.checks.pronunciation ? 'checked' : ''}><span>${tr('runner.rubric.pronunciation')}</span></label>
+                <label class="rubric-check"><input type="checkbox" data-criterion="vocabulary" ${saved.checks.vocabulary ? 'checked' : ''}><span>${tr('runner.rubric.vocabulary')}</span></label>
+                <label class="rubric-check"><input type="checkbox" data-criterion="structure" ${saved.checks.structure ? 'checked' : ''}><span>${tr('runner.rubric.structure')}</span></label>
             </div>
         `;
 
         const picker = $('#speaking-prompt-picker');
-        step.prompts.forEach((p, idx) => {
+        step.prompts.forEach((_, idx) => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'prompt-chip';
             chip.setAttribute('aria-pressed', String(idx === (saved.promptIndex || 0)));
-            chip.textContent = `Sujet ${idx + 1}`;
+            chip.textContent = tr('runner.promptChip', { n: idx + 1 });
             chip.addEventListener('click', () => {
                 saved.promptIndex = idx;
                 step.selectedPromptIndex = idx;
@@ -828,7 +792,7 @@
 
         recStartBtn.addEventListener('click', async () => {
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                recStatusEl.textContent = 'Micro non disponible dans ce navigateur — cochez les critères d\'auto-évaluation ci-dessous pour continuer.';
+                recStatusEl.textContent = tr('runner.speakNoMic');
                 return;
             }
             try {
@@ -854,9 +818,8 @@
                 state.recStartTime = Date.now();
                 recStartBtn.disabled = true;
                 recStopBtn.disabled = false;
-                recStatusEl.textContent = 'Enregistrement en cours… parlez naturellement en français.';
+                recStatusEl.textContent = tr('runner.speakRecording');
 
-                // Optional Web Speech Recognition for live transcript
                 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
                 if (SpeechRec) {
                     try {
@@ -872,7 +835,7 @@
                                 else interim += ev.results[i][0].transcript;
                             }
                             saved.transcript = (finalStr + interim).trim();
-                            transcriptEl.textContent = saved.transcript || 'Écoute en cours…';
+                            transcriptEl.textContent = saved.transcript || '...';
                         };
                         rec.start();
                         state.speechRecognition = rec;
@@ -887,7 +850,7 @@
                     recTimerEl.classList.toggle('timer-goal-near', elapsed >= promptObj.targetSeconds * 0.75 && elapsed < promptObj.targetSeconds);
                 }, 150);
             } catch (_) {
-                recStatusEl.textContent = 'Accès au micro refusé — vous pouvez quand même compléter l\'évaluation avec la grille ci-dessous.';
+                recStatusEl.textContent = tr('runner.speakMicDenied');
             }
         });
 
@@ -905,7 +868,7 @@
             }
             recStartBtn.disabled = false;
             recStopBtn.disabled = true;
-            recStatusEl.textContent = `Enregistrement sauvegardé localement (${Math.round(saved.duration)} s). Réécoutez-vous puis cochez la grille.`;
+            recStatusEl.textContent = tr('runner.speakSaved', { sec: Math.round(saved.duration) });
             persistSpeaking();
         });
 
@@ -922,12 +885,8 @@
         const step = state.steps[stepIdx];
         const ans = state.answers[stepIdx];
         if (!step || !ans) return false;
-        if (step.type === 'reading' || step.type === 'listening') {
-            return typeof ans.choice === 'number';
-        }
-        if (step.type === 'writing') {
-            return countWords(ans.text) >= 20;
-        }
+        if (step.type === 'reading' || step.type === 'listening') return typeof ans.choice === 'number';
+        if (step.type === 'writing') return countWords(ans.text) >= 20;
         if (step.type === 'speaking') {
             const checks = Object.values(ans.checks || {}).filter(Boolean).length;
             return (ans.duration || 0) >= 5 || checks >= 1;
@@ -959,7 +918,6 @@
         const skills = {};
         const reviewItems = [];
 
-        // Reading
         const readingSteps = state.steps.map((s, i) => ({ s, i })).filter(({ s }) => s.type === 'reading');
         if (readingSteps.length > 0) {
             let correct = 0;
@@ -968,10 +926,10 @@
                 const ok = chosen === s.correct;
                 if (ok) correct++;
                 reviewItems.push({
-                    skill: 'Compréhension écrite',
+                    skillType: 'reading',
                     question: s.question,
                     correct: ok,
-                    userAnswer: chosen !== null && s.options[chosen] ? s.options[chosen] : 'Aucune réponse',
+                    userAnswer: chosen !== null && s.options[chosen] ? s.options[chosen] : null,
                     correctAnswer: s.options[s.correct],
                     explanation: s.explanation
                 });
@@ -980,7 +938,6 @@
             skills.reading = { score: pct, correct, total: readingSteps.length, nclc: mapScoreToNCLC(pct) };
         }
 
-        // Listening
         const listeningSteps = state.steps.map((s, i) => ({ s, i })).filter(({ s }) => s.type === 'listening');
         if (listeningSteps.length > 0) {
             let correct = 0;
@@ -989,10 +946,10 @@
                 const ok = chosen === s.correct;
                 if (ok) correct++;
                 reviewItems.push({
-                    skill: 'Compréhension orale',
+                    skillType: 'listening',
                     question: s.question,
                     correct: ok,
-                    userAnswer: chosen !== null && s.options[chosen] ? s.options[chosen] : 'Aucune réponse',
+                    userAnswer: chosen !== null && s.options[chosen] ? s.options[chosen] : null,
                     correctAnswer: s.options[s.correct],
                     explanation: s.explanation,
                     transcript: s.audio
@@ -1002,7 +959,6 @@
             skills.listening = { score: pct, correct, total: listeningSteps.length, nclc: mapScoreToNCLC(pct) };
         }
 
-        // Writing
         const writingStep = state.steps.map((s, i) => ({ s, i })).find(({ s }) => s.type === 'writing');
         if (writingStep) {
             const ans = state.answers[writingStep.i] || { text: '', promptIndex: 0 };
@@ -1011,7 +967,6 @@
             skills.writing = { ...evalRes, nclc: mapScoreToNCLC(evalRes.score), promptTitle: promptObj.title };
         }
 
-        // Speaking
         const speakingStep = state.steps.map((s, i) => ({ s, i })).find(({ s }) => s.type === 'speaking');
         if (speakingStep) {
             const ans = state.answers[speakingStep.i] || { duration: 0, checks: {} };
@@ -1025,7 +980,6 @@
             ? Math.round(skillValues.reduce((sum, item) => sum + item.score, 0) / skillValues.length)
             : 0;
 
-        // Qualifying NCLC is the minimum across assessed skills (mirrors IRCC evaluation)
         const minLevel = skillValues.length > 0
             ? Math.min(...skillValues.map((s) => s.nclc.level))
             : 1;
@@ -1036,13 +990,11 @@
             date: new Date().toISOString(),
             type: state.type,
             mode: state.mode,
-            title: getSessionTitle(state.type),
+            title: tr(`session.${state.type}`),
             overallScore: avgScore,
             nclcLevel: overallBand.level,
             nclcLabel: overallBand.label,
             cefr: overallBand.cefr,
-            badge: overallBand.badge,
-            milestone: overallBand.milestone,
             skills,
             reviewItems
         };
@@ -1061,110 +1013,115 @@
             try { return localStorage.getItem(CANDIDATE_KEY) || ''; } catch (_) { return ''; }
         })();
 
+        const bandText = getBandText(report.nclcLevel);
+        const formattedDate = new Date(report.date).toLocaleDateString(dateLocale(), {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
         $('#report-level').textContent = report.nclcLabel;
-        $('#report-badge').textContent = `${report.badge} · ${report.milestone}`;
+        $('#report-badge').textContent = `${bandText.badge} · ${bandText.milestone}`;
         $('#report-pct').textContent = `${report.overallScore}%`;
-        $('#report-cefr').textContent = `Équivalence CECR : ${report.cefr}`;
-        $('#report-date').textContent = `Évaluation du ${new Date(report.date).toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+        $('#report-cefr').textContent = tr('report.cefr', { cefr: report.cefr });
+        $('#report-date').textContent = tr('report.date', { date: formattedDate });
 
         const nameInput = $('#candidate-name-input');
         const namePrint = $('#candidate-name-print');
         nameInput.value = savedName;
-        namePrint.textContent = savedName ? `Candidat(e) : ${savedName}` : '';
+        namePrint.textContent = savedName ? tr('report.candidatePrefix', { name: savedName }) : '';
 
-        // Skill breakdown cards
         const breakdownEl = $('#report-breakdown');
         const skillMeta = [
-            { key: 'reading', label: 'Compréhension écrite', link: './#reading' },
-            { key: 'listening', label: 'Compréhension orale', link: './#listening' },
-            { key: 'writing', label: 'Expression écrite', link: './#writing' },
-            { key: 'speaking', label: 'Expression orale', link: './#speaking' }
+            { key: 'reading', link: './#reading' },
+            { key: 'listening', link: './#listening' },
+            { key: 'writing', link: './#writing' },
+            { key: 'speaking', link: './#speaking' }
         ];
 
         breakdownEl.innerHTML = skillMeta
             .filter(({ key }) => Boolean(report.skills[key]))
-            .map(({ key, label, link }) => {
+            .map(({ key, link }) => {
                 const s = report.skills[key];
+                const firstTip = s.tipKeys && s.tipKeys[0]
+                    ? tr(s.tipKeys[0].key, s.tipKeys[0].vars)
+                    : (s.tips && s.tips[0] ? s.tips[0] : '');
                 let detail = '';
                 if (key === 'reading' || key === 'listening') {
-                    detail = `${s.correct} / ${s.total} bonnes réponses.`;
+                    detail = tr('report.correctCount', { correct: s.correct, total: s.total });
                 } else if (key === 'writing') {
-                    detail = `${s.words} mots · ${s.connectorsCount} connecteurs · ${s.tips[0]}`;
+                    detail = tr('report.writingSummary', { words: s.words, connectors: s.connectorsCount, tip: firstTip });
                 } else if (key === 'speaking') {
-                    detail = `${s.duration} s enregistrées · ${s.checkedCount}/4 critères validés · ${s.tips[0]}`;
+                    detail = tr('report.speakingSummary', { sec: s.duration, checks: s.checkedCount, tip: firstTip });
                 }
                 return `
                     <div class="breakdown-card">
                         <div class="breakdown-card-top">
-                            <span class="breakdown-name">${label}</span>
+                            <span class="breakdown-name">${escapeHTML(tr(`skill.${key}`))}</span>
                             <span class="breakdown-nclc">${escapeHTML(s.nclc.label)}</span>
                         </div>
                         <div class="breakdown-val">${s.score}%</div>
                         <p class="breakdown-detail">${escapeHTML(detail)}</p>
                         <div style="margin-top: 0.75rem;" class="no-print">
-                            <a href="${link}" class="back-link" style="font-size: 0.76rem;">Pratiquer ce module →</a>
+                            <a href="${link}" class="back-link" style="font-size: 0.78rem;">${escapeHTML(tr('report.practiceSkill'))}</a>
                         </div>
                     </div>
                 `;
             }).join('');
 
-        // Canadian Immigration & Citizenship Benchmarks
         const lvl = report.nclcLevel;
         $('#report-benchmarks').innerHTML = `
             <div class="benchmark-item ${lvl >= 4 ? 'is-met' : ''}">
-                <div class="benchmark-tag">NCLC 4 · ${lvl >= 4 ? 'ATTEINT' : 'EN COURS'}</div>
-                <strong>Citoyenneté canadienne</strong>
-                <span>Seuil linguistique requis pour la demande de citoyenneté (compréhension et expression orale).</span>
+                <div class="benchmark-tag">NCLC 4 · ${escapeHTML(lvl >= 4 ? tr('report.met') : tr('report.inProgress'))}</div>
+                <strong>${escapeHTML(tr('report.bench4.title'))}</strong>
+                <span>${escapeHTML(tr('report.bench4.desc'))}</span>
             </div>
             <div class="benchmark-item ${lvl >= 5 ? 'is-met' : ''}">
-                <div class="benchmark-tag">NCLC 5 · ${lvl >= 5 ? 'ATTEINT' : 'EN COURS'}</div>
-                <strong>Mobilité francophone</strong>
-                <span>Niveau intermédiaire fonctionnel pour travailler en français hors Québec et progresser vers le B2.</span>
+                <div class="benchmark-tag">NCLC 5 · ${escapeHTML(lvl >= 5 ? tr('report.met') : tr('report.inProgress'))}</div>
+                <strong>${escapeHTML(tr('report.bench5.title'))}</strong>
+                <span>${escapeHTML(tr('report.bench5.desc'))}</span>
             </div>
             <div class="benchmark-item ${lvl >= 7 ? 'is-met' : ''}">
-                <div class="benchmark-tag">NCLC 7 · ${lvl >= 7 ? 'ATTEINT' : 'OBJECTIF AVANCÉ'}</div>
-                <strong>Entrée express (Points bonis)</strong>
-                <span>Requis dans les 4 compétences (TEF/TCF Canada) pour obtenir les points supplémentaires francophones.</span>
+                <div class="benchmark-tag">NCLC 7 · ${escapeHTML(lvl >= 7 ? tr('report.met') : tr('report.advancedGoal'))}</div>
+                <strong>${escapeHTML(tr('report.bench7.title'))}</strong>
+                <span>${escapeHTML(tr('report.bench7.desc'))}</span>
             </div>
         `;
 
-        // Writing rubric details if writing was assessed
         const writingSection = $('#report-writing-section');
         if (report.skills.writing) {
             const w = report.skills.writing;
+            const resolvedTips = w.tipKeys ? w.tipKeys.map((k) => tr(k.key, k.vars)) : (w.tips || []);
             writingSection.hidden = false;
             $('#report-writing-rubric').innerHTML = `
                 <div class="meta-pills" style="margin-bottom: 1rem;">
-                    <span class="meta-pill">Longueur : ${w.rubric.length.score}/${w.rubric.length.max}</span>
-                    <span class="meta-pill">Structure : ${w.rubric.structure.score}/${w.rubric.structure.max}</span>
-                    <span class="meta-pill">Connecteurs : ${w.rubric.connectors.score}/${w.rubric.connectors.max}</span>
-                    <span class="meta-pill">Vocabulaire & accents : ${w.rubric.lexical.score}/${w.rubric.lexical.max}</span>
-                    <span class="meta-pill">Pertinence : ${w.rubric.relevance.score}/${w.rubric.relevance.max}</span>
-                    <span class="meta-pill">Temps verbaux : ${w.rubric.tenses.score}/${w.rubric.tenses.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.length'))}: ${w.rubric.length.score}/${w.rubric.length.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.structure'))}: ${w.rubric.structure.score}/${w.rubric.structure.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.connectors'))}: ${w.rubric.connectors.score}/${w.rubric.connectors.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.lexical'))}: ${w.rubric.lexical.score}/${w.rubric.lexical.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.relevance'))}: ${w.rubric.relevance.score}/${w.rubric.relevance.max}</span>
+                    <span class="meta-pill">${escapeHTML(tr('report.rubric.tenses'))}: ${w.rubric.tenses.score}/${w.rubric.tenses.max}</span>
                 </div>
                 <ul style="padding-left: 1.2rem; color: var(--ink-secondary); font-size: 0.92rem; display: grid; gap: 0.35rem;">
-                    ${w.tips.map((t) => `<li>${escapeHTML(t)}</li>`).join('')}
+                    ${resolvedTips.map((t) => `<li>${escapeHTML(t)}</li>`).join('')}
                 </ul>
             `;
         } else {
             writingSection.hidden = true;
         }
 
-        // Question-by-question review
         const reviewSection = $('#report-review-section');
         if (report.reviewItems && report.reviewItems.length > 0) {
             reviewSection.hidden = false;
             $('#report-review-list').innerHTML = report.reviewItems.map((item, idx) => `
                 <div class="review-item ${item.correct ? 'is-correct' : 'is-incorrect'}">
                     <div class="review-item-head">
-                        <span>${idx + 1}. [${escapeHTML(item.skill)}] ${escapeHTML(item.question)}</span>
-                        <span class="review-status">${item.correct ? '✓ Correct' : '✕ À revoir'}</span>
+                        <span>${idx + 1}. [${escapeHTML(tr(`skill.${item.skillType || 'reading'}`))}] <span lang="fr-CA">${escapeHTML(item.question)}</span></span>
+                        <span class="review-status">${escapeHTML(item.correct ? tr('report.reviewCorrect') : tr('report.reviewIncorrect'))}</span>
                     </div>
                     <p class="review-meta">
-                        <strong>Votre réponse :</strong> ${escapeHTML(item.userAnswer)}<br>
-                        ${!item.correct ? `<strong>Bonne réponse :</strong> ${escapeHTML(item.correctAnswer)}<br>` : ''}
-                        <strong>Explication :</strong> ${escapeHTML(item.explanation)}
-                        ${item.transcript ? `<br><em>Transcription : « ${escapeHTML(item.transcript)} »</em>` : ''}
+                        <strong>${escapeHTML(tr('report.yourAnswer'))}</strong> <span lang="fr-CA">${escapeHTML(item.userAnswer || tr('report.noAnswer'))}</span><br>
+                        ${!item.correct ? `<strong>${escapeHTML(tr('report.correctAnswer'))}</strong> <span lang="fr-CA">${escapeHTML(item.correctAnswer)}</span><br>` : ''}
+                        <strong>${escapeHTML(tr('report.explanation'))}</strong> <span lang="fr-CA">${escapeHTML(item.explanation)}</span>
+                        ${item.transcript ? `<br><em>${escapeHTML(tr('report.transcript'))} <span lang="fr-CA">« ${escapeHTML(item.transcript)} »</span></em>` : ''}
                     </p>
                 </div>
             `).join('');
@@ -1184,6 +1141,13 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function updateModeHint() {
+        const modeHint = $('#mode-hint');
+        if (modeHint) {
+            modeHint.textContent = state.mode === 'exam' ? tr('assess.hintExam') : tr('assess.hintPractice');
+        }
+    }
+
     /* ======================================================================
        Bootstrap & Event Bindings
        ====================================================================== */
@@ -1191,28 +1155,35 @@
     document.addEventListener('DOMContentLoaded', () => {
         initThemeToggle();
         renderHistory();
+        updateModeHint();
 
-        // Mode toggle (Exam vs Practice)
+        if (window.PyroisI18n) {
+            document.title = tr('title.assessment');
+            window.PyroisI18n.onChange(() => {
+                document.title = tr('title.assessment');
+                updateModeHint();
+                renderHistory();
+                if (!$('#runner-shell').hidden && state.steps.length > 0) {
+                    renderStep();
+                } else if (!$('#results-shell').hidden && state.currentReport) {
+                    renderReport(state.currentReport);
+                }
+            });
+        }
+
         const modeButtons = $$('.mode-btn[data-mode]');
-        const modeHint = $('#mode-hint');
         modeButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
                 state.mode = btn.dataset.mode;
                 modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-                if (modeHint) {
-                    modeHint.textContent = state.mode === 'exam'
-                        ? 'Chronométré · Transcriptions masquées · Bilan détaillé à la fin'
-                        : 'Sans chrono · Explications immédiates · Transcription accessible';
-                }
+                updateModeHint();
             });
         });
 
-        // Start buttons
         $$('[data-start-assessment]').forEach((btn) => {
             btn.addEventListener('click', () => startAssessment(btn.dataset.startAssessment));
         });
 
-        // Runner nav buttons
         $('#runner-exit-btn').addEventListener('click', returnToHub);
         $('#runner-prev-btn').addEventListener('click', () => {
             if (state.index > 0) {
@@ -1228,10 +1199,9 @@
         });
         $('#runner-finish-btn').addEventListener('click', finishAssessment);
 
-        // Report actions
         $('#candidate-name-input').addEventListener('input', (e) => {
             const val = e.target.value.trim();
-            $('#candidate-name-print').textContent = val ? `Candidat(e) : ${val}` : '';
+            $('#candidate-name-print').textContent = val ? tr('report.candidatePrefix', { name: val }) : '';
             try { localStorage.setItem(CANDIDATE_KEY, val); } catch (_) {}
         });
 
@@ -1243,7 +1213,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `pyrois-bilan-nclc-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `pyrois-nclc-report-${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             URL.revokeObjectURL(url);
         });
@@ -1251,7 +1221,6 @@
         $('#report-retry-btn').addEventListener('click', () => startAssessment(state.type || 'full'));
         $('#report-hub-btn').addEventListener('click', returnToHub);
 
-        // Preload Web Speech voices
         if ('speechSynthesis' in window) {
             speechSynthesis.getVoices();
         }

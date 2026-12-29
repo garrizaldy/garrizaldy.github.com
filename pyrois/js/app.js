@@ -204,12 +204,13 @@ const App = {
         const THEME_KEY = 'gs-theme';
         const root = document.documentElement;
         const toggle = Utils.$('#theme-toggle');
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
 
         const getTheme = () => (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
         const applyTheme = (theme, persist = false) => {
             root.setAttribute('data-theme', theme);
             if (toggle) {
-                const nextLabel = theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre';
+                const nextLabel = theme === 'dark' ? tr('nav.themeLight') : tr('nav.themeDark');
                 toggle.setAttribute('aria-label', nextLabel);
                 toggle.setAttribute('aria-pressed', String(theme === 'dark'));
             }
@@ -227,6 +228,27 @@ const App = {
                 applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
             });
         }
+
+        // Re-render dynamic dashboard elements when EN/FR language switches
+        if (window.PyroisI18n) {
+            window.PyroisI18n.onChange(() => {
+                applyTheme(getTheme(), false);
+                if (window.Progress && typeof window.Progress.updateProgressDisplay === 'function') {
+                    window.Progress.updateProgressDisplay();
+                }
+                if (window.Navigation && typeof window.Navigation.updatePageTitle === 'function') {
+                    window.Navigation.updatePageTitle(window.Navigation.currentModule || 'dashboard');
+                }
+                if (window.Achievements && typeof window.Achievements.displayAchievements === 'function') {
+                    window.Achievements.displayAchievements();
+                }
+                if (window.Writing && typeof window.Writing.updateGoalIndicator === 'function') {
+                    window.Writing.updateGoalIndicator();
+                    window.Writing.updateSubmitButton();
+                }
+                this.renderLatestAssessmentBadge();
+            });
+        }
     },
 
     /**
@@ -234,20 +256,19 @@ const App = {
      */
     showWelcomeMessage() {
         if (this.isFirstTimeUser) {
+            const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
             const welcomeHTML = `
                 <div class="welcome-banner">
-                    <p class="welcome-banner-kicker">Bienvenue · Pyrois NCLC 5</p>
-                    <h2>Commencez votre parcours en français canadien</h2>
-                    <p>
-                        Développez vos quatre compétences essentielles pour atteindre le niveau NCLC 5, directement dans votre navigateur avec suivi automatique de votre progression.
-                    </p>
+                    <p class="welcome-banner-kicker" data-i18n="welcome.kicker">${tr('welcome.kicker')}</p>
+                    <h2 data-i18n="welcome.title">${tr('welcome.title')}</h2>
+                    <p data-i18n="welcome.body">${tr('welcome.body')}</p>
                     <div class="welcome-goals">
-                        <span class="welcome-goal-pill">Parler · 1 min</span>
-                        <span class="welcome-goal-pill">Écrire · 170 mots</span>
-                        <span class="welcome-goal-pill">Lire · Textes NCLC 5</span>
-                        <span class="welcome-goal-pill">Écouter · Audio fr-CA</span>
+                        <span class="welcome-goal-pill" data-i18n="welcome.pill.speak">${tr('welcome.pill.speak')}</span>
+                        <span class="welcome-goal-pill" data-i18n="welcome.pill.write">${tr('welcome.pill.write')}</span>
+                        <span class="welcome-goal-pill" data-i18n="welcome.pill.read">${tr('welcome.pill.read')}</span>
+                        <span class="welcome-goal-pill" data-i18n="welcome.pill.listen">${tr('welcome.pill.listen')}</span>
                     </div>
-                    <button type="button" class="btn-action" onclick="App.closeWelcome()">Commencer l'aventure</button>
+                    <button type="button" class="btn-action" data-i18n="welcome.cta" onclick="App.closeWelcome()">${tr('welcome.cta')}</button>
                 </div>
             `;
             
@@ -672,25 +693,36 @@ const App = {
     },
 
     /**
+     * Render latest NCLC assessment badge on Dashboard (localized EN/FR)
+     */
+    renderLatestAssessmentBadge() {
+        const badge = Utils.$('#latest-assessment-summary');
+        if (!badge) return;
+        const tr = (k, v) => (window.PyroisI18n ? window.PyroisI18n.t(k, v) : k);
+        const locale = window.PyroisI18n && window.PyroisI18n.getLang() === 'fr' ? 'fr-CA' : 'en-CA';
+        try {
+            const raw = localStorage.getItem('pyrois_assessment_history');
+            const history = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(history) && history.length > 0) {
+                const latest = history[0];
+                const dateStr = new Date(latest.date).toLocaleDateString(locale, {
+                    year: 'numeric', month: 'short', day: 'numeric'
+                });
+                badge.textContent = tr('dash.assess.latest', {
+                    level: latest.nclcLabel,
+                    score: latest.overallScore,
+                    date: dateStr
+                });
+                badge.hidden = false;
+            }
+        } catch (_) {}
+    },
+
+    /**
      * Initialize latest assessment badge and local backup/import/reset toolbar
      */
     initDashboardExtras() {
-        // Show latest NCLC assessment badge if available
-        const badge = Utils.$('#latest-assessment-summary');
-        if (badge) {
-            try {
-                const raw = localStorage.getItem('pyrois_assessment_history');
-                const history = raw ? JSON.parse(raw) : [];
-                if (Array.isArray(history) && history.length > 0) {
-                    const latest = history[0];
-                    const dateStr = new Date(latest.date).toLocaleDateString('fr-CA', {
-                        year: 'numeric', month: 'short', day: 'numeric'
-                    });
-                    badge.textContent = `Dernier bilan : ${latest.nclcLabel} (${latest.overallScore}%) · ${dateStr}`;
-                    badge.hidden = false;
-                }
-            } catch (_) {}
-        }
+        this.renderLatestAssessmentBadge();
 
         // Export JSON backup
         const exportBtn = Utils.$('#btn-export-data');
@@ -716,7 +748,8 @@ const App = {
         const resetBtn = Utils.$('#btn-reset-data');
         if (resetBtn) {
             Utils.addEvent(resetBtn, 'click', () => {
-                if (window.confirm('Réinitialiser tous vos progrès locaux et votre historique d\'évaluation?')) {
+                const msg = window.PyroisI18n ? window.PyroisI18n.t('data.resetConfirm') : 'Reset all local progress?';
+                if (window.confirm(msg)) {
                     try {
                         Object.values(Storage.KEYS).forEach((k) => localStorage.removeItem(k));
                         localStorage.removeItem('pyrois_assessment_history');
@@ -746,6 +779,7 @@ const App = {
      * Export user data for backup (including NCLC assessment history)
      */
     exportUserData() {
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const data = Storage.exportData();
         try {
             const rawHistory = localStorage.getItem('pyrois_assessment_history');
@@ -759,17 +793,18 @@ const App = {
         
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pyrois-sauvegarde-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `pyrois-backup-${new Date().toISOString().split('T')[0]}.json`;
         a.click();
         
         URL.revokeObjectURL(url);
-        Utils.showMessage('Sauvegarde exportée avec succès', 'success');
+        Utils.showMessage(tr('data.exportSuccess'), 'success');
     },
 
     /**
      * Import user data from backup (including NCLC assessment history)
      */
     importUserData(file) {
+        const tr = (k) => (window.PyroisI18n ? window.PyroisI18n.t(k) : k);
         const reader = new FileReader();
         reader.onload = (e) => {
             try {
@@ -783,13 +818,13 @@ const App = {
                 }
                 
                 if (success) {
-                    Utils.showMessage('Données importées avec succès. Rechargement de la page...', 'success');
+                    Utils.showMessage(tr('data.importSuccess'), 'success');
                     setTimeout(() => window.location.reload(), 1200);
                 } else {
-                    Utils.showMessage('Erreur lors de l\'importation des données', 'error');
+                    Utils.showMessage(tr('data.importError'), 'error');
                 }
             } catch (error) {
-                Utils.showMessage('Fichier de sauvegarde invalide', 'error');
+                Utils.showMessage(tr('data.importInvalid'), 'error');
             }
         };
         reader.readAsText(file);

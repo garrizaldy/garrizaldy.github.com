@@ -3,27 +3,28 @@
  * Enables 100% free, zero-server offline training and NCLC assessment.
  */
 
-const CACHE_NAME = 'pyrois-nclc-v3';
+const CACHE_NAME = 'pyrois-nclc-v4';
 const ASSETS = [
     './',
     './index.html',
     './assessment.html',
     './manifest.webmanifest',
-    './css/styles.css?v=3',
-    './css/components.css?v=3',
-    './css/assessment.css?v=3',
+    './css/styles.css?v=4',
+    './css/components.css?v=4',
+    './css/assessment.css?v=4',
+    './js/i18n.js?v=4',
     './js/utils.js',
     './js/storage.js',
-    './js/progress.js',
-    './js/navigation.js?v=2',
+    './js/progress.js?v=4',
+    './js/navigation.js?v=4',
     './js/speaking.js',
-    './js/writing.js',
+    './js/writing.js?v=4',
     './js/reading.js',
-    './js/listening.js',
-    './js/achievements.js',
-    './js/app.js?v=2',
-    './js/assessment-data.js',
-    './js/assessment.js'
+    './js/listening.js?v=4',
+    './js/achievements.js?v=4',
+    './js/app.js?v=4',
+    './js/assessment-data.js?v=4',
+    './js/assessment.js?v=4'
 ];
 
 self.addEventListener('install', (event) => {
@@ -47,7 +48,6 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
 
-    // Network-first for HTML/CSS/JS so updates arrive immediately when online, with full offline fallback
     event.respondWith(
         fetch(event.request)
             .then((response) => {

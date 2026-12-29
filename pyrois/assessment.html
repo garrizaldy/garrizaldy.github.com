@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pyrois — Évaluation gratuite et 100 % locale du français canadien (NCLC 1 à 7+) sur les 4 compétences : lire, écouter, écrire et parler.">
+    <meta name="description" content="Pyrois — Free, 100% browser-based Canadian French NCLC (1 to 7+) diagnostic assessment across Reading, Listening, Writing, and Speaking.">
     <meta name="theme-color" content="#002654" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0A1626" media="(prefers-color-scheme: dark)">
-    <title>Évaluation NCLC — Pyrois Français</title>
+    <title>NCLC Assessment — Pyrois French</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002654'/%3E%3Crect x='0' y='56' width='64' height='8' fill='%2385CED1'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='29' font-style='italic' fill='%23FFFFFF'%3EFr%3C/text%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%23B81D29'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,35 +19,42 @@
                 var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
+                var lang = localStorage.getItem('pyrois_ui_lang') === 'fr' ? 'fr' : 'en';
+                document.documentElement.setAttribute('lang', lang === 'fr' ? 'fr-CA' : 'en-CA');
+                document.documentElement.setAttribute('data-lang', lang);
             } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=3">
-    <link rel="stylesheet" href="css/components.css?v=3">
-    <link rel="stylesheet" href="css/assessment.css?v=3">
+    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="stylesheet" href="css/components.css?v=4">
+    <link rel="stylesheet" href="css/assessment.css?v=4">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+    <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
     <header class="header" role="banner">
-        <nav class="nav" aria-label="Navigation d'évaluation">
+        <nav class="nav" aria-label="Assessment navigation">
             <div class="nav-container">
                 <div class="nav-brand">
-                    <a href="./" class="back-link" id="back-to-pyrois" aria-label="Retour au tableau de bord Pyrois">
+                    <a href="./" class="back-link" id="back-to-pyrois" data-i18n-aria="nav.backPyrois" aria-label="Back to Pyrois dashboard">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M19 12H5M12 19l-7-7 7-7"/>
                         </svg>
-                        <span class="back-link-label">Pyrois</span>
+                        <span class="back-link-label" data-i18n="nav.pyrois">Pyrois</span>
                     </a>
                     <span class="brand-sep" aria-hidden="true"></span>
                     <h1 class="logo">
-                        Évaluation
+                        <span data-i18n="assess.logo">Assessment</span>
                         <span class="logo-badge">NCLC 1–7+</span>
                     </h1>
                 </div>
 
                 <div class="nav-utility">
-                    <a href="./" class="assessment-link">Modules d'entraînement</a>
-                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" title="Basculer entre le thème clair et sombre">
+                    <a href="./" class="assessment-link" data-i18n="nav.training">Training Modules</a>
+                    <div class="lang-switch" role="group" aria-label="Interface language">
+                        <button type="button" class="lang-btn" id="lang-en" data-lang-choice="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" id="lang-fr" data-lang-choice="fr" aria-pressed="false">FR</button>
+                    </div>
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle light and dark theme">
                         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                         </svg>
@@ -66,39 +73,39 @@
         <section id="hub-shell" class="hub-shell" aria-labelledby="assess-heading">
             <div class="assess-hero">
                 <div class="assess-hero-copy">
-                    <span class="module-kicker">100 % Gratuit · Sans compte · Hors ligne</span>
-                    <h2 id="assess-heading" class="assess-hero-title">Évaluation diagnostique NCLC</h2>
-                    <p class="assess-hero-lead">
-                        Estimez votre niveau de français canadien (NCLC 1 à 7+ / CECR A1–B2) sur les quatre compétences officielles — entièrement dans votre navigateur, sans serveur ni frais.
+                    <span class="module-kicker" data-i18n="assess.kicker">100% Free · No Account · Offline</span>
+                    <h2 id="assess-heading" class="assess-hero-title" data-i18n="assess.heroTitle">NCLC Diagnostic Assessment</h2>
+                    <p class="assess-hero-lead" data-i18n="assess.heroLead">
+                        Estimate your Canadian French proficiency (NCLC 1 to 7+ / CEFR A1–B2) across all four official skills — 100% in your browser with zero server cost.
                     </p>
                 </div>
 
                 <div>
-                    <div class="mode-switch" role="group" aria-label="Mode d'évaluation">
-                        <button type="button" class="mode-btn" id="mode-exam" data-mode="exam" aria-pressed="true">Mode Examen</button>
-                        <button type="button" class="mode-btn" id="mode-practice" data-mode="practice" aria-pressed="false">Mode Pratique</button>
+                    <div class="mode-switch" role="group" aria-label="Assessment mode">
+                        <button type="button" class="mode-btn" id="mode-exam" data-mode="exam" data-i18n="assess.modeExam" aria-pressed="true">Exam Mode</button>
+                        <button type="button" class="mode-btn" id="mode-practice" data-mode="practice" data-i18n="assess.modePractice" aria-pressed="false">Practice Mode</button>
                     </div>
-                    <p class="mode-hint" id="mode-hint">Chronométré · Transcriptions masquées · Bilan détaillé à la fin</p>
+                    <p class="mode-hint" id="mode-hint" data-i18n="assess.hintExam">Timed · Transcripts hidden · Full report at the end</p>
                 </div>
             </div>
 
             <!-- Featured Full 4-Skill Assessment -->
             <div class="full-exam-card">
                 <div>
-                    <span class="module-kicker">Recommandé · Diagnostic complet</span>
-                    <h2>Évaluation complète NCLC (4 compétences)</h2>
-                    <p>
-                        Enchaînez lecture (8 questions), écoute audio fr-CA (8 questions), rédaction évaluée localement (1 tâche) et expression orale guidée (1 tâche) pour obtenir votre niveau NCLC estimé et un bilan imprimable en PDF.
+                    <span class="module-kicker" data-i18n="assess.full.kicker">Recommended · Complete Diagnostic</span>
+                    <h2 data-i18n="assess.full.title">Full NCLC Assessment (All 4 Skills)</h2>
+                    <p data-i18n="assess.full.desc">
+                        Complete Reading (8 questions), fr-CA Audio Listening (8 questions), locally graded Writing (1 task), and guided Speaking (1 task) to receive your estimated NCLC level and printable PDF report.
                     </p>
                     <div class="meta-pills">
-                        <span class="meta-pill">18 étapes</span>
-                        <span class="meta-pill">~35–40 min</span>
-                        <span class="meta-pill">Bilan PDF imprimable</span>
-                        <span class="meta-pill">Sync Tableau de Bord</span>
+                        <span class="meta-pill" data-i18n="assess.full.pill1">18 steps</span>
+                        <span class="meta-pill" data-i18n="assess.full.pill2">~35–40 min</span>
+                        <span class="meta-pill" data-i18n="assess.full.pill3">Printable PDF report</span>
+                        <span class="meta-pill" data-i18n="assess.full.pill4">Dashboard sync</span>
                     </div>
                 </div>
-                <button type="button" class="btn-action" id="start-full-exam" data-start-assessment="full">
-                    Lancer le diagnostic complet →
+                <button type="button" class="btn-action" id="start-full-exam" data-start-assessment="full" data-i18n="assess.full.cta">
+                    Start full diagnostic →
                 </button>
             </div>
 
@@ -106,74 +113,74 @@
             <div class="assess-grid">
                 <article class="assess-card">
                     <div class="assess-card-top">
-                        <span class="skill-index">01 / LIRE</span>
+                        <span class="skill-index" data-i18n="assess.card.read.kicker">01 / READING</span>
                         <span class="level-badge">NCLC 4–7</span>
                     </div>
-                    <h3>Compréhension écrite</h3>
-                    <p>Avis municipaux, courriels professionnels, bail québécois, Entrée express et textes d'opinion canadiens.</p>
+                    <h3 data-i18n="assess.card.read.title">Reading Comprehension</h3>
+                    <p data-i18n="assess.card.read.desc">Municipal notices, workplace emails, Quebec leases, Express Entry info, and Canadian opinion passages.</p>
                     <div class="assess-card-footer">
-                        <span class="assess-meta-mono">12 questions · ~18 min</span>
-                        <button type="button" class="btn-ghost" id="start-reading-exam" data-start-assessment="reading">Commencer</button>
+                        <span class="assess-meta-mono" data-i18n="assess.card.read.meta">12 questions · ~18 min</span>
+                        <button type="button" class="btn-ghost" id="start-reading-exam" data-start-assessment="reading" data-i18n="dash.start">Start</button>
                     </div>
                 </article>
 
                 <article class="assess-card">
                     <div class="assess-card-top">
-                        <span class="skill-index">02 / ÉCOUTER</span>
+                        <span class="skill-index" data-i18n="assess.card.listen.kicker">02 / LISTENING</span>
                         <span class="level-badge">NCLC 4–7</span>
                     </div>
-                    <h3>Compréhension orale</h3>
-                    <p>Synthèse vocale canadienne (fr-CA) avec contrôle de vitesse : météo, transport, appels professionnels et entrevues.</p>
+                    <h3 data-i18n="assess.card.listen.title">Listening Comprehension</h3>
+                    <p data-i18n="assess.card.listen.desc">Canadian French (fr-CA) speech synthesis with speed control: weather, transit, work calls, and interviews.</p>
                     <div class="assess-card-footer">
-                        <span class="assess-meta-mono">12 extraits · ~18 min</span>
-                        <button type="button" class="btn-ghost" id="start-listening-exam" data-start-assessment="listening">Commencer</button>
+                        <span class="assess-meta-mono" data-i18n="assess.card.listen.meta">12 audio clips · ~18 min</span>
+                        <button type="button" class="btn-ghost" id="start-listening-exam" data-start-assessment="listening" data-i18n="dash.start">Start</button>
                     </div>
                 </article>
 
                 <article class="assess-card">
                     <div class="assess-card-top">
-                        <span class="skill-index">03 / ÉCRIRE</span>
-                        <span class="level-badge">Rubrique locale</span>
+                        <span class="skill-index" data-i18n="assess.card.write.kicker">03 / WRITING</span>
+                        <span class="level-badge" data-i18n="assess.card.write.badge">Local Rubric</span>
                     </div>
-                    <h3>Expression écrite</h3>
-                    <p>Rédigez un courriel, une lettre ou une opinion (170+ mots) analysé instantanément sur 6 critères NCLC.</p>
+                    <h3 data-i18n="assess.card.write.title">Written Expression</h3>
+                    <p data-i18n="assess.card.write.desc">Write a workplace email, personal letter, or opinion (170+ words) evaluated instantly on 6 NCLC criteria.</p>
                     <div class="assess-card-footer">
-                        <span class="assess-meta-mono">3 sujets · ~25 min</span>
-                        <button type="button" class="btn-ghost" id="start-writing-exam" data-start-assessment="writing">Commencer</button>
+                        <span class="assess-meta-mono" data-i18n="assess.card.write.meta">3 prompts · ~25 min</span>
+                        <button type="button" class="btn-ghost" id="start-writing-exam" data-start-assessment="writing" data-i18n="dash.start">Start</button>
                     </div>
                 </article>
 
                 <article class="assess-card">
                     <div class="assess-card-top">
-                        <span class="skill-index">04 / PARLER</span>
-                        <span class="level-badge">Audio local</span>
+                        <span class="skill-index" data-i18n="assess.card.speak.kicker">04 / SPEAKING</span>
+                        <span class="level-badge" data-i18n="assess.card.speak.badge">Local Audio</span>
                     </div>
-                    <h3>Expression orale</h3>
-                    <p>Enregistrez-vous dans le navigateur (sans envoi serveur), réécoutez-vous et évaluez votre aisance NCLC.</p>
+                    <h3 data-i18n="assess.card.speak.title">Oral Expression</h3>
+                    <p data-i18n="assess.card.speak.desc">Record yourself locally in the browser (never uploaded), play back, and score your NCLC fluency.</p>
                     <div class="assess-card-footer">
-                        <span class="assess-meta-mono">3 sujets · 60–90 s</span>
-                        <button type="button" class="btn-ghost" id="start-speaking-exam" data-start-assessment="speaking">Commencer</button>
+                        <span class="assess-meta-mono" data-i18n="assess.card.speak.meta">3 prompts · 60–90 s</span>
+                        <button type="button" class="btn-ghost" id="start-speaking-exam" data-start-assessment="speaking" data-i18n="dash.start">Start</button>
                     </div>
                 </article>
             </div>
 
             <!-- Saved Local Assessment History -->
             <section id="history-section" class="history-section" hidden aria-labelledby="history-heading">
-                <span class="module-kicker">Historique local</span>
-                <h3 id="history-heading" class="module-title" style="font-size: 1.8rem; margin-bottom: var(--space-4);">Vos évaluations récentes</h3>
+                <span class="module-kicker" data-i18n="assess.history.kicker">Local History</span>
+                <h3 id="history-heading" class="module-title" style="font-size: 1.8rem; margin-bottom: var(--space-4);" data-i18n="assess.history.title">Your Recent Assessments</h3>
                 <div id="history-list" class="history-list"></div>
             </section>
         </section>
 
         <!-- Active Exam Runner -->
-        <section id="runner-shell" class="runner-shell" hidden aria-label="Session d'évaluation en cours">
+        <section id="runner-shell" class="runner-shell" hidden aria-label="Active assessment session">
             <div class="runner-topbar">
                 <div class="runner-topbar-row">
                     <div class="runner-badges">
-                        <span class="step-badge" id="runner-step-badge">Étape 1 / 12</span>
-                        <span class="level-badge" id="runner-skill-badge">Compréhension écrite</span>
+                        <span class="step-badge" id="runner-step-badge">Step 1 / 12</span>
+                        <span class="level-badge" id="runner-skill-badge">Reading Comprehension</span>
                     </div>
-                    <div class="runner-timer" id="runner-timer">Temps restant · 18:00</div>
+                    <div class="runner-timer" id="runner-timer">Time remaining · 18:00</div>
                 </div>
                 <div class="progress-bar">
                     <div class="progress-fill" id="runner-progress-fill" style="width: 0%"></div>
@@ -183,11 +190,11 @@
             <div class="runner-card" id="runner-card"></div>
 
             <div class="runner-footer">
-                <button type="button" class="btn-ghost" id="runner-exit-btn">← Quitter</button>
+                <button type="button" class="btn-ghost" id="runner-exit-btn" data-i18n="runner.exit">← Exit</button>
                 <div class="runner-footer-right">
-                    <button type="button" class="btn-ghost" id="runner-prev-btn" disabled>Précédent</button>
-                    <button type="button" class="btn-action" id="runner-next-btn" disabled>Suivant →</button>
-                    <button type="button" class="btn-action" id="runner-finish-btn" hidden disabled>Terminer et voir le bilan</button>
+                    <button type="button" class="btn-ghost" id="runner-prev-btn" data-i18n="runner.prev" disabled>Previous</button>
+                    <button type="button" class="btn-action" id="runner-next-btn" data-i18n="runner.next" disabled>Next →</button>
+                    <button type="button" class="btn-action" id="runner-finish-btn" data-i18n="runner.finish" hidden disabled>Finish &amp; View Report</button>
                 </div>
             </div>
         </section>
@@ -196,49 +203,50 @@
         <section id="results-shell" class="results-shell" hidden aria-labelledby="report-level">
             <div class="report-header-card">
                 <div>
-                    <span class="module-kicker" id="report-date">Bilan d'évaluation Pyrois</span>
+                    <span class="module-kicker" id="report-date">Pyrois Assessment Report</span>
                     <div class="report-level-big" id="report-level">NCLC 5</div>
                     <p style="color: var(--ink-secondary); margin-bottom: 0.4rem;" id="report-badge"></p>
                     <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0;" id="candidate-name-print"></p>
                     <div class="report-name-row no-print">
-                        <label for="candidate-name-input" class="assess-meta-mono">Nom sur le bilan PDF :</label>
-                        <input type="text" id="candidate-name-input" class="report-name-input" placeholder="Optionnel (stocké localement)">
+                        <label for="candidate-name-input" class="assess-meta-mono" data-i18n="report.candidateLabel">Name on PDF report:</label>
+                        <input type="text" id="candidate-name-input" class="report-name-input" data-i18n-placeholder="report.candidatePlaceholder" placeholder="Optional (stored locally only)">
                     </div>
                 </div>
                 <div class="report-score-box">
                     <div class="report-pct" id="report-pct">0%</div>
-                    <div class="report-cefr" id="report-cefr">Équivalence CECR : B1</div>
+                    <div class="report-cefr" id="report-cefr">CEFR Equivalent: B1</div>
                 </div>
             </div>
 
             <div class="breakdown-grid" id="report-breakdown"></div>
 
             <div class="report-section">
-                <h3>Repères canadiens (IRCC / TEF / TCF)</h3>
+                <h3 data-i18n="report.benchmarksTitle">Canadian Benchmarks (IRCC / TEF / TCF)</h3>
                 <div class="benchmark-list" id="report-benchmarks"></div>
             </div>
 
             <div class="report-section" id="report-writing-section" hidden>
-                <h3>Analyse détaillée — Expression écrite</h3>
+                <h3 data-i18n="report.writingTitle">Detailed Analysis — Written Expression</h3>
                 <div id="report-writing-rubric"></div>
             </div>
 
             <div class="report-section" id="report-review-section" hidden>
-                <h3>Révision question par question</h3>
+                <h3 data-i18n="report.reviewTitle">Question-by-Question Review</h3>
                 <div class="review-list" id="report-review-list"></div>
             </div>
 
             <div class="report-actions no-print">
-                <button type="button" class="btn-action" id="report-print-btn">Imprimer / Enregistrer en PDF</button>
-                <button type="button" class="btn-ghost" id="report-export-btn">Exporter JSON</button>
-                <button type="button" class="btn-ghost" id="report-retry-btn">Refaire ce test</button>
-                <button type="button" class="btn-ghost" id="report-hub-btn">Choisir une autre évaluation</button>
-                <a href="./" class="btn-ghost">Retour au Tableau de Bord</a>
+                <button type="button" class="btn-action" id="report-print-btn" data-i18n="report.print">Print / Save as PDF</button>
+                <button type="button" class="btn-ghost" id="report-export-btn" data-i18n="report.exportJson">Export JSON</button>
+                <button type="button" class="btn-ghost" id="report-retry-btn" data-i18n="report.retry">Retake this test</button>
+                <button type="button" class="btn-ghost" id="report-hub-btn" data-i18n="report.hub">Choose another assessment</button>
+                <a href="./" class="btn-ghost" data-i18n="report.backDash">Back to Dashboard</a>
             </div>
         </section>
     </main>
 
-    <script src="js/assessment-data.js"></script>
-    <script src="js/assessment.js"></script>
+    <script src="js/i18n.js?v=4"></script>
+    <script src="js/assessment-data.js?v=4"></script>
+    <script src="js/assessment.js?v=4"></script>
 </body>
 </html>

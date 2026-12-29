@@ -180,14 +180,16 @@ const Writing = {
             progressFill.style.width = `${percentage}%`;
         }
         
+        const tr = (k, v) => (window.PyroisI18n ? window.PyroisI18n.t(k, v) : k);
+
         if (this.wordCount >= target) {
-            this.elements.goalIndicator.textContent = `Objectif atteint (${this.wordCount}/${target} mots)`;
+            this.elements.goalIndicator.textContent = tr('write.goalReached', { words: this.wordCount, target });
             this.elements.goalIndicator.className = 'goal-indicator goal-reached';
         } else if (this.wordCount >= target * 0.8) {
-            this.elements.goalIndicator.textContent = `Presque (${this.wordCount}/${target} mots)`;
+            this.elements.goalIndicator.textContent = tr('write.goalClose', { words: this.wordCount, target });
             this.elements.goalIndicator.className = 'goal-indicator goal-close';
         } else {
-            this.elements.goalIndicator.textContent = `Objectif : ${target} mots (${this.wordCount} actuellement)`;
+            this.elements.goalIndicator.textContent = tr('write.goalProgress', { words: this.wordCount, target });
             this.elements.goalIndicator.className = 'goal-indicator';
         }
     },
@@ -197,6 +199,7 @@ const Writing = {
      */
     updateSubmitButton() {
         if (!this.elements.submitBtn) return;
+        const tr = (k, v) => (window.PyroisI18n ? window.PyroisI18n.t(k, v) : k);
         
         const minWords = 50; // Minimum words to submit
         const canSubmit = this.wordCount >= minWords;
@@ -204,8 +207,8 @@ const Writing = {
         this.elements.submitBtn.disabled = !canSubmit;
         this.elements.submitBtn.style.background = '';
         this.elements.submitBtn.textContent = canSubmit
-            ? 'Soumettre'
-            : `Minimum ${minWords} mots requis`;
+            ? tr('write.submit')
+            : tr('write.minWords', { min: minWords });
     },
 
     /**

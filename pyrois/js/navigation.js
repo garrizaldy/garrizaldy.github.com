@@ -281,15 +281,18 @@ const Navigation = {
      * Update page title based on module
      */
     updatePageTitle(moduleName) {
+        if (window.PyroisI18n) {
+            document.title = window.PyroisI18n.t(`title.${moduleName}`);
+            return;
+        }
         const titles = {
-            dashboard: 'Tableau de Bord - Français NCLC 5',
-            speaking: 'Module Parler - Français NCLC 5',
-            writing: 'Module Écrire - Français NCLC 5',
-            reading: 'Module Lire - Français NCLC 5',
-            listening: 'Module Écouter - Français NCLC 5'
+            dashboard: 'Dashboard — Pyrois French NCLC 5',
+            speaking: 'Speaking Module — Pyrois French NCLC 5',
+            writing: 'Writing Module — Pyrois French NCLC 5',
+            reading: 'Reading Module — Pyrois French NCLC 5',
+            listening: 'Listening Module — Pyrois French NCLC 5'
         };
-
-        document.title = titles[moduleName] || 'Français NCLC 5';
+        document.title = titles[moduleName] || 'Pyrois French NCLC 5';
     },
 
     /**
