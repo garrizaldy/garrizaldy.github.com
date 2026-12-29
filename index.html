@@ -1,66 +1,582 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Garrizaldy Santos - Software Engineer">
-    <title>Garrizaldy Santos</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garrizaldy Santos — Software Engineer</title>
+  <meta name="description" content="Garrizaldy Santos is a software engineer building resilient web applications, clean frameworks, and interactive learning tools.">
+  <meta name="author" content="Garrizaldy Santos">
+  <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://garrizaldy.github.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://garrizaldy.github.io/">
+  <meta property="og:title" content="Garrizaldy Santos — Software Engineer">
+  <meta property="og:description" content="Building resilient web applications, clean backend architectures, and thoughtful user-centered tools.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Garrizaldy Santos — Software Engineer">
+  <meta name="twitter:description" content="Software engineer focused on modern web technologies, clean architecture, and interactive applications.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gs-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <nav>
-            <a href="#" class="logo">G</a>
-            <ul>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" id="nav-brand" aria-label="Garrizaldy Santos — Back to top">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span class="brand-name">Garrizaldy Santos</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#work" class="nav-link" id="nav-work">Work</a></li>
+            <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+            <li><a href="#contact" class="nav-link" id="nav-contact">Connect</a></li>
+          </ul>
         </nav>
-    </header>
 
-    <main>
-        <section class="hero">
-            <h1>Garrizaldy Santos</h1>
-            <p>Software Engineer</p>
-        </section>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          title="Toggle light and dark theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <section id="work">
-            <h2>Selected Work</h2>
-            <div class="projects">
-                <article>
-                    <h3>Project Ubraa</h3>
-                    <p>Modern web application for Project Management</p>
-                    <a href="https://github.com/garrizaldy/ubraa" aria-label="View Project Ubraa">↗</a>
-                </article>
-                <article>
-                    <h3>Project Squall</h3>
-                    <p>My own take for a micro PHP MVC framework</p>
-                    <a href="https://github.com/garrizaldy/squall" aria-label="View Project Squall">↗</a>
-                </article>
-                <article>
-                    <h3>Pyrois</h3>
-                    <p>Interactive French language learning application - NCLC Level 5</p>
-                    <a href="pyrois/" aria-label="View Pyrois Project">↗</a>
-                </article>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Software Engineer · Web &amp; Systems</p>
+          <h1 class="hero-title" id="hero-heading">
+            Garrizaldy <em>Santos</em>
+          </h1>
+          <p class="hero-lead">
+            I build digital experiences with clean code and thoughtful design — spanning full-stack web applications, lightweight backend frameworks, and interactive browser tools.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary" id="hero-cta-work">
+              <span>Selected Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
+            <a href="pyrois/" class="btn btn-secondary" id="hero-cta-pyrois">
+              <span>Launch Pyrois</span>
+              <svg class="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Quick index">
+          <p class="aside-label">Directory</p>
+          <ul class="index-list">
+            <li class="index-item">
+              <span class="index-key">Role</span>
+              <span class="index-val">Software Engineer</span>
+            </li>
+            <li class="index-item">
+              <span class="index-key">Focus</span>
+              <span class="index-val">Modern Web · Clean Architecture</span>
+            </li>
+            <li class="index-item">
+              <span class="index-key">Live App</span>
+              <span class="index-val"><a href="pyrois/">Pyrois NCLC 5 ↗</a></span>
+            </li>
+            <li class="index-item">
+              <span class="index-key">GitHub</span>
+              <span class="index-val"><a href="https://github.com/garrizaldy" target="_blank" rel="noopener noreferrer">@garrizaldy</a></span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <span class="section-kicker">01 / Portfolio</span>
+            <h2 class="section-title" id="work-heading">Selected Work</h2>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter projects by technology">
+            <button type="button" class="filter-btn" id="filter-all" data-filter="all" aria-pressed="true">
+              All <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" id="filter-php" data-filter="php" aria-pressed="false">
+              PHP <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" id="filter-js" data-filter="javascript" aria-pressed="false">
+              JavaScript <span class="filter-count">1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projects-list">
+          <!-- Project 01: Ubraa -->
+          <article class="project-card" data-category="php" data-reveal>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <span class="project-divider" aria-hidden="true"></span>
+                <span>Web Application · Project Management</span>
+              </div>
+
+              <h3 class="project-title">Project Ubraa</h3>
+              <p class="project-summary">
+                A Laravel-based project management system built with modern PHP, combining Kanban task boards, role-based access control, time tracking, and project analytics.
+              </p>
+
+              <ul class="project-tags" aria-label="Technologies used in Project Ubraa">
+                <li>PHP</li>
+                <li>Laravel</li>
+                <li>RBAC</li>
+                <li>Sanctum API</li>
+              </ul>
+
+              <div class="project-details" id="details-ubraa" hidden>
+                <ul class="project-details-list">
+                  <li>Kanban task workflows, built-in time logging, file attachments, and real-time activity streams.</li>
+                  <li>Granular permissions across Admin, Manager, Developer, and Client roles with policy-based authorization.</li>
+                  <li>Enterprise audit trail, soft deletes, optimized query indexing, and multi-currency budget tracking.</li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/garrizaldy/ubraa"
+                  class="project-link project-link-accent"
+                  id="link-ubraa-repo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>View Repository</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="details-toggle"
+                  id="details-toggle-ubraa"
+                  aria-expanded="false"
+                  aria-controls="details-ubraa"
+                >
+                  <span>Highlights</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
             </div>
-        </section>
 
-        <section id="about">
-            <h2>About</h2>
-            <p>I build digital experiences with clean code and thoughtful design. Currently focused on modern web technologies and user-centered solutions.</p>
-        </section>
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Architectural Kanban Board Schematic -->
+                <rect x="8" y="8" width="364" height="204" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1"/>
+                <!-- Top bar -->
+                <line x1="8" y1="38" x2="372" y2="38" stroke="var(--border)" stroke-width="1"/>
+                <circle cx="24" cy="23" r="3.5" fill="var(--border-strong)"/>
+                <circle cx="36" cy="23" r="3.5" fill="var(--border-strong)"/>
+                <circle cx="48" cy="23" r="3.5" fill="var(--accent)"/>
+                <text x="68" y="26" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9.5">ubraa / workspace</text>
+                <rect x="294" y="16" width="64" height="14" rx="4" fill="var(--accent-soft)"/>
+                <text x="326" y="26" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="8.5">RBAC · 4</text>
 
-        <section id="contact">
-            <h2>Connect</h2>
-            <div class="links">
-                <a href="https://github.com/garrizaldy" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://linkedin.com/in/garrizaldy" target="_blank" rel="noopener">LinkedIn</a>
+                <!-- Column 1: Backlog -->
+                <rect x="22" y="52" width="104" height="144" rx="7" fill="var(--bg-subtle)"/>
+                <text x="32" y="69" fill="var(--ink-muted)" font-family="var(--mono)" font-size="8.5">BACKLOG</text>
+                <rect x="30" y="79" width="88" height="34" rx="5" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1"/>
+                <rect x="38" y="88" width="54" height="5" rx="2.5" fill="var(--ink)" fill-opacity="0.7"/>
+                <rect x="38" y="99" width="36" height="4" rx="2" fill="var(--ink-muted)" fill-opacity="0.4"/>
+                <rect x="30" y="121" width="88" height="34" rx="5" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1"/>
+                <rect x="38" y="130" width="62" height="5" rx="2.5" fill="var(--ink)" fill-opacity="0.6"/>
+                <rect x="38" y="141" width="44" height="4" rx="2" fill="var(--ink-muted)" fill-opacity="0.35"/>
+
+                <!-- Column 2: Active -->
+                <rect x="138" y="52" width="104" height="144" rx="7" fill="var(--bg-subtle)"/>
+                <text x="148" y="69" fill="var(--accent)" font-family="var(--mono)" font-size="8.5">IN PROGRESS</text>
+                <rect x="146" y="79" width="88" height="44" rx="5" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+                <rect x="154" y="89" width="64" height="5" rx="2.5" fill="var(--ink)" fill-opacity="0.82"/>
+                <rect x="154" y="100" width="42" height="4" rx="2" fill="var(--ink-muted)" fill-opacity="0.4"/>
+                <rect x="154" y="111" width="72" height="4" rx="2" fill="var(--bg-subtle)"/>
+                <rect x="154" y="111" width="48" height="4" rx="2" fill="var(--accent)"/>
+                <rect x="146" y="131" width="88" height="30" rx="5" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1"/>
+                <rect x="154" y="140" width="52" height="5" rx="2.5" fill="var(--ink)" fill-opacity="0.6"/>
+                <rect x="154" y="150" width="32" height="4" rx="2" fill="var(--ink-muted)" fill-opacity="0.35"/>
+
+                <!-- Column 3: Analytics -->
+                <rect x="254" y="52" width="104" height="144" rx="7" fill="var(--bg-subtle)"/>
+                <text x="264" y="69" fill="var(--ink-muted)" font-family="var(--mono)" font-size="8.5">VELOCITY</text>
+                <rect x="266" y="130" width="14" height="52" rx="3" fill="var(--border-strong)"/>
+                <rect x="286" y="112" width="14" height="70" rx="3" fill="var(--border-strong)"/>
+                <rect x="306" y="96" width="14" height="86" rx="3" fill="var(--ink)" fill-opacity="0.75"/>
+                <rect x="326" y="84" width="14" height="98" rx="3" fill="var(--accent)"/>
+              </svg>
             </div>
-        </section>
-    </main>
+          </article>
 
-    <script src="script.js"></script>
+          <!-- Project 02: Squall -->
+          <article class="project-card" data-category="php" data-reveal>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="project-divider" aria-hidden="true"></span>
+                <span>Framework · Backend Architecture</span>
+              </div>
+
+              <h3 class="project-title">Project Squall</h3>
+              <p class="project-summary">
+                A clean, minimal PHP 8.3 MVC micro-framework built around BREAD controllers, strict typing, and an integrated real-time performance profiler.
+              </p>
+
+              <ul class="project-tags" aria-label="Technologies used in Project Squall">
+                <li>PHP 8.3</li>
+                <li>MVC</li>
+                <li>BREAD</li>
+                <li>Docker</li>
+              </ul>
+
+              <div class="project-details" id="details-squall" hidden>
+                <ul class="project-details-list">
+                  <li>Structured Browse, Read, Edit, Add, and Delete controller primitives with clean validation defaults.</li>
+                  <li>Built-in request profiler capturing timing breakdowns, memory usage, and query analysis in real time.</li>
+                  <li>Single-command Docker Compose environment paired with a complete API-backed blog reference app.</li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/garrizaldy/squall"
+                  class="project-link project-link-accent"
+                  id="link-squall-repo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>View Repository</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="details-toggle"
+                  id="details-toggle-squall"
+                  aria-expanded="false"
+                  aria-controls="details-squall"
+                >
+                  <span>Highlights</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- BREAD Pipeline & Profiler Schematic -->
+                <rect x="8" y="8" width="364" height="204" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1"/>
+                <line x1="8" y1="38" x2="372" y2="38" stroke="var(--border)" stroke-width="1"/>
+                <text x="24" y="26" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9.5">squall :: profiler</text>
+                <text x="356" y="26" text-anchor="end" fill="var(--accent)" font-family="var(--mono)" font-size="9.5">28.4 ms</text>
+
+                <!-- BREAD nodes -->
+                <rect x="24" y="54" width="58" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1"/>
+                <text x="53" y="73" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="9">Browse</text>
+
+                <rect x="92" y="54" width="58" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1"/>
+                <text x="121" y="73" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="9">Read</text>
+
+                <rect x="160" y="54" width="58" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1"/>
+                <text x="189" y="73" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="9">Edit</text>
+
+                <rect x="228" y="54" width="58" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1"/>
+                <text x="257" y="73" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="9">Add</text>
+
+                <rect x="296" y="54" width="60" height="32" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1"/>
+                <text x="326" y="73" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="9">Delete</text>
+
+                <!-- Trace timeline -->
+                <text x="24" y="112" fill="var(--ink-muted)" font-family="var(--mono)" font-size="8.5">REQUEST TRACE</text>
+
+                <text x="24" y="133" fill="var(--ink-secondary)" font-family="var(--mono)" font-size="8.5">Router</text>
+                <rect x="92" y="125" width="264" height="10" rx="3" fill="var(--bg-subtle)"/>
+                <rect x="92" y="125" width="42" height="10" rx="3" fill="var(--ink)" fill-opacity="0.7"/>
+
+                <text x="24" y="155" fill="var(--ink-secondary)" font-family="var(--mono)" font-size="8.5">Query</text>
+                <rect x="92" y="147" width="264" height="10" rx="3" fill="var(--bg-subtle)"/>
+                <rect x="134" y="147" width="112" height="10" rx="3" fill="var(--accent)"/>
+
+                <text x="24" y="177" fill="var(--ink-secondary)" font-family="var(--mono)" font-size="8.5">Render</text>
+                <rect x="92" y="169" width="264" height="10" rx="3" fill="var(--bg-subtle)"/>
+                <rect x="246" y="169" width="68" height="10" rx="3" fill="var(--border-strong)"/>
+
+                <text x="24" y="199" fill="var(--ink-muted)" font-family="var(--mono)" font-size="8">MEM 1.8 MB · QUERIES 3 · PHP 8.3 STRICT</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Project 03: Pyrois -->
+          <article class="project-card" data-category="javascript" data-reveal>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">03</span>
+                <span class="project-divider" aria-hidden="true"></span>
+                <span>Interactive App · Live on Site</span>
+              </div>
+
+              <h3 class="project-title">Pyrois</h3>
+              <p class="project-summary">
+                An interactive Canadian French language learning platform targeting NCLC Level 5 proficiency across speaking, writing, reading, and listening modules.
+              </p>
+
+              <ul class="project-tags" aria-label="Technologies used in Pyrois">
+                <li>JavaScript</li>
+                <li>HTML5 / CSS3</li>
+                <li>NCLC 5</li>
+                <li>Local Storage</li>
+              </ul>
+
+              <div class="project-details" id="details-pyrois" hidden>
+                <ul class="project-details-list">
+                  <li>Four dedicated practice modules: Parler (1-minute speaking prompts), Écrire (170-word compositions), Lire, and Écouter.</li>
+                  <li>Built-in diagnostic assessment, milestone achievements, and persistent browser progress tracking.</li>
+                  <li>Runs directly in the browser with zero external backend dependencies — live right here on GitHub Pages.</li>
+                </ul>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="pyrois/"
+                  class="project-link project-link-accent"
+                  id="link-pyrois-live"
+                >
+                  <span>Open Live App</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/garrizaldy/pyrois"
+                  class="project-link"
+                  id="link-pyrois-repo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Source</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="details-toggle"
+                  id="details-toggle-pyrois"
+                  aria-expanded="false"
+                  aria-controls="details-pyrois"
+                >
+                  <span>Highlights</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Pyrois NCLC 5 Four-Skill Progress Schematic -->
+                <rect x="8" y="8" width="364" height="204" rx="10" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1"/>
+                <line x1="8" y1="38" x2="372" y2="38" stroke="var(--border)" stroke-width="1"/>
+                <text x="24" y="26" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9.5">pyrois / français nclc 5</text>
+                <rect x="308" y="16" width="48" height="14" rx="4" fill="var(--accent-soft)"/>
+                <text x="332" y="26" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="8.5">LIVE</text>
+
+                <!-- 2x2 Skill Modules -->
+                <rect x="24" y="54" width="160" height="64" rx="8" fill="var(--bg-subtle)"/>
+                <text x="38" y="75" fill="var(--ink)" font-family="var(--sans)" font-size="11" font-weight="600">Parler</text>
+                <text x="170" y="75" text-anchor="end" fill="var(--accent)" font-family="var(--mono)" font-size="9">1 min</text>
+                <rect x="38" y="92" width="132" height="6" rx="3" fill="var(--bg-elevated)"/>
+                <rect x="38" y="92" width="96" height="6" rx="3" fill="var(--accent)"/>
+
+                <rect x="196" y="54" width="160" height="64" rx="8" fill="var(--bg-subtle)"/>
+                <text x="210" y="75" fill="var(--ink)" font-family="var(--sans)" font-size="11" font-weight="600">Écrire</text>
+                <text x="342" y="75" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9">170 mots</text>
+                <rect x="210" y="92" width="132" height="6" rx="3" fill="var(--bg-elevated)"/>
+                <rect x="210" y="92" width="84" height="6" rx="3" fill="var(--ink)" fill-opacity="0.72"/>
+
+                <rect x="24" y="130" width="160" height="64" rx="8" fill="var(--bg-subtle)"/>
+                <text x="38" y="151" fill="var(--ink)" font-family="var(--sans)" font-size="11" font-weight="600">Lire</text>
+                <text x="170" y="151" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9">Compréhension</text>
+                <rect x="38" y="168" width="132" height="6" rx="3" fill="var(--bg-elevated)"/>
+                <rect x="38" y="168" width="110" height="6" rx="3" fill="var(--ink)" fill-opacity="0.72"/>
+
+                <rect x="196" y="130" width="160" height="64" rx="8" fill="var(--bg-subtle)"/>
+                <text x="210" y="151" fill="var(--ink)" font-family="var(--sans)" font-size="11" font-weight="600">Écouter</text>
+                <text x="342" y="151" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="9">Audio</text>
+                <rect x="210" y="168" width="132" height="6" rx="3" fill="var(--bg-elevated)"/>
+                <rect x="210" y="168" width="76" height="6" rx="3" fill="var(--accent)" fill-opacity="0.8"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Craft -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <span class="section-kicker">02 / Approach</span>
+            <h2 class="section-title" id="about-heading">About &amp; Craft</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p class="about-lead">
+              Clean code and thoughtful design are two halves of the same engineering discipline.
+            </p>
+            <p class="about-body">
+              I focus on modern web technologies and user-centered solutions — whether architecting full-featured backend platforms, stripping an MVC framework down to its clearest primitives, or crafting interactive browser applications that stay fast and approachable.
+            </p>
+            <p class="about-body">
+              Good software respects both the person using it and the developer maintaining it: clear boundaries, observable performance, and interfaces free of unnecessary friction.
+            </p>
+          </div>
+
+          <div class="craft-list" data-reveal>
+            <div class="craft-item">
+              <div class="craft-heading">
+                <h3 class="craft-title">Backend &amp; Architecture</h3>
+                <span class="craft-index">01</span>
+              </div>
+              <p class="craft-desc">
+                PHP 8+, Laravel, custom MVC patterns, REST API design, role-based access control, and database query optimization.
+              </p>
+            </div>
+
+            <div class="craft-item">
+              <div class="craft-heading">
+                <h3 class="craft-title">Frontend &amp; Interaction</h3>
+                <span class="craft-index">02</span>
+              </div>
+              <p class="craft-desc">
+                Semantic HTML5, modular CSS design systems, vanilla JavaScript applications, responsive layouts, and keyboard-first accessibility.
+              </p>
+            </div>
+
+            <div class="craft-item">
+              <div class="craft-heading">
+                <h3 class="craft-title">Tooling &amp; Performance</h3>
+                <span class="craft-index">03</span>
+              </div>
+              <p class="craft-desc">
+                Dockerized local environments, request profiling, lightweight zero-bloat static delivery, and pragmatic Git workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="connect-panel" data-reveal>
+          <div>
+            <span class="section-kicker">03 / Connect</span>
+            <h2 class="connect-title" id="contact-heading">Let's build something clear and lasting.</h2>
+            <p class="connect-copy">
+              Browse open-source work on GitHub or reach out on LinkedIn to talk engineering, architecture, or new collaborations.
+            </p>
+          </div>
+
+          <div class="connect-links">
+            <a
+              href="https://github.com/garrizaldy"
+              class="btn btn-primary"
+              id="contact-github"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://linkedin.com/in/garrizaldy"
+              class="btn btn-secondary"
+              id="contact-linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year">2026</span> Garrizaldy Santos</p>
+      <div class="footer-meta">
+        <span>Hosted on GitHub Pages</span>
+        <a href="#top" class="back-to-top" id="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
