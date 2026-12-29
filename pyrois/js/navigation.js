@@ -263,14 +263,15 @@ const Navigation = {
     },
 
     /**
-     * Update URL for browser history
+     * Update URL for browser history (preserving subpath such as /pyrois/)
      */
     updateURL(moduleName) {
-        const url = moduleName === 'dashboard' ? '/' : `/#${moduleName}`;
+        const basePath = window.location.pathname || './';
+        const url = moduleName === 'dashboard' ? basePath : `${basePath}#${moduleName}`;
         const state = { module: moduleName };
         
         try {
-            history.pushState(state, '', url);
+            history.replaceState(state, '', url);
         } catch (error) {
             console.warn('Unable to update URL:', error);
         }

@@ -3,1212 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test d'Évaluation - Français NCLC 5</title>
+    <meta name="description" content="Pyrois — Évaluation gratuite et 100 % locale du français canadien (NCLC 1 à 7+) sur les 4 compétences : lire, écouter, écrire et parler.">
+    <meta name="theme-color" content="#002654" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0A1626" media="(prefers-color-scheme: dark)">
+    <title>Évaluation NCLC — Pyrois Français</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002654'/%3E%3Crect x='0' y='56' width='64' height='8' fill='%2385CED1'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='29' font-style='italic' fill='%23FFFFFF'%3EFr%3C/text%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%23B81D29'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* French Flag Color Palette */
-        :root {
-            --french-blue: #0055A4;
-            --french-white: #FFFFFF;
-            --french-red: #EF4135;
-            --dark-blue: #003D82;
-            --light-blue: #E6F3FF;
-            --light-red: #FFE6E6;
-            --dark-red: #C73528;
-            --gray-50: #F8FAFC;
-            --gray-100: #F1F5F9;
-            --gray-200: #E2E8F0;
-            --gray-300: #CBD5E1;
-            --gray-600: #475569;
-            --gray-800: #1E293B;
-            --success-green: #10B981;
-            --warning-yellow: #F59E0B;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, var(--light-blue) 0%, var(--french-white) 50%, var(--light-red) 100%);
-            min-height: 100vh;
-            color: var(--gray-800);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            color: var(--french-blue);
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .header p {
-            color: var(--gray-600);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Progress Section */
-        .progress-section {
-            background: var(--french-white);
-            border-radius: 20px;
-            padding: 32px;
-            margin-bottom: 32px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .progress-info h3 {
-            color: var(--french-blue);
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .progress-stats {
-            display: flex;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-value {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--french-blue);
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: var(--gray-600);
-        }
-
-        /* Progress Bar */
-        .progress-bar-container {
-            margin-bottom: 16px;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background: var(--gray-200);
-            border-radius: 6px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--french-blue), var(--success-green));
-            border-radius: 6px;
-            transition: width 0.3s ease;
-            position: relative;
-        }
-
-        .progress-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        .progress-text {
-            text-align: center;
-            margin-top: 8px;
-            color: var(--gray-600);
-            font-weight: 500;
-        }
-
-        /* Skill Selection */
-        .skill-selection {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 32px;
-        }
-
-        .skill-card {
-            background: var(--french-white);
-            border-radius: 16px;
-            padding: 24px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            border: 2px solid transparent;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--french-blue) 0%, var(--french-white) 50%, var(--french-red) 100%);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 85, 164, 0.15);
-        }
-
-        .skill-card.active {
-            border-color: var(--french-blue);
-            box-shadow: 0 8px 32px rgba(0, 85, 164, 0.2);
-        }
-
-        .skill-icon {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .skill-title {
-            color: var(--french-blue);
-            font-size: 1.2rem;
-            font-weight: 600;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .skill-description {
-            color: var(--gray-600);
-            text-align: center;
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
-
-        .skill-progress {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: var(--gray-600);
-        }
-
-        /* Question Section */
-        .question-section {
-            background: var(--french-white);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            margin-bottom: 32px;
-            display: none;
-        }
-
-        .question-section.active {
-            display: block;
-            animation: slideInUp 0.5s ease-out;
-        }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .question-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .question-number {
-            background: linear-gradient(135deg, var(--french-blue), var(--dark-blue));
-            color: var(--french-white);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .question-timer {
-            background: var(--gray-100);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 500;
-            color: var(--gray-600);
-        }
-
-        .question-content {
-            margin-bottom: 32px;
-        }
-
-        .question-text {
-            font-size: 1.2rem;
-            color: var(--gray-800);
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
-        .passage {
-            background: var(--light-blue);
-            padding: 32px;
-            border-radius: 16px;
-            border-left: 4px solid var(--french-blue);
-            margin: 24px 0;
-        }
-
-        .passage h4 {
-            color: var(--french-blue);
-            margin-bottom: 16px;
-            font-size: 1.1rem;
-        }
-
-        .passage p {
-            color: var(--gray-800);
-            line-height: 1.7;
-        }
-
-        /* Answer Options */
-        .answer-options {
-            display: grid;
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .answer-option {
-            background: var(--gray-50);
-            border: 2px solid var(--gray-200);
-            border-radius: 12px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .answer-option:hover {
-            border-color: var(--french-blue);
-            background: var(--light-blue);
-        }
-
-        .answer-option.selected {
-            border-color: var(--french-blue);
-            background: var(--light-blue);
-            box-shadow: 0 4px 16px rgba(0, 85, 164, 0.1);
-        }
-
-        .answer-option.correct {
-            border-color: var(--success-green);
-            background: #ECFDF5;
-        }
-
-        .answer-option.incorrect {
-            border-color: var(--french-red);
-            background: var(--light-red);
-        }
-
-        .answer-option input[type="radio"] {
-            margin-right: 12px;
-            accent-color: var(--french-blue);
-        }
-
-        .answer-label {
-            font-weight: 500;
-            color: var(--gray-800);
-        }
-
-        /* Action Buttons */
-        .action-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 28px;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--french-blue), var(--dark-blue));
-            color: var(--french-white);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 85, 164, 0.3);
-        }
-
-        .btn-secondary {
-            background: var(--gray-200);
-            color: var(--gray-600);
-        }
-
-        .btn-secondary:hover {
-            background: var(--gray-300);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--success-green), #059669);
-            color: var(--french-white);
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-
-        /* Results Section */
-        .results-section {
-            background: var(--french-white);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            display: none;
-        }
-
-        .results-section.active {
-            display: block;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .results-score {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--french-blue);
-            margin-bottom: 16px;
-        }
-
-        .results-message {
-            font-size: 1.2rem;
-            color: var(--gray-600);
-            margin-bottom: 32px;
-        }
-
-        .results-breakdown {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
-            margin: 32px 0;
-        }
-
-        .breakdown-item {
-            background: var(--gray-50);
-            padding: 24px;
-            border-radius: 12px;
-            border-left: 4px solid var(--french-blue);
-        }
-
-        .breakdown-skill {
-            font-weight: 600;
-            color: var(--french-blue);
-            margin-bottom: 8px;
-        }
-
-        .breakdown-score {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gray-800);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 16px;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-
-            .progress-section,
-            .question-section,
-            .results-section {
-                padding: 24px;
-            }
-
-            .skill-selection {
-                grid-template-columns: 1fr;
-            }
-
-            .progress-stats {
-                justify-content: center;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-
-        /* Loading Animation */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,.3);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: spin 1s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Feedback Messages */
-        .feedback {
-            padding: 16px;
-            border-radius: 12px;
-            margin: 16px 0;
-            font-weight: 500;
-        }
-
-        .feedback.success {
-            background: #ECFDF5;
-            color: #065F46;
-            border-left: 4px solid var(--success-green);
-        }
-
-        .feedback.error {
-            background: var(--light-red);
-            color: #7F1D1D;
-            border-left: 4px solid var(--french-red);
-        }
-
-        .feedback.info {
-            background: var(--light-blue);
-            color: #1E3A8A;
-            border-left: 4px solid var(--french-blue);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('gs-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/components.css?v=3">
+    <link rel="stylesheet" href="css/assessment.css?v=3">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>🇫🇷 Test d'Évaluation NCLC 5</h1>
-            <p>Évaluez vos compétences en français à travers des questions de compréhension écrite et orale</p>
-        </div>
-
-        <!-- Progress Section -->
-        <div class="progress-section">
-            <div class="progress-header">
-                <div class="progress-info">
-                    <h3>Progression du Test</h3>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+    <header class="header" role="banner">
+        <nav class="nav" aria-label="Navigation d'évaluation">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="./" class="back-link" id="back-to-pyrois" aria-label="Retour au tableau de bord Pyrois">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span class="back-link-label">Pyrois</span>
+                    </a>
+                    <span class="brand-sep" aria-hidden="true"></span>
+                    <h1 class="logo">
+                        Évaluation
+                        <span class="logo-badge">NCLC 1–7+</span>
+                    </h1>
                 </div>
-                <div class="progress-stats">
-                    <div class="stat">
-                        <span class="stat-value" id="currentQuestion">0</span>
-                        <span class="stat-label">Question</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value" id="totalQuestions">25</span>
-                        <span class="stat-label">Total</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value" id="correctAnswers">0</span>
-                        <span class="stat-label">Correctes</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value" id="currentScore">0%</span>
-                        <span class="stat-label">Score</span>
-                    </div>
+
+                <div class="nav-utility">
+                    <a href="./" class="assessment-link">Modules d'entraînement</a>
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" title="Basculer entre le thème clair et sombre">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
-            <div class="progress-bar-container">
+        </nav>
+    </header>
+
+    <main id="main-content" class="assessment-main" role="main">
+        <!-- Hub / Selection View -->
+        <section id="hub-shell" class="hub-shell" aria-labelledby="assess-heading">
+            <div class="assess-hero">
+                <div class="assess-hero-copy">
+                    <span class="module-kicker">100 % Gratuit · Sans compte · Hors ligne</span>
+                    <h2 id="assess-heading" class="assess-hero-title">Évaluation diagnostique NCLC</h2>
+                    <p class="assess-hero-lead">
+                        Estimez votre niveau de français canadien (NCLC 1 à 7+ / CECR A1–B2) sur les quatre compétences officielles — entièrement dans votre navigateur, sans serveur ni frais.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="mode-switch" role="group" aria-label="Mode d'évaluation">
+                        <button type="button" class="mode-btn" id="mode-exam" data-mode="exam" aria-pressed="true">Mode Examen</button>
+                        <button type="button" class="mode-btn" id="mode-practice" data-mode="practice" aria-pressed="false">Mode Pratique</button>
+                    </div>
+                    <p class="mode-hint" id="mode-hint">Chronométré · Transcriptions masquées · Bilan détaillé à la fin</p>
+                </div>
+            </div>
+
+            <!-- Featured Full 4-Skill Assessment -->
+            <div class="full-exam-card">
+                <div>
+                    <span class="module-kicker">Recommandé · Diagnostic complet</span>
+                    <h2>Évaluation complète NCLC (4 compétences)</h2>
+                    <p>
+                        Enchaînez lecture (8 questions), écoute audio fr-CA (8 questions), rédaction évaluée localement (1 tâche) et expression orale guidée (1 tâche) pour obtenir votre niveau NCLC estimé et un bilan imprimable en PDF.
+                    </p>
+                    <div class="meta-pills">
+                        <span class="meta-pill">18 étapes</span>
+                        <span class="meta-pill">~35–40 min</span>
+                        <span class="meta-pill">Bilan PDF imprimable</span>
+                        <span class="meta-pill">Sync Tableau de Bord</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-action" id="start-full-exam" data-start-assessment="full">
+                    Lancer le diagnostic complet →
+                </button>
+            </div>
+
+            <!-- Single-Skill Assessments -->
+            <div class="assess-grid">
+                <article class="assess-card">
+                    <div class="assess-card-top">
+                        <span class="skill-index">01 / LIRE</span>
+                        <span class="level-badge">NCLC 4–7</span>
+                    </div>
+                    <h3>Compréhension écrite</h3>
+                    <p>Avis municipaux, courriels professionnels, bail québécois, Entrée express et textes d'opinion canadiens.</p>
+                    <div class="assess-card-footer">
+                        <span class="assess-meta-mono">12 questions · ~18 min</span>
+                        <button type="button" class="btn-ghost" id="start-reading-exam" data-start-assessment="reading">Commencer</button>
+                    </div>
+                </article>
+
+                <article class="assess-card">
+                    <div class="assess-card-top">
+                        <span class="skill-index">02 / ÉCOUTER</span>
+                        <span class="level-badge">NCLC 4–7</span>
+                    </div>
+                    <h3>Compréhension orale</h3>
+                    <p>Synthèse vocale canadienne (fr-CA) avec contrôle de vitesse : météo, transport, appels professionnels et entrevues.</p>
+                    <div class="assess-card-footer">
+                        <span class="assess-meta-mono">12 extraits · ~18 min</span>
+                        <button type="button" class="btn-ghost" id="start-listening-exam" data-start-assessment="listening">Commencer</button>
+                    </div>
+                </article>
+
+                <article class="assess-card">
+                    <div class="assess-card-top">
+                        <span class="skill-index">03 / ÉCRIRE</span>
+                        <span class="level-badge">Rubrique locale</span>
+                    </div>
+                    <h3>Expression écrite</h3>
+                    <p>Rédigez un courriel, une lettre ou une opinion (170+ mots) analysé instantanément sur 6 critères NCLC.</p>
+                    <div class="assess-card-footer">
+                        <span class="assess-meta-mono">3 sujets · ~25 min</span>
+                        <button type="button" class="btn-ghost" id="start-writing-exam" data-start-assessment="writing">Commencer</button>
+                    </div>
+                </article>
+
+                <article class="assess-card">
+                    <div class="assess-card-top">
+                        <span class="skill-index">04 / PARLER</span>
+                        <span class="level-badge">Audio local</span>
+                    </div>
+                    <h3>Expression orale</h3>
+                    <p>Enregistrez-vous dans le navigateur (sans envoi serveur), réécoutez-vous et évaluez votre aisance NCLC.</p>
+                    <div class="assess-card-footer">
+                        <span class="assess-meta-mono">3 sujets · 60–90 s</span>
+                        <button type="button" class="btn-ghost" id="start-speaking-exam" data-start-assessment="speaking">Commencer</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Saved Local Assessment History -->
+            <section id="history-section" class="history-section" hidden aria-labelledby="history-heading">
+                <span class="module-kicker">Historique local</span>
+                <h3 id="history-heading" class="module-title" style="font-size: 1.8rem; margin-bottom: var(--space-4);">Vos évaluations récentes</h3>
+                <div id="history-list" class="history-list"></div>
+            </section>
+        </section>
+
+        <!-- Active Exam Runner -->
+        <section id="runner-shell" class="runner-shell" hidden aria-label="Session d'évaluation en cours">
+            <div class="runner-topbar">
+                <div class="runner-topbar-row">
+                    <div class="runner-badges">
+                        <span class="step-badge" id="runner-step-badge">Étape 1 / 12</span>
+                        <span class="level-badge" id="runner-skill-badge">Compréhension écrite</span>
+                    </div>
+                    <div class="runner-timer" id="runner-timer">Temps restant · 18:00</div>
+                </div>
                 <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                </div>
-                <div class="progress-text" id="progressText">0% complété</div>
-            </div>
-        </div>
-
-        <!-- Skill Selection -->
-        <div id="skillSelection" class="skill-selection">
-            <div class="skill-card" data-skill="reading" onclick="startAssessment('reading')">
-                <div class="skill-icon">📖</div>
-                <div class="skill-title">Compréhension Écrite</div>
-                <div class="skill-description">10 questions de lecture</div>
-                <div class="skill-progress">
-                    <span>Temps estimé: 15 min</span>
-                    <span>NCLC 5</span>
+                    <div class="progress-fill" id="runner-progress-fill" style="width: 0%"></div>
                 </div>
             </div>
 
-            <div class="skill-card" data-skill="listening" onclick="startAssessment('listening')">
-                <div class="skill-icon">👂</div>
-                <div class="skill-title">Compréhension Orale</div>
-                <div class="skill-description">10 questions d'écoute</div>
-                <div class="skill-progress">
-                    <span>Temps estimé: 20 min</span>
-                    <span>NCLC 5</span>
+            <div class="runner-card" id="runner-card"></div>
+
+            <div class="runner-footer">
+                <button type="button" class="btn-ghost" id="runner-exit-btn">← Quitter</button>
+                <div class="runner-footer-right">
+                    <button type="button" class="btn-ghost" id="runner-prev-btn" disabled>Précédent</button>
+                    <button type="button" class="btn-action" id="runner-next-btn" disabled>Suivant →</button>
+                    <button type="button" class="btn-action" id="runner-finish-btn" hidden disabled>Terminer et voir le bilan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NCLC Results & Printable Report -->
+        <section id="results-shell" class="results-shell" hidden aria-labelledby="report-level">
+            <div class="report-header-card">
+                <div>
+                    <span class="module-kicker" id="report-date">Bilan d'évaluation Pyrois</span>
+                    <div class="report-level-big" id="report-level">NCLC 5</div>
+                    <p style="color: var(--ink-secondary); margin-bottom: 0.4rem;" id="report-badge"></p>
+                    <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0;" id="candidate-name-print"></p>
+                    <div class="report-name-row no-print">
+                        <label for="candidate-name-input" class="assess-meta-mono">Nom sur le bilan PDF :</label>
+                        <input type="text" id="candidate-name-input" class="report-name-input" placeholder="Optionnel (stocké localement)">
+                    </div>
+                </div>
+                <div class="report-score-box">
+                    <div class="report-pct" id="report-pct">0%</div>
+                    <div class="report-cefr" id="report-cefr">Équivalence CECR : B1</div>
                 </div>
             </div>
 
-            <div class="skill-card" data-skill="mixed" onclick="startAssessment('mixed')">
-                <div class="skill-icon">🎯</div>
-                <div class="skill-title">Test Complet</div>
-                <div class="skill-description">25 questions mixtes</div>
-                <div class="skill-progress">
-                    <span>Temps estimé: 35 min</span>
-                    <span>NCLC 5</span>
-                </div>
-            </div>
-        </div>
+            <div class="breakdown-grid" id="report-breakdown"></div>
 
-        <!-- Question Section -->
-        <div id="questionSection" class="question-section">
-            <div class="question-header">
-                <div class="question-number" id="questionNumber">Question 1 sur 25</div>
-                <div class="question-timer" id="questionTimer">⏱️ 02:00</div>
+            <div class="report-section">
+                <h3>Repères canadiens (IRCC / TEF / TCF)</h3>
+                <div class="benchmark-list" id="report-benchmarks"></div>
             </div>
 
-            <div class="question-content" id="questionContent">
-                <!-- Question content will be dynamically inserted here -->
+            <div class="report-section" id="report-writing-section" hidden>
+                <h3>Analyse détaillée — Expression écrite</h3>
+                <div id="report-writing-rubric"></div>
             </div>
 
-            <div class="answer-options" id="answerOptions">
-                <!-- Answer options will be dynamically inserted here -->
+            <div class="report-section" id="report-review-section" hidden>
+                <h3>Révision question par question</h3>
+                <div class="review-list" id="report-review-list"></div>
             </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Précédent</button>
-                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Suivant</button>
-                <button class="btn btn-success" id="finishBtn" onclick="finishAssessment()" style="display: none;">Terminer</button>
+            <div class="report-actions no-print">
+                <button type="button" class="btn-action" id="report-print-btn">Imprimer / Enregistrer en PDF</button>
+                <button type="button" class="btn-ghost" id="report-export-btn">Exporter JSON</button>
+                <button type="button" class="btn-ghost" id="report-retry-btn">Refaire ce test</button>
+                <button type="button" class="btn-ghost" id="report-hub-btn">Choisir une autre évaluation</button>
+                <a href="./" class="btn-ghost">Retour au Tableau de Bord</a>
             </div>
+        </section>
+    </main>
 
-            <div id="feedback" class="feedback" style="display: none;"></div>
-        </div>
-
-        <!-- Results Section -->
-        <div id="resultsSection" class="results-section">
-            <div class="results-score" id="finalScore">85%</div>
-            <div class="results-message" id="resultsMessage">Excellent travail! Vous maîtrisez bien le français NCLC 5.</div>
-            
-            <div class="results-breakdown" id="resultsBreakdown">
-                <!-- Results breakdown will be inserted here -->
-            </div>
-
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="restartAssessment()">Recommencer</button>
-                <button class="btn btn-secondary" onclick="returnToMenu()">Menu Principal</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Assessment Data
-        const assessmentData = {
-            reading: {
-                title: "Compréhension Écrite",
-                questions: [
-                    {
-                        id: 1,
-                        type: "reading",
-                        passage: "Le système de santé canadien est basé sur cinq principes fondamentaux : l'accessibilité universelle, l'intégralité, l'universalité, la gestion publique et la transférabilité. Ces principes garantissent que tous les résidents canadiens ont accès aux soins de santé nécessaires sans paiement direct au moment du service. Le financement provient principalement des taxes et des impôts.",
-                        question: "Quel est le principe principal du système de santé canadien mentionné dans le texte?",
-                        options: [
-                            "Le paiement direct des services",
-                            "L'accessibilité universelle",
-                            "Les soins privés uniquement",
-                            "Le financement par les entreprises"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte mentionne explicitement que l'accessibilité universelle est l'un des cinq principes fondamentaux."
-                    },
-                    {
-                        id: 2,
-                        type: "reading",
-                        passage: "Le marché du travail au Québec évolue rapidement avec l'arrivée de nouvelles technologies. Les emplois dans le secteur des technologies de l'information connaissent une croissance de 15% par année. Les employeurs recherchent des candidats avec des compétences en programmation, en cybersécurité et en intelligence artificielle.",
-                        question: "Selon le texte, quel secteur connaît une forte croissance au Québec?",
-                        options: [
-                            "L'agriculture",
-                            "Les technologies de l'information",
-                            "La construction",
-                            "Le tourisme"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte indique clairement que les emplois dans le secteur des technologies de l'information connaissent une croissance de 15% par année."
-                    },
-                    {
-                        id: 3,
-                        type: "reading",
-                        passage: "La ville de Montréal organise chaque été le Festival International de Jazz. Cet événement attire plus de 2 millions de visiteurs et présente plus de 500 concerts gratuits dans les rues du centre-ville. Le festival contribue significativement à l'économie locale et renforce la réputation culturelle de la ville.",
-                        question: "Combien de concerts gratuits le Festival de Jazz de Montréal présente-t-il?",
-                        options: [
-                            "Plus de 200",
-                            "Environ 300",
-                            "Plus de 500",
-                            "Moins de 100"
-                        ],
-                        correct: 2,
-                        explanation: "Le texte mentionne explicitement 'plus de 500 concerts gratuits'."
-                    },
-                    {
-                        id: 4,
-                        type: "reading",
-                        passage: "Les programmes d'immigration du Canada privilégient les candidats ayant des compétences linguistiques élevées en français et en anglais. Le système Entrée express utilise un système de points où la maîtrise des langues officielles peut représenter jusqu'à 28 points sur 100. Les tests reconnus incluent le TEF Canada pour le français et l'IELTS pour l'anglais.",
-                        question: "Combien de points maximum les compétences linguistiques peuvent-elles représenter dans le système Entrée express?",
-                        options: [
-                            "20 points",
-                            "25 points",
-                            "28 points",
-                            "30 points"
-                        ],
-                        correct: 2,
-                        explanation: "Le texte indique que la maîtrise des langues officielles peut représenter jusqu'à 28 points sur 100."
-                    },
-                    {
-                        id: 5,
-                        type: "reading",
-                        passage: "Le transport en commun à Toronto comprend le métro, les autobus et les tramways gérés par la TTC (Toronto Transit Commission). Le système dessert plus de 1,7 million de passagers quotidiennement. Un titre de transport permet d'utiliser tous les modes de transport pendant deux heures avec des correspondances illimitées.",
-                        question: "Combien de passagers utilisent quotidiennement le système de transport de Toronto?",
-                        options: [
-                            "Plus de 1,5 million",
-                            "Environ 1,2 million",
-                            "Plus de 1,7 million",
-                            "Moins de 1 million"
-                        ],
-                        correct: 2,
-                        explanation: "Le texte précise que le système dessert plus de 1,7 million de passagers quotidiennement."
-                    },
-                    {
-                        id: 6,
-                        type: "reading",
-                        passage: "L'éducation au Canada est une responsabilité provinciale. Au Québec, l'école primaire dure 6 ans, suivie de 5 années d'école secondaire. L'enseignement collégial (cégep) dure 2 ou 3 ans selon le programme choisi. L'université offre ensuite des programmes de baccalauréat, maîtrise et doctorat.",
-                        question: "Combien d'années dure l'école secondaire au Québec?",
-                        options: [
-                            "4 années",
-                            "5 années",
-                            "6 années",
-                            "7 années"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte indique clairement '5 années d'école secondaire'."
-                    },
-                    {
-                        id: 7,
-                        type: "reading",
-                        passage: "Le climat canadien varie considérablement d'une région à l'autre. Vancouver bénéficie d'un climat océanique tempéré avec des hivers doux et des étés frais. À l'opposé, Winnipeg connaît un climat continental avec des hivers très froids pouvant atteindre -30°C et des étés chauds jusqu'à 30°C.",
-                        question: "Quel type de climat Vancouver a-t-elle selon le texte?",
-                        options: [
-                            "Continental",
-                            "Océanique tempéré",
-                            "Tropical",
-                            "Arctique"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte décrit explicitement Vancouver comme ayant 'un climat océanique tempéré'."
-                    },
-                    {
-                        id: 8,
-                        type: "reading",
-                        passage: "Les droits et libertés au Canada sont protégés par la Charte canadienne des droits et libertés. Cette charte garantit la liberté d'expression, de religion, d'association et de circulation. Elle protège également contre la discrimination basée sur la race, le sexe, l'âge ou l'orientation sexuelle.",
-                        question: "Qu'est-ce qui protège les droits et libertés au Canada?",
-                        options: [
-                            "Le Code civil",
-                            "La Charte canadienne des droits et libertés",
-                            "La Constitution américaine",
-                            "Le Code criminel"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte mentionne explicitement 'la Charte canadienne des droits et libertés'."
-                    },
-                    {
-                        id: 9,
-                        type: "reading",
-                        passage: "L'économie du Canada repose largement sur les ressources naturelles, incluant le pétrole, les minéraux, les forêts et l'agriculture. Le secteur des services représente environ 70% du PIB, tandis que l'industrie manufacturière contribue pour 20%. Le commerce international, particulièrement avec les États-Unis, joue un rôle crucial.",
-                        question: "Quel pourcentage du PIB canadien le secteur des services représente-t-il?",
-                        options: [
-                            "Environ 60%",
-                            "Environ 70%",
-                            "Environ 80%",
-                            "Environ 50%"
-                        ],
-                        correct: 1,
-                        explanation: "Le texte indique que 'le secteur des services représente environ 70% du PIB'."
-                    },
-                    {
-                        id: 10,
-                        type: "reading",
-                        passage: "Les bibliothèques publiques canadiennes offrent bien plus que des livres. Elles proposent l'accès à Internet, des cours d'informatique, des programmes d'alphabétisation, des activités pour enfants et des espaces de travail collaboratif. Beaucoup organisent aussi des événements culturels et des conférences communautaires.",
-                        question: "Selon le texte, que proposent les bibliothèques publiques en plus des livres?",
-                        options: [
-                            "Seulement l'accès à Internet",
-                            "Uniquement des activités pour enfants",
-                            "Divers services incluant cours, programmes et événements",
-                            "Seulement des espaces de travail"
-                        ],
-                        correct: 2,
-                        explanation: "Le texte énumère plusieurs services : accès Internet, cours d'informatique, programmes d'alphabétisation, activités pour enfants, espaces de travail et événements culturels."
-                    }
-                ]
-            },
-            listening: {
-                title: "Compréhension Orale",
-                questions: [
-                    {
-                        id: 11,
-                        type: "listening",
-                        audio: "Bonjour, ici Radio-Canada. Il est 8 heures. Les prévisions météorologiques pour aujourd'hui : ciel nuageux le matin avec des éclaircies l'après-midi. Température maximale de 15 degrés. Risque de pluie en soirée. N'oubliez pas votre parapluie!",
-                        question: "Quelle est la température maximale prévue?",
-                        options: [
-                            "10 degrés",
-                            "15 degrés",
-                            "20 degrés",
-                            "25 degrés"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce mentionne clairement 'température maximale de 15 degrés'."
-                    },
-                    {
-                        id: 12,
-                        type: "listening",
-                        audio: "Attention passagers du vol Air Canada 247 à destination de Vancouver. L'embarquement commence dans 15 minutes à la porte 12. Veuillez avoir votre carte d'embarquement et une pièce d'identité avec photo prêtes.",
-                        question: "À quelle porte l'embarquement aura-t-il lieu?",
-                        options: [
-                            "Porte 10",
-                            "Porte 12",
-                            "Porte 15",
-                            "Porte 20"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce précise 'à la porte 12'."
-                    },
-                    {
-                        id: 13,
-                        type: "listening",
-                        audio: "Bonjour, vous êtes bien chez le Dr. Martin. Notre clinique est fermée pour le moment. Nos heures d'ouverture sont du lundi au vendredi de 9h à 17h. Pour les urgences, composez le 911. Laissez votre message après le bip.",
-                        question: "Quelles sont les heures d'ouverture de la clinique?",
-                        options: [
-                            "7 jours sur 7, 24h/24",
-                            "Lundi au vendredi, 9h à 17h",
-                            "Lundi au samedi, 8h à 18h",
-                            "Mardi au jeudi, 10h à 16h"
-                        ],
-                        correct: 1,
-                        explanation: "Le message indique 'du lundi au vendredi de 9h à 17h'."
-                    },
-                    {
-                        id: 14,
-                        type: "listening",
-                        audio: "Bienvenue au supermarché Metro. Profitez de nos spéciaux de la semaine : pommes à 2 dollars le kilogramme, pain de blé entier à 3 dollars, et fromage cheddar à 8 dollars le kilogramme. Nos caisses sont ouvertes jusqu'à 22 heures.",
-                        question: "Quel est le prix des pommes cette semaine?",
-                        options: [
-                            "1 dollar le kilogramme",
-                            "2 dollars le kilogramme",
-                            "3 dollars le kilogramme",
-                            "4 dollars le kilogramme"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce indique 'pommes à 2 dollars le kilogramme'."
-                    },
-                    {
-                        id: 15,
-                        type: "listening",
-                        audio: "Bonjour, je m'appelle Sophie Dubois. J'ai 28 ans et je travaille comme enseignante dans une école primaire de Québec. J'enseigne le français aux élèves de 3e année. J'adore mon travail car j'aime aider les enfants à apprendre.",
-                        question: "Quel est le métier de Sophie?",
-                        options: [
-                            "Infirmière",
-                            "Enseignante",
-                            "Secrétaire",
-                            "Traductrice"
-                        ],
-                        correct: 1,
-                        explanation: "Sophie dit clairement 'je travaille comme enseignante'."
-                    },
-                    {
-                        id: 16,
-                        type: "listening",
-                        audio: "Mesdames et messieurs, le train en provenance de Montréal et à destination de Toronto arrivera en gare avec 10 minutes de retard. Nous nous excusons pour cet inconvénient. Le train arrivera au quai numéro 3.",
-                        question: "Combien de retard le train a-t-il?",
-                        options: [
-                            "5 minutes",
-                            "10 minutes",
-                            "15 minutes",
-                            "20 minutes"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce mentionne 'avec 10 minutes de retard'."
-                    },
-                    {
-                        id: 17,
-                        type: "listening",
-                        audio: "Allô, c'est Marie. Je ne pourrai pas venir au bureau demain car mon enfant est malade. Je travaillerai de la maison et serai disponible par courriel et téléphone. Je compte revenir jeudi si tout va bien.",
-                        question: "Pourquoi Marie ne viendra-t-elle pas au bureau?",
-                        options: [
-                            "Elle est en vacances",
-                            "Son enfant est malade",
-                            "Elle a un rendez-vous médical",
-                            "Il y a une tempête"
-                        ],
-                        correct: 1,
-                        explanation: "Marie dit explicitement 'car mon enfant est malade'."
-                    },
-                    {
-                        id: 18,
-                        type: "listening",
-                        audio: "Chers étudiants, n'oubliez pas que l'examen final de français aura lieu vendredi prochain à 14 heures en salle 205. L'examen durera 3 heures. Apportez une pièce d'identité et des stylos bleus ou noirs.",
-                        question: "Combien de temps durera l'examen?",
-                        options: [
-                            "2 heures",
-                            "3 heures",
-                            "4 heures",
-                            "5 heures"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce précise 'l'examen durera 3 heures'."
-                    },
-                    {
-                        id: 19,
-                        type: "listening",
-                        audio: "Bienvenue à la Bibliothèque centrale. Nos heures d'ouverture sont : lundi au mercredi de 10h à 20h, jeudi et vendredi de 10h à 18h, samedi de 9h à 17h. Nous sommes fermés le dimanche.",
-                        question: "À quelle heure la bibliothèque ferme-t-elle le samedi?",
-                        options: [
-                            "16 heures",
-                            "17 heures",
-                            "18 heures",
-                            "20 heures"
-                        ],
-                        correct: 1,
-                        explanation: "Le message indique 'samedi de 9h à 17h'."
-                    },
-                    {
-                        id: 20,
-                        type: "listening",
-                        audio: "Attention clients, le magasin fermera dans 15 minutes. Veuillez vous diriger vers les caisses pour effectuer vos achats. Nous rouvrirons demain matin à 9 heures. Merci de votre visite et bonne soirée!",
-                        question: "À quelle heure le magasin rouvrira-t-il demain?",
-                        options: [
-                            "8 heures",
-                            "9 heures",
-                            "10 heures",
-                            "11 heures"
-                        ],
-                        correct: 1,
-                        explanation: "L'annonce dit 'nous rouvrirons demain matin à 9 heures'."
-                    }
-                ]
-            }
-        };
-
-        // Assessment State
-        let currentAssessment = null;
-        let currentQuestionIndex = 0;
-        let userAnswers = [];
-        let score = 0;
-        let timeRemaining = 120; // 2 minutes per question
-        let timer = null;
-
-        // Initialize Assessment
-        function startAssessment(type) {
-            // Set current assessment
-            if (type === 'mixed') {
-                currentAssessment = {
-                    title: "Test Complet",
-                    questions: [...assessmentData.reading.questions, ...assessmentData.listening.questions]
-                };
-            } else {
-                currentAssessment = assessmentData[type];
-            }
-
-            // Reset state
-            currentQuestionIndex = 0;
-            userAnswers = [];
-            score = 0;
-
-            // Update UI
-            document.getElementById('skillSelection').style.display = 'none';
-            document.getElementById('questionSection').classList.add('active');
-            document.getElementById('totalQuestions').textContent = currentAssessment.questions.length;
-
-            // Start first question
-            loadQuestion();
-            startTimer();
-        }
-
-        function loadQuestion() {
-            const question = currentAssessment.questions[currentQuestionIndex];
-            
-            // Update question header
-            document.getElementById('questionNumber').textContent = 
-                `Question ${currentQuestionIndex + 1} sur ${currentAssessment.questions.length}`;
-            
-            // Update progress
-            updateProgress();
-
-            // Load question content
-            let contentHTML = `<div class="question-text">${question.question}</div>`;
-            
-            if (question.passage) {
-                contentHTML = `
-                    <div class="passage">
-                        <h4>Texte à lire :</h4>
-                        <p>${question.passage}</p>
-                    </div>
-                    <div class="question-text">${question.question}</div>
-                `;
-            } else if (question.audio) {
-                contentHTML = `
-                    <div class="passage">
-                        <h4>Contenu audio :</h4>
-                        <div style="text-align: center; margin: 20px 0;">
-                            <button class="btn btn-primary" onclick="playAudio('${question.audio}')">
-                                🔊 Écouter l'audio
-                            </button>
-                        </div>
-                        <p style="font-style: italic; color: var(--gray-600);">"${question.audio}"</p>
-                    </div>
-                    <div class="question-text">${question.question}</div>
-                `;
-            }
-
-            document.getElementById('questionContent').innerHTML = contentHTML;
-
-            // Load answer options
-            let optionsHTML = '';
-            question.options.forEach((option, index) => {
-                optionsHTML += `
-                    <div class="answer-option" onclick="selectAnswer(${index})">
-                        <input type="radio" name="answer" value="${index}" id="option${index}">
-                        <label for="option${index}" class="answer-label">${String.fromCharCode(97 + index)}) ${option}</label>
-                    </div>
-                `;
-            });
-            document.getElementById('answerOptions').innerHTML = optionsHTML;
-
-            // Update navigation buttons
-            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
-            document.getElementById('nextBtn').disabled = true;
-            document.getElementById('finishBtn').style.display = 
-                currentQuestionIndex === currentAssessment.questions.length - 1 ? 'inline-block' : 'none';
-
-            // Reset feedback
-            document.getElementById('feedback').style.display = 'none';
-
-            // Reset timer
-            timeRemaining = 120;
-        }
-
-        function selectAnswer(index) {
-            // Clear previous selections
-            document.querySelectorAll('.answer-option').forEach(option => {
-                option.classList.remove('selected');
-            });
-
-            // Select current option
-            document.querySelectorAll('.answer-option')[index].classList.add('selected');
-            document.getElementById(`option${index}`).checked = true;
-
-            // Enable next button
-            document.getElementById('nextBtn').disabled = false;
-            document.getElementById('finishBtn').disabled = false;
-
-            // Store answer
-            userAnswers[currentQuestionIndex] = index;
-        }
-
-        function nextQuestion() {
-            if (currentQuestionIndex < currentAssessment.questions.length - 1) {
-                currentQuestionIndex++;
-                loadQuestion();
-            }
-        }
-
-        function previousQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                loadQuestion();
-                
-                // Restore previous answer if exists
-                if (userAnswers[currentQuestionIndex] !== undefined) {
-                    selectAnswer(userAnswers[currentQuestionIndex]);
-                }
-            }
-        }
-
-        function finishAssessment() {
-            stopTimer();
-            calculateScore();
-            showResults();
-        }
-
-        function calculateScore() {
-            score = 0;
-            currentAssessment.questions.forEach((question, index) => {
-                if (userAnswers[index] === question.correct) {
-                    score++;
-                }
-            });
-        }
-
-        function showResults() {
-            document.getElementById('questionSection').classList.remove('active');
-            document.getElementById('resultsSection').classList.add('active');
-
-            const percentage = Math.round((score / currentAssessment.questions.length) * 100);
-            document.getElementById('finalScore').textContent = `${percentage}%`;
-
-            let message = '';
-            if (percentage >= 85) {
-                message = "Excellent! Vous maîtrisez très bien le français NCLC 5.";
-            } else if (percentage >= 70) {
-                message = "Bien joué! Vous avez un bon niveau de français NCLC 5.";
-            } else if (percentage >= 50) {
-                message = "Pas mal! Continuez à pratiquer pour améliorer votre niveau.";
-            } else {
-                message = "Il faudrait plus de pratique pour atteindre le niveau NCLC 5.";
-            }
-            document.getElementById('resultsMessage').textContent = message;
-
-            // Show breakdown by skill type
-            let breakdownHTML = '';
-            const skillTypes = [...new Set(currentAssessment.questions.map(q => q.type))];
-            
-            skillTypes.forEach(type => {
-                const typeQuestions = currentAssessment.questions.filter(q => q.type === type);
-                const typeScore = typeQuestions.reduce((acc, question, index) => {
-                    const originalIndex = currentAssessment.questions.findIndex(q => q.id === question.id);
-                    return acc + (userAnswers[originalIndex] === question.correct ? 1 : 0);
-                }, 0);
-                const typePercentage = Math.round((typeScore / typeQuestions.length) * 100);
-                
-                const skillName = type === 'reading' ? 'Compréhension Écrite' : 'Compréhension Orale';
-                
-                breakdownHTML += `
-                    <div class="breakdown-item">
-                        <div class="breakdown-skill">${skillName}</div>
-                        <div class="breakdown-score">${typeScore}/${typeQuestions.length} (${typePercentage}%)</div>
-                    </div>
-                `;
-            });
-
-            document.getElementById('resultsBreakdown').innerHTML = breakdownHTML;
-        }
-
-        function updateProgress() {
-            const progress = Math.round(((currentQuestionIndex + 1) / currentAssessment.questions.length) * 100);
-            document.getElementById('progressFill').style.width = `${progress}%`;
-            document.getElementById('progressText').textContent = `${progress}% complété`;
-            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
-            document.getElementById('correctAnswers').textContent = score;
-            
-            const currentScore = currentAssessment.questions.length > 0 ? 
-                Math.round((score / (currentQuestionIndex + 1)) * 100) : 0;
-            document.getElementById('currentScore').textContent = `${currentScore}%`;
-        }
-
-        function startTimer() {
-            timer = setInterval(() => {
-                timeRemaining--;
-                const minutes = Math.floor(timeRemaining / 60);
-                const seconds = timeRemaining % 60;
-                document.getElementById('questionTimer').textContent = 
-                    `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-                if (timeRemaining <= 0) {
-                    nextQuestion();
-                }
-            }, 1000);
-        }
-
-        function stopTimer() {
-            if (timer) {
-                clearInterval(timer);
-            }
-        }
-
-        function playAudio(text) {
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'fr-CA';
-                utterance.rate = 0.8;
-                speechSynthesis.speak(utterance);
-            } else {
-                alert('Votre navigateur ne supporte pas la synthèse vocale.');
-            }
-        }
-
-        function restartAssessment() {
-            document.getElementById('resultsSection').classList.remove('active');
-            document.getElementById('skillSelection').style.display = 'grid';
-            
-            // Reset all skill cards
-            document.querySelectorAll('.skill-card').forEach(card => {
-                card.classList.remove('active');
-            });
-        }
-
-        function returnToMenu() {
-            window.location.href = 'test.html';
-        }
-
-        // Initialize page
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('✅ Assessment system loaded successfully!');
-        });
-    </script>
+    <script src="js/assessment-data.js"></script>
+    <script src="js/assessment.js"></script>
 </body>
 </html>

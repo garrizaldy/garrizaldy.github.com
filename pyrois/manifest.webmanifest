@@ -1,0 +1,19 @@
+{
+  "name": "Pyrois — Français NCLC & Évaluation",
+  "short_name": "Pyrois NCLC",
+  "description": "Application gratuite et 100 % hors ligne d'évaluation et d'entraînement en français canadien (NCLC 1–7+).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F9FA",
+  "theme_color": "#002654",
+  "lang": "fr-CA",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23002654'/%3E%3Crect x='0' y='448' width='512' height='64' fill='%2385CED1'/%3E%3Ctext x='256' y='328' text-anchor='middle' font-family='Georgia,serif' font-size='232' font-style='italic' fill='%23FFFFFF'%3EFr%3C/text%3E%3Ccircle cx='396' cy='116' r='36' fill='%23B81D29'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

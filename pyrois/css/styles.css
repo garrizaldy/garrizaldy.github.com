@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Pyrois — Apprentissage du Français NCLC 5
-   Editorial Warm Paper & Obsidian Design System (synced with garrizaldy.github.io)
+   Pyrois — Tricolore × Aqua Splash (PANTONE 14-4812) Theme
+   WCAG 2.2 AA/AAA Compliant · French Flag Navy/White/Red + Aqua Splash #85CED1
    ========================================================================== */
 
 *,
@@ -12,33 +12,53 @@
 }
 
 :root {
-    /* Warm Paper Light Theme */
-    --bg: hsl(40, 26%, 95%);
-    --bg-elevated: hsl(42, 42%, 99%);
-    --bg-subtle: hsl(40, 20%, 91%);
-    --bg-header: hsla(40, 26%, 95%, 0.88);
+    /* Signature Brand Palette */
+    --french-navy: #002654;       /* Official Elysée Bleu de France (14.94:1 on #FFF) */
+    --french-blue-hover: #003B82; /* Deep French Blue hover (10.78:1 on #FFF) */
+    --french-white: #FFFFFF;      /* Crisp French White */
+    --french-red: #B81D29;        /* WCAG-tuned Rouge Marianne (6.47:1 with #FFF) */
+    --french-red-ink: #B51A26;    /* Rouge Marianne text on #F5F9FA (6.31:1) */
+    --aqua-splash: #85CED1;       /* PANTONE 14-4812 Aqua Splash (8.36:1 with #002654) */
+    --aqua-ink: #0B646A;          /* Deep Aqua text companion on #FFF (6.90:1) */
+    --aqua-soft: #E4F5F6;         /* Soft Aqua mist surface (6.14:1 with --aqua-ink) */
 
-    --ink: hsl(36, 10%, 9%);
-    --ink-secondary: hsl(36, 7%, 32%);
-    --ink-muted: hsl(36, 6%, 46%);
+    /* Light Theme Semantic Tokens (All verified >= WCAG 2.2 AA/AAA) */
+    --bg: #F5F9FA;                /* Crisp coastal-white canvas */
+    --bg-elevated: #FFFFFF;       /* Pure French white cards */
+    --bg-subtle: #E6F2F4;         /* Aqua-tinted subtle container */
+    --bg-header: rgba(255, 255, 255, 0.94);
 
-    --accent: hsl(14, 65%, 44%);
-    --accent-hover: hsl(14, 70%, 37%);
-    --accent-soft: hsla(14, 65%, 44%, 0.1);
+    --ink: #0D1F38;               /* Deep French Navy Ink (15.60:1 on --bg) */
+    --ink-secondary: #334B68;     /* Slate Navy secondary (8.44:1 on --bg) */
+    --ink-muted: #4A607A;         /* Accessible muted ink (5.66:1 on --bg-subtle, 6.47:1 on #FFF) */
 
-    --success: hsl(156, 62%, 34%);
-    --success-soft: hsla(156, 62%, 34%, 0.11);
-    --warning: hsl(35, 86%, 42%);
-    --warning-soft: hsla(35, 86%, 42%, 0.12);
-    --danger: hsl(4, 72%, 48%);
-    --danger-soft: hsla(4, 72%, 48%, 0.11);
-    --info: hsl(214, 62%, 42%);
-    --info-soft: hsla(214, 62%, 42%, 0.1);
+    --accent: #002654;            /* Primary interactive authority (Bleu de France) */
+    --accent-hover: #003B82;
+    --accent-ink: #0B646A;        /* Aqua accent text on light surfaces (6.90:1) */
+    --accent-soft: #E4F5F6;       /* Aqua Splash tint */
+    --accent-on-solid: #FFFFFF;   /* Text on primary solid buttons (14.94:1) */
+    --accent-secondary: #B81D29;  /* Rouge Marianne highlight */
+    --accent-secondary-soft: #FDECEF;
 
-    --border: hsla(36, 10%, 9%, 0.11);
-    --border-strong: hsla(36, 10%, 9%, 0.22);
+    --aqua-surface: #85CED1;      /* Pure Aqua Splash surface */
+    --aqua-on-surface: #002654;   /* French Navy on Aqua Splash (8.36:1 AAA) */
 
-    /* Legacy token aliases for any dynamic scripts */
+    --success: #0F6A4A;           /* Accessible Emerald (6.60:1 on #FFF) */
+    --success-soft: #E6F7F0;
+    --warning: #8A4B00;           /* Accessible Amber (6.80:1 on #FFF) */
+    --warning-soft: #FEF4E4;
+    --danger: #B81D29;            /* Rouge Marianne danger (6.47:1 with #FFF) */
+    --danger-soft: #FDECEF;
+    --info: #003B82;              /* French Blue info (10.78:1 on #FFF) */
+    --info-soft: #E8F1FC;
+
+    /* WCAG 2.2 Non-Text Contrast (1.4.11 >= 3:1 for interactive borders) */
+    --border: #C4D6DF;
+    --border-strong: #6D849E;     /* 3.86:1 on #FFFFFF */
+    --focus-ring: #002654;        /* 14.94:1 on #FFFFFF */
+    --focus-halo: #85CED1;        /* Aqua Splash dual-ring halo for unmistakable 2.4.13 focus */
+
+    /* Legacy token aliases */
     --primary-blue: var(--accent);
     --secondary-blue: var(--accent-hover);
     --accent-green: var(--success);
@@ -83,11 +103,11 @@
     --radius-xl: 18px;
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px hsla(36, 15%, 10%, 0.04), 0 4px 12px hsla(36, 15%, 10%, 0.03);
-    --shadow-md: 0 4px 12px hsla(36, 15%, 10%, 0.05), 0 14px 32px hsla(36, 15%, 10%, 0.06);
-    --shadow-lg: 0 10px 24px hsla(36, 15%, 10%, 0.08), 0 24px 48px hsla(36, 15%, 10%, 0.09);
+    --shadow-sm: 0 1px 3px rgba(0, 38, 84, 0.06), 0 4px 12px rgba(0, 38, 84, 0.04);
+    --shadow-md: 0 4px 14px rgba(0, 38, 84, 0.08), 0 14px 32px rgba(0, 38, 84, 0.07);
+    --shadow-lg: 0 10px 26px rgba(0, 38, 84, 0.12), 0 24px 48px rgba(0, 38, 84, 0.1);
 
-    /* Transitions */
+    /* Motion */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --transition-fast: 160ms var(--ease);
     --transition-normal: 250ms var(--ease);
@@ -100,42 +120,53 @@
 }
 
 [data-theme="dark"] {
-    --bg: hsl(36, 8%, 7%);
-    --bg-elevated: hsl(36, 7%, 10.5%);
-    --bg-subtle: hsl(36, 6%, 15%);
-    --bg-header: hsla(36, 8%, 7%, 0.88);
+    /* Dark Theme: Midnight Elysée Navy + Luminous Aqua Splash #85CED1 + Crisp White + Soft Marianne Crimson */
+    --bg: #0A1626;                /* Deep French Midnight Navy */
+    --bg-elevated: #112238;       /* Marine Slate elevated surface */
+    --bg-subtle: #19304C;         /* Subtle navy panel */
+    --bg-header: rgba(10, 22, 38, 0.94);
 
-    --ink: hsl(40, 22%, 93%);
-    --ink-secondary: hsl(38, 9%, 70%);
-    --ink-muted: hsl(36, 6%, 54%);
+    --ink: #F3F8FA;               /* Crisp White ink (16.98:1 on --bg, 14.98:1 on --bg-elevated) */
+    --ink-secondary: #C1D4E3;     /* Soft mist ink (10.53:1 on --bg-elevated) */
+    --ink-muted: #93AEC4;         /* Accessible muted ink (6.94:1 on --bg-elevated) */
 
-    --accent: hsl(15, 72%, 60%);
-    --accent-hover: hsl(15, 78%, 68%);
-    --accent-soft: hsla(15, 72%, 60%, 0.14);
+    --accent: #85CED1;            /* Pure PANTONE Aqua Splash (8.97:1 on --bg-elevated, 10.16:1 on --bg) */
+    --accent-hover: #A3DFE2;
+    --accent-ink: #85CED1;        /* Aqua Splash ink on dark (8.97:1 AAA) */
+    --accent-soft: rgba(133, 206, 209, 0.16);
+    --accent-on-solid: #071526;   /* Midnight Navy on Aqua Splash (10.27:1 AAA) */
+    --accent-secondary: #FF7D87;  /* Soft Marianne Red (6.52:1 on --bg-elevated) */
+    --accent-secondary-soft: rgba(255, 125, 135, 0.16);
 
-    --success: hsl(156, 56%, 52%);
-    --success-soft: hsla(156, 56%, 52%, 0.14);
-    --warning: hsl(38, 86%, 58%);
-    --warning-soft: hsla(38, 86%, 58%, 0.14);
-    --danger: hsl(4, 78%, 62%);
-    --danger-soft: hsla(4, 78%, 62%, 0.14);
-    --info: hsl(212, 78%, 65%);
-    --info-soft: hsla(212, 78%, 65%, 0.14);
+    --aqua-surface: #85CED1;
+    --aqua-on-surface: #071526;   /* 10.27:1 AAA */
 
-    --border: hsla(40, 22%, 93%, 0.1);
-    --border-strong: hsla(40, 22%, 93%, 0.22);
+    --success: #5BE0AE;           /* 9.71:1 on --bg-elevated */
+    --success-soft: rgba(91, 224, 174, 0.15);
+    --warning: #FFC15E;           /* 9.96:1 on --bg-elevated */
+    --warning-soft: rgba(255, 193, 94, 0.15);
+    --danger: #FF7D87;            /* 6.52:1 on --bg-elevated */
+    --danger-soft: rgba(255, 125, 135, 0.16);
+    --info: #7FB6FF;              /* Light French Blue (7.66:1 on --bg-elevated) */
+    --info-soft: rgba(127, 182, 255, 0.15);
 
-    --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.28), 0 6px 16px hsla(0, 0%, 0%, 0.22);
-    --shadow-md: 0 6px 18px hsla(0, 0%, 0%, 0.34), 0 20px 40px hsla(0, 0%, 0%, 0.3);
-    --shadow-lg: 0 12px 28px hsla(0, 0%, 0%, 0.44), 0 26px 56px hsla(0, 0%, 0%, 0.38);
+    --border: #274160;
+    --border-strong: #6382A3;     /* 4.01:1 on #112238 (passes 1.4.11 >= 3:1) */
+    --focus-ring: #85CED1;        /* 8.97:1 on #112238 */
+    --focus-halo: #071526;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42), 0 20px 40px rgba(0, 0, 0, 0.36);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5), 0 26px 56px rgba(0, 0, 0, 0.44);
 }
 
 /* ==========================================================================
-   Base HTML Elements
+   Base HTML Elements & WCAG 2.2 Focus / Scroll Offset
    ========================================================================== */
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px; /* WCAG 2.2 (2.4.11) Focus Not Obscured */
     font-size: 16px;
     color-scheme: light dark;
 }
@@ -154,7 +185,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.22;
     color: var(--ink);
     margin-bottom: var(--space-3);
 }
@@ -175,18 +206,50 @@ a {
     color: inherit;
 }
 
+/* WCAG 2.2 (2.4.11) Ensure focused elements are never hidden behind sticky header */
+a, button, input, textarea, select, [tabindex] {
+    scroll-margin-top: 96px;
+}
+
+/* WCAG 2.2 (2.4.13) High-visibility dual-contrast focus indicator */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 .skill-card:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-halo);
+    border-radius: 6px;
+}
+
+/* WCAG 2.2 (2.4.1) Skip Navigation Link */
+.skip-link {
+    position: fixed;
+    top: -120px;
+    left: 1rem;
+    z-index: 1100;
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    background: var(--french-navy);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--aqua-splash);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    transition: top 140ms ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
 }
 
 /* ==========================================================================
-   Header & Navigation
+   Header & Navigation (Tricolore × Aqua Splash Signature Bar)
    ========================================================================== */
 
 .header {
@@ -200,6 +263,25 @@ select:focus-visible,
     transition: background-color 260ms var(--ease), border-color 260ms var(--ease);
 }
 
+/* Refined 4px Tricolore + Aqua Splash signature ribbon at top of header */
+.header::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #002654 0%,
+        #002654 28%,
+        #FFFFFF 28%,
+        #FFFFFF 48%,
+        #B81D29 48%,
+        #B81D29 68%,
+        #85CED1 68%,
+        #85CED1 100%
+    );
+}
+
 .nav-container {
     max-width: 1140px;
     margin: 0 auto;
@@ -208,7 +290,7 @@ select:focus-visible,
     justify-content: space-between;
     align-items: center;
     gap: var(--space-4);
-    height: 68px;
+    min-height: 68px;
     position: relative;
 }
 
@@ -223,61 +305,62 @@ select:focus-visible,
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.4rem 0.72rem;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
     border-radius: 8px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--bg-elevated);
-    color: var(--ink-secondary);
+    color: var(--ink);
     text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 0.84rem;
+    font-weight: 600;
     white-space: nowrap;
-    transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .back-link svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     flex-shrink: 0;
 }
 
 .back-link:hover {
-    border-color: var(--border-strong);
-    color: var(--ink);
+    border-color: var(--accent);
+    background: var(--accent-soft);
     transform: translateX(-2px);
 }
 
 .brand-sep {
     width: 1px;
-    height: 20px;
+    height: 22px;
     background: var(--border-strong);
     flex-shrink: 0;
 }
 
 .logo {
     font-family: var(--font-serif);
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 400;
     letter-spacing: -0.02em;
     color: var(--ink);
     margin: 0;
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
+    align-items: center;
+    gap: 0.5rem;
     white-space: nowrap;
 }
 
+/* Pure Aqua Splash pill with Deep French Navy text (8.36:1–10.27:1 AAA!) */
 .logo-badge {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 0.18rem 0.48rem;
-    border-radius: 5px;
-    vertical-align: middle;
+    color: var(--aqua-on-surface);
+    background: var(--aqua-surface);
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
 }
 
 .nav-menu {
@@ -296,15 +379,17 @@ select:focus-visible,
 .nav-link {
     background: transparent;
     border: 1px solid transparent;
-    padding: 0.45rem 0.8rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    min-height: 44px; /* WCAG 2.2 (2.5.8) Target Size */
+    padding: 0.5rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 600;
     color: var(--ink-secondary);
     cursor: pointer;
     border-radius: 8px;
     transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     text-decoration: none;
     white-space: nowrap;
+    position: relative;
 }
 
 .nav-link:hover {
@@ -312,10 +397,22 @@ select:focus-visible,
     background-color: var(--bg-subtle);
 }
 
+/* Active state uses color + bold + bottom bar (WCAG 1.4.1 not color alone) */
 .nav-link.active {
-    color: var(--accent);
+    color: var(--ink);
     background-color: var(--accent-soft);
-    font-weight: 600;
+    border-color: var(--border-strong);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 5px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--accent-secondary);
 }
 
 .nav-utility {
@@ -328,49 +425,50 @@ select:focus-visible,
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.42rem 0.78rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
     border-radius: 8px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--accent);
     background: var(--bg-elevated);
-    color: var(--ink);
-    font-size: 0.82rem;
+    color: var(--accent);
+    font-size: 0.84rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .assessment-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-on-solid);
     transform: translateY(-1px);
 }
 
 .theme-toggle,
 .nav-toggle {
-    width: 36px;
-    height: 36px;
+    min-width: 44px;  /* WCAG 2.2 Target Size */
+    min-height: 44px;
     border-radius: 8px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--bg-elevated);
-    color: var(--ink-secondary);
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .theme-toggle:hover,
 .nav-toggle:hover {
-    border-color: var(--border-strong);
-    color: var(--ink);
+    border-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .theme-toggle svg,
 .nav-toggle svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
 }
 
 .theme-toggle .icon-sun {
@@ -397,12 +495,13 @@ select:focus-visible,
     max-width: 1140px;
     margin: 0 auto;
     padding: var(--space-8) var(--space-6) var(--space-16);
-    min-height: calc(100vh - 68px);
+    min-height: calc(100vh - 72px);
 }
 
 .progress-container {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
+    border-top: 3px solid var(--aqua-surface);
     border-radius: var(--radius-lg);
     padding: var(--space-5) var(--space-6);
     margin-bottom: var(--space-8);
@@ -420,33 +519,39 @@ select:focus-visible,
 
 .progress-kicker {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-ink);
 }
 
 .progress-text {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--ink-secondary);
-    font-weight: 500;
+    font-size: 0.84rem;
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .progress-bar {
     width: 100%;
-    height: 10px;
+    height: 12px;
     background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--success));
+    background: linear-gradient(90deg, var(--french-navy) 0%, #0B646A 55%, var(--aqua-splash) 100%);
     border-radius: 999px;
     width: 0%;
     transition: width var(--transition-slow);
+}
+
+[data-theme="dark"] .progress-fill {
+    background: linear-gradient(90deg, #7FB6FF 0%, #85CED1 100%);
 }
 
 /* ==========================================================================
@@ -481,10 +586,11 @@ select:focus-visible,
 .module-kicker {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-secondary);
     margin-bottom: 0.35rem;
 }
 
@@ -499,7 +605,7 @@ select:focus-visible,
 }
 
 .module-subtitle {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--ink-secondary);
     margin-bottom: 0;
 }
@@ -541,12 +647,13 @@ select:focus-visible,
     gap: var(--space-4);
 }
 
+/* Pure Aqua Splash icon tile with French Navy icon (8.36:1–10.27:1 AAA!) */
 .skill-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--aqua-surface);
+    color: var(--aqua-on-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -560,14 +667,15 @@ select:focus-visible,
 
 .skill-index {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-ink);
 }
 
 .skill-card h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 1.7rem;
+    font-size: 1.75rem;
     letter-spacing: -0.02em;
     color: var(--ink);
     margin-bottom: 0.25rem;
@@ -575,7 +683,7 @@ select:focus-visible,
 
 .skill-card p {
     color: var(--ink-secondary);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     margin-bottom: 0;
 }
 
@@ -588,36 +696,42 @@ select:focus-visible,
 
 .progress-bar-small {
     flex: 1;
-    height: 7px;
+    height: 8px;
     background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
     border-radius: 999px;
     overflow: hidden;
 }
 
 .progress-fill-small {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--success));
+    background: linear-gradient(90deg, var(--french-navy), var(--aqua-splash));
     border-radius: 999px;
     width: 0%;
     transition: width var(--transition-slow);
 }
 
+[data-theme="dark"] .progress-fill-small {
+    background: linear-gradient(90deg, #7FB6FF, #85CED1);
+}
+
 .progress-value {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    font-weight: 600;
     min-width: 38px;
     text-align: right;
 }
 
 .skill-button {
-    background: var(--ink);
-    color: var(--bg);
-    border: 1px solid var(--ink);
-    padding: 0.7rem 1.2rem;
-    border-radius: 9px;
-    font-size: 0.88rem;
+    background: var(--accent);
+    color: var(--accent-on-solid);
+    border: 1px solid var(--accent);
+    min-height: 44px;
+    padding: 0.72rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
@@ -625,16 +739,16 @@ select:focus-visible,
 }
 
 .skill-button:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
     transform: translateY(-1px);
 }
 
 /* Diagnostic Assessment Banner on Dashboard */
 .assessment-cta-card {
     background: var(--bg-elevated);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent-secondary);
     border-radius: var(--radius-xl);
     padding: var(--space-6);
     margin-bottom: var(--space-10);
@@ -649,16 +763,80 @@ select:focus-visible,
 .assessment-cta-card h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 1.55rem;
+    font-size: 1.65rem;
     letter-spacing: -0.015em;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
 }
 
 .assessment-cta-card p {
     color: var(--ink-secondary);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     margin-bottom: 0;
     max-width: 56ch;
+}
+
+/* Pure Aqua Splash summary badge with Navy ink (AAA) */
+.assessment-summary-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+    padding: 0.38rem 0.8rem;
+    border-radius: 7px;
+    background: var(--aqua-surface);
+    color: var(--aqua-on-surface);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.assessment-summary-pill[hidden] {
+    display: none;
+}
+
+.data-toolbar {
+    margin-top: var(--space-8);
+    padding: var(--space-5) var(--space-6);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.data-toolbar-copy {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+    max-width: 54ch;
+}
+
+.data-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.data-btn {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.data-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 /* ==========================================================================
@@ -673,12 +851,11 @@ select:focus-visible,
 .achievements-section > h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     letter-spacing: -0.02em;
     margin-bottom: var(--space-6);
 }
 
-/* Stack achievement categories cleanly vertically (fixes squeezed columns) */
 .achievements-grid {
     display: flex;
     flex-direction: column;
@@ -693,11 +870,11 @@ select:focus-visible,
 
 .category-title {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--ink-muted);
+    color: var(--accent-ink);
     margin-bottom: 0;
 }
 
@@ -739,36 +916,38 @@ select:focus-visible,
 
 .achievement-title {
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--ink);
     margin-bottom: 0.25rem;
 }
 
 .achievement-description {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
     color: var(--ink-secondary);
-    line-height: 1.45;
+    line-height: 1.48;
 }
 
 .achievement-xp {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 0.22rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.26rem 0.7rem;
     border-radius: 999px;
     margin-top: var(--space-3);
     background: var(--bg-subtle);
-    color: var(--ink-secondary);
+    color: var(--ink);
+    border: 1px solid var(--border);
 }
 
 .achievement-badge.earned .achievement-xp {
-    background: var(--success);
-    color: #fff;
+    background: var(--aqua-surface);
+    color: var(--aqua-on-surface);
+    border-color: transparent;
 }
 
 .achievement-progress {
     width: 100%;
-    height: 4px;
+    height: 6px;
     background: var(--bg-subtle);
     border-radius: 999px;
     margin-top: var(--space-3);
@@ -777,7 +956,7 @@ select:focus-visible,
 
 .achievement-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--success));
+    background: linear-gradient(90deg, var(--french-navy), var(--aqua-splash));
     transition: width var(--transition-normal);
 }
 
@@ -792,7 +971,8 @@ select:focus-visible,
 
 .achievement-stats-title {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -815,19 +995,19 @@ select:focus-visible,
 
 .achievement-stat-value {
     font-family: var(--font-mono);
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.55rem;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.2;
 }
 
 .achievement-stat-value.is-success { color: var(--success); }
-.achievement-stat-value.is-accent { color: var(--accent); }
+.achievement-stat-value.is-accent { color: var(--accent-ink); }
 .achievement-stat-value.is-warning { color: var(--warning); }
 
 .achievement-stat-label {
-    font-size: 0.76rem;
-    color: var(--ink-muted);
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
     margin-top: 0.25rem;
 }
 
@@ -838,6 +1018,7 @@ select:focus-visible,
 .welcome-banner {
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--aqua-surface);
     border-radius: var(--radius-xl);
     padding: var(--space-6) var(--space-8);
     margin-bottom: var(--space-6);
@@ -846,24 +1027,25 @@ select:focus-visible,
 
 .welcome-banner-kicker {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-secondary);
     margin-bottom: 0.4rem;
 }
 
 .welcome-banner h2 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     letter-spacing: -0.02em;
     margin-bottom: 0.65rem;
 }
 
 .welcome-banner p {
     color: var(--ink-secondary);
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     max-width: 65ch;
     margin-bottom: var(--space-4);
 }
@@ -877,11 +1059,11 @@ select:focus-visible,
 
 .welcome-goal-pill {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-secondary);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    padding: 0.32rem 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--aqua-on-surface);
+    background: var(--aqua-surface);
+    padding: 0.34rem 0.75rem;
     border-radius: 6px;
 }
 
@@ -889,7 +1071,7 @@ select:focus-visible,
 .achievement-details-overlay {
     position: fixed;
     inset: 0;
-    background: hsla(36, 12%, 5%, 0.62);
+    background: rgba(7, 21, 38, 0.72);
     backdrop-filter: blur(4px);
     z-index: 1000;
     display: flex;
@@ -902,7 +1084,7 @@ select:focus-visible,
 .achievement-details-modal {
     background: var(--bg-elevated);
     color: var(--ink);
-    border: 1px solid var(--border-strong);
+    border: 2px solid var(--border-strong);
     padding: var(--space-6);
     border-radius: var(--radius-xl);
     max-width: 480px;
@@ -923,7 +1105,7 @@ select:focus-visible,
 
 .modal-card h4 {
     font-size: 0.95rem;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-top: var(--space-4);
     margin-bottom: var(--space-2);
 }
@@ -931,7 +1113,7 @@ select:focus-visible,
 .modal-card p,
 .achievement-details-modal p {
     color: var(--ink-secondary);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     margin-bottom: var(--space-3);
 }
 
@@ -947,7 +1129,7 @@ select:focus-visible,
 .achievement-modal-status {
     font-weight: 600;
     margin-bottom: var(--space-3);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
 }
 
 .achievement-modal-status.is-earned { color: var(--success); }
@@ -955,9 +1137,10 @@ select:focus-visible,
 
 .achievement-modal-reward {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    background: var(--bg-subtle);
-    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: var(--aqua-surface);
+    color: var(--aqua-on-surface);
     padding: 0.45rem 0.9rem;
     border-radius: 7px;
     display: inline-block;
@@ -965,7 +1148,7 @@ select:focus-visible,
 }
 
 /* ==========================================================================
-   Loading Overlay (display:none when inactive — prevents ghost text)
+   Loading Overlay
    ========================================================================== */
 
 .loading-overlay {
@@ -987,8 +1170,9 @@ select:focus-visible,
 
 .loading-content {
     text-align: center;
-    color: var(--ink-secondary);
-    font-size: 0.9rem;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
 }
 
 .spinner {
@@ -1006,7 +1190,7 @@ select:focus-visible,
 }
 
 /* ==========================================================================
-   Buttons
+   Primary Buttons (WCAG 2.2 >= 44px height & AAA/AA contrast)
    ========================================================================== */
 
 .submit-button,
@@ -1014,12 +1198,13 @@ select:focus-visible,
 .stop-button,
 .play-button,
 .btn-action {
-    background: var(--ink);
-    color: var(--bg);
-    border: 1px solid transparent;
+    background: var(--accent);
+    color: var(--accent-on-solid);
+    border: 1px solid var(--accent);
+    min-height: 44px;
     padding: 0.72rem 1.35rem;
-    border-radius: 9px;
-    font-size: 0.9rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -1033,8 +1218,8 @@ select:focus-visible,
 .submit-button:hover:not(:disabled),
 .record-button:hover:not(:disabled),
 .btn-action:hover:not(:disabled) {
-    background: var(--accent);
-    color: #fff;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
     transform: translateY(-1px);
 }
 
@@ -1044,29 +1229,31 @@ select:focus-visible,
 .play-button:disabled {
     background: var(--bg-subtle);
     color: var(--ink-muted);
-    border-color: var(--border);
+    border-color: var(--border-strong);
     cursor: not-allowed;
     transform: none;
-    opacity: 0.72;
 }
 
 .stop-button {
-    background: var(--danger);
-    color: #fff;
+    background: var(--french-red);
+    border-color: var(--french-red);
+    color: #FFFFFF;
 }
 
 .stop-button:hover:not(:disabled) {
-    filter: brightness(1.08);
+    background: #9B1620;
+    border-color: #9B1620;
     transform: translateY(-1px);
 }
 
 .play-button {
-    background: var(--success);
-    color: #fff;
+    background: var(--aqua-surface);
+    border-color: var(--aqua-surface);
+    color: var(--aqua-on-surface);
 }
 
 .play-button:hover:not(:disabled) {
-    filter: brightness(1.08);
+    filter: brightness(0.95);
     transform: translateY(-1px);
 }
 
@@ -1086,7 +1273,7 @@ select:focus-visible,
         left: 0;
         right: 0;
         background: var(--bg-elevated);
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--border-strong);
         flex-direction: column;
         align-items: stretch;
         padding: var(--space-3) var(--space-6);
@@ -1100,7 +1287,7 @@ select:focus-visible,
     .nav-link {
         text-align: left;
         width: 100%;
-        padding: 0.65rem 0.85rem;
+        padding: 0.65rem 0.9rem;
     }
 
     .achievement-stats-grid {
@@ -1143,6 +1330,7 @@ select:focus-visible,
 
 @media print {
     .header,
+    .skip-link,
     .nav-toggle,
     .progress-container,
     .loading-overlay {
