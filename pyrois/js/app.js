@@ -26,6 +26,12 @@ const App = {
             
             // Initialize theme toggle synced with main portfolio
             this.initThemeToggle();
+
+            // Initialize local data backup/restore controls and latest assessment summary
+            this.initDashboardExtras();
+
+            // Register offline PWA service worker (zero-server caching)
+            this.registerServiceWorker();
             
             // Initialize navigation from URL
             Navigation.initFromURL();
@@ -666,24 +672,102 @@ const App = {
     },
 
     /**
-     * Export user data for backup
+     * Initialize latest assessment badge and local backup/import/reset toolbar
+     */
+    initDashboardExtras() {
+        // Show latest NCLC assessment badge if available
+        const badge = Utils.$('#latest-assessment-summary');
+        if (badge) {
+            try {
+                const raw = localStorage.getItem('pyrois_assessment_history');
+                const history = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(history) && history.length > 0) {
+                    const latest = history[0];
+                    const dateStr = new Date(latest.date).toLocaleDateString('fr-CA', {
+                        year: 'numeric', month: 'short', day: 'numeric'
+                    });
+                    badge.textContent = `Dernier bilan : ${latest.nclcLabel} (${latest.overallScore}%) · ${dateStr}`;
+                    badge.hidden = false;
+                }
+            } catch (_) {}
+        }
+
+        // Export JSON backup
+        const exportBtn = Utils.$('#btn-export-data');
+        if (exportBtn) {
+            Utils.addEvent(exportBtn, 'click', () => this.exportUserData());
+        }
+
+        // Import JSON backup
+        const importBtn = Utils.$('#btn-import-data');
+        const importInput = Utils.$('#import-data-file');
+        if (importBtn && importInput) {
+            Utils.addEvent(importBtn, 'click', () => importInput.click());
+            Utils.addEvent(importInput, 'change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (file) {
+                    this.importUserData(file);
+                }
+                importInput.value = '';
+            });
+        }
+
+        // Confirmed reset
+        const resetBtn = Utils.$('#btn-reset-data');
+        if (resetBtn) {
+            Utils.addEvent(resetBtn, 'click', () => {
+                if (window.confirm('Réinitialiser tous vos progrès locaux et votre historique d\'évaluation?')) {
+                    try {
+                        Object.values(Storage.KEYS).forEach((k) => localStorage.removeItem(k));
+                        localStorage.removeItem('pyrois_assessment_history');
+                    } catch (_) {}
+                    window.location.reload();
+                }
+            });
+        }
+    },
+
+    /**
+     * Register lightweight Service Worker for zero-server offline support
+     */
+    registerServiceWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        const isSecure = window.location.protocol === 'https:' ||
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1';
+        if (!isSecure) return;
+
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+            // Silent no-op if SW registration is unavailable
+        });
+    },
+
+    /**
+     * Export user data for backup (including NCLC assessment history)
      */
     exportUserData() {
         const data = Storage.exportData();
+        try {
+            const rawHistory = localStorage.getItem('pyrois_assessment_history');
+            data.assessmentHistory = rawHistory ? JSON.parse(rawHistory) : [];
+        } catch (_) {
+            data.assessmentHistory = [];
+        }
+
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         
         const a = document.createElement('a');
         a.href = url;
-        a.download = `french-learning-backup-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `pyrois-sauvegarde-${new Date().toISOString().split('T')[0]}.json`;
         a.click();
         
         URL.revokeObjectURL(url);
-        Utils.showMessage('Données exportées avec succès', 'success');
+        Utils.showMessage('Sauvegarde exportée avec succès', 'success');
     },
 
     /**
-     * Import user data from backup
+     * Import user data from backup (including NCLC assessment history)
      */
     importUserData(file) {
         const reader = new FileReader();
@@ -691,10 +775,16 @@ const App = {
             try {
                 const data = JSON.parse(e.target.result);
                 const success = Storage.importData(data);
+
+                if (Array.isArray(data.assessmentHistory)) {
+                    try {
+                        localStorage.setItem('pyrois_assessment_history', JSON.stringify(data.assessmentHistory.slice(0, 25)));
+                    } catch (_) {}
+                }
                 
                 if (success) {
                     Utils.showMessage('Données importées avec succès. Rechargement de la page...', 'success');
-                    setTimeout(() => window.location.reload(), 2000);
+                    setTimeout(() => window.location.reload(), 1200);
                 } else {
                     Utils.showMessage('Erreur lors de l\'importation des données', 'error');
                 }

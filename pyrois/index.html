@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
     <title>Pyrois — Français NCLC 5</title>
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171614'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F7F5F0'%3EFr%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%23B84A27'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,9 +197,10 @@
             <!-- Diagnostic Assessment Callout -->
             <div class="assessment-cta-card">
                 <div>
-                    <span class="module-kicker">Test Diagnostique</span>
-                    <h3>Évaluation complète NCLC 5</h3>
-                    <p>Mesurez votre niveau actuel en expression orale, écrite, compréhension de l'écrit et de l'oral pour cibler vos priorités.</p>
+                    <span class="module-kicker">Test Diagnostique · 4 Compétences</span>
+                    <h3>Évaluation complète NCLC (1 à 7+)</h3>
+                    <p>Mesurez votre niveau actuel en lecture, écoute audio fr-CA, expression écrite et orale avec bilan PDF imprimable — 100 % gratuit et sans serveur.</p>
+                    <div id="latest-assessment-summary" class="assessment-summary-pill" hidden></div>
                 </div>
                 <a href="assessment.html" class="btn-action" id="dashboard-assessment-btn">Lancer l'évaluation ↗</a>
             </div>
@@ -208,6 +210,19 @@
                 <h3>Réalisations</h3>
                 <div class="achievements-grid" id="achievements-container">
                     <!-- Achievements populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Zero-Server Local Data & Privacy Controls -->
+            <div class="data-toolbar" aria-label="Gestion locale des données">
+                <p class="data-toolbar-copy">
+                    <strong>100 % gratuit, hors ligne et privé.</strong> Vos progrès et bilans NCLC restent stockés localement dans votre navigateur — aucun compte ni serveur requis.
+                </p>
+                <div class="data-toolbar-actions">
+                    <button type="button" class="data-btn" id="btn-export-data">Exporter sauvegarde</button>
+                    <button type="button" class="data-btn" id="btn-import-data">Importer</button>
+                    <input type="file" id="import-data-file" accept=".json,application/json" hidden>
+                    <button type="button" class="data-btn" id="btn-reset-data">Réinitialiser</button>
                 </div>
             </div>
         </section>
@@ -352,12 +367,12 @@
     <script src="js/utils.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/progress.js"></script>
-    <script src="js/navigation.js"></script>
+    <script src="js/navigation.js?v=2"></script>
     <script src="js/speaking.js"></script>
     <script src="js/writing.js"></script>
     <script src="js/reading.js"></script>
     <script src="js/listening.js"></script>
     <script src="js/achievements.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=2"></script>
 </body>
 </html>

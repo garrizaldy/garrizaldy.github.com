@@ -661,6 +661,68 @@ select:focus-visible,
     max-width: 56ch;
 }
 
+.assessment-summary-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+    padding: 0.35rem 0.75rem;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+
+.assessment-summary-pill[hidden] {
+    display: none;
+}
+
+.data-toolbar {
+    margin-top: var(--space-8);
+    padding: var(--space-5) var(--space-6);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.data-toolbar-copy {
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+    max-width: 54ch;
+}
+
+.data-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.data-btn {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    padding: 0.48rem 0.88rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.data-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* ==========================================================================
    Achievements Section
    ========================================================================== */
